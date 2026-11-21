@@ -19,11 +19,13 @@ def repo_root(path: Path) -> Path:
     return Path(out.stdout.strip())
 
 
-def new_study(path: Path) -> None:
+def new_study(path: Path, domain: str) -> None:
     """Scaffold a study folder from the template."""
     if path.exists():
         sys.exit(f"{path} exists already.")
     shutil.copytree(TEMPLATE, path)
+    acceptance = path / "acceptance.yaml"
+    acceptance.write_text(acceptance.read_text().replace("domain: none", f"domain: {domain}"))
     print(f"Created {path}. Write {path}/QUESTION.md next.")
 
 
@@ -70,7 +72,9 @@ def check(study: Path) -> None:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="labstack", description="AI coworkers for computational physics.")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("new", help="scaffold a study from the template").add_argument("study", type=Path)
+    p = sub.add_parser("new", help="scaffold a study from the template")
+    p.add_argument("study", type=Path)
+    p.add_argument("--domain", default="none", help="picks domains/<domain>/ for gotchas and known results")
     p = sub.add_parser("night", help="run the night shift on a study")
     p.add_argument("study", type=Path)
     p.add_argument("--max-sessions", type=int, default=MAX_SESSIONS, help=f"default {MAX_SESSIONS}")
@@ -83,7 +87,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("derive", help="run every derivation script of a study").add_argument("study", type=Path)
     args = parser.parse_args(argv)
     if args.cmd == "new":
-        new_study(args.study)
+        new_study(args.study, args.domain)
     elif args.cmd == "night":
         night(args)
     elif args.cmd == "brief":
