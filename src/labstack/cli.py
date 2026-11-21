@@ -2,10 +2,20 @@
 
 import argparse
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 from labstack import TEMPLATE
+from labstack import study as nb
+from labstack.nightshift import MAX_MINUTES, MAX_SESSIONS, NightShift, pid_alive, read_log
+
+
+def repo_root(path: Path) -> Path:
+    out = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=path, capture_output=True, text=True)
+    if out.returncode:
+        sys.exit(f"{path} is not inside a git repo.")
+    return Path(out.stdout.strip())
 
 
 def new_study(path: Path) -> None:
@@ -16,13 +26,68 @@ def new_study(path: Path) -> None:
     print(f"Created {path}. Write {path}/QUESTION.md next.")
 
 
+def night(args: argparse.Namespace) -> None:
+    study = args.study.resolve()
+    shift = NightShift(repo_root(study), study, max_sessions=args.max_sessions, minutes=args.minutes,
+                       model=args.model, claude=args.claude, stop_on_new_question=args.stop_on_new_question)
+    shift.run()
+
+
+def brief(study: Path) -> None:
+    """The night shift's state, the lab manager's brief, and the questions that wait for the PI."""
+    study = study.resolve()
+    repo = repo_root(study)
+    events = read_log(repo / ".labstack" / "night.jsonl")
+    lock = repo / ".labstack" / "night.lock"
+    if lock.exists() and pid_alive(int(lock.read_text() or 0)):
+        print("Night shift: running.")
+    elif stops := [e for e in events if e["event"] == "stop"]:
+        print(f"Night shift: stopped at {stops[-1]['time']}: {stops[-1]['reason']}")
+    else:
+        print("Night shift: has not run.")
+    ends = [e for e in events if e["event"] == "end"]
+    spent = sum(e.get("cost_usd") or 0 for e in ends)
+    print(f"Sessions so far: {len(ends)}, ${spent:.2f} in all.\n")
+    print((study / "BRIEF.md").read_text())
+    waiting = [q for q in nb.questions(study) if q.answer is None and not q.section.lower().startswith("answered")]
+    print("Waiting for you in QUESTIONS.md:" if waiting else "Nothing waits for you in QUESTIONS.md.")
+    for q in waiting:
+        print(f"- {q.qid} ({q.section}): {q.title}")
+    if problems := nb.lint(study):
+        print("\nNotebook problems the next session will fix:")
+        print("".join(f"- {p}\n" for p in problems), end="")
+
+
+def check(study: Path) -> None:
+    problems = nb.lint(study) + nb.frozen_violations(study)
+    for p in problems:
+        print(f"FAIL {p}")
+    print("PASS notebook checks" if not problems else f"{len(problems)} problems")
+    sys.exit(1 if problems else 0)
+
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="labstack")
+    parser = argparse.ArgumentParser(prog="labstack", description="AI coworkers for computational physics.")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("new", help="scaffold a study from the template").add_argument("study", type=Path)
+    p = sub.add_parser("night", help="run the night shift on a study")
+    p.add_argument("study", type=Path)
+    p.add_argument("--max-sessions", type=int, default=MAX_SESSIONS, help=f"default {MAX_SESSIONS}")
+    p.add_argument("--minutes", type=float, default=MAX_MINUTES, help=f"per session, default {MAX_MINUTES}")
+    p.add_argument("--model", default="sonnet", help="model for the sessions; the checkers use opus")
+    p.add_argument("--claude", default="claude", help="the Claude Code executable")
+    p.add_argument("--stop-on-new-question", action="store_true", help="stop after any session that asks a question")
+    sub.add_parser("brief", help="show the night shift's state and the morning brief").add_argument("study", type=Path)
+    sub.add_parser("check", help="lint the notebook and check frozen sections").add_argument("study", type=Path)
     args = parser.parse_args(argv)
     if args.cmd == "new":
         new_study(args.study)
+    elif args.cmd == "night":
+        night(args)
+    elif args.cmd == "brief":
+        brief(args.study)
+    elif args.cmd == "check":
+        check(args.study)
 
 
 if __name__ == "__main__":
