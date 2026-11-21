@@ -85,6 +85,7 @@ class NightShift:
         if shutil.which("caffeinate") and not os.environ.get("LABSTACK_NO_CAFFEINATE"):
             subprocess.Popen(["caffeinate", "-is", "-w", str(os.getpid())])  # keep the Mac awake
         try:
+            self.snapshot_plugin()
             return self.stop(self.night())
         finally:
             lock.unlink(missing_ok=True)
@@ -119,6 +120,17 @@ class NightShift:
             new = {q.qid for q in nb.questions(self.study_dir)} - asked
             if self.stop_on_new_question and new:
                 return f"new question {', '.join(sorted(new))} (stop on new question)"
+
+    def snapshot_plugin(self) -> None:
+        """Copy the plugin to .labstack/plugin and load it from there, for the whole night.
+
+        Claude Code refuses edits inside a loaded plugin's folder. Loading the repo itself
+        would block every edit, so sessions load this copy. Tonight's rules stay fixed.
+        """
+        self.plugin = self.state / "plugin"
+        shutil.rmtree(self.plugin, ignore_errors=True)
+        for part in (".claude-plugin", "skills", "agents", "principles", "domains"):
+            shutil.copytree(ROOT / part, self.plugin / part)
 
     def preflight(self) -> str | None:
         if not shutil.which(self.claude):
@@ -157,7 +169,7 @@ class NightShift:
         if findings:
             prompt += "\nThe night shift's checks found these problems. Fix them first:\n"
             prompt += "".join(f"- {f}\n" for f in findings)
-        cmd = [self.claude, "-p", prompt, "--model", self.model, "--plugin-dir", str(ROOT),
+        cmd = [self.claude, "-p", prompt, "--model", self.model, "--plugin-dir", str(self.plugin),
                "--settings", str(SETTINGS), "--setting-sources", "project",
                "--permission-mode", "acceptEdits", "--permission-prompts", "none",
                "--strict-mcp-config", "--no-chrome", "--output-format", "stream-json", "--verbose"]
