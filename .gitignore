@@ -1,0 +1,9 @@
+# Night shift state and session transcripts. Never deleted, never committed.
+.labstack/
+.venv/
+__pycache__/
+*.pyc
+# Raw run outputs stay on disk; gate reports, configs and panels are committed.
+**/runs/**/*.npz
+**/runs/**/*.h5
+**/scratch/

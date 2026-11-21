@@ -1,0 +1,6 @@
+{
+  "name": "labstack",
+  "version": "0.1.0",
+  "description": "AI coworkers for computational physics: a lab manager, makers, a blind critic, a referee and a night shift.",
+  "license": "MIT"
+}

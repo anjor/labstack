@@ -1,0 +1,7 @@
+# The PI's terms. Code reads this file. Agents never edit it.
+# The night shift adds the terms of each option the PI picks in QUESTIONS.md.
+domain: none   # picks domains/<domain>/gotchas.py for the preflight; none means no gotchas
+defaults: {}   # gate limits for every run
+runs: {}       # limits for one run: {run_id: {limit: value}}
+frozen: {}     # "SPEC.md#Heading": sha256, written when the PI signs off
+decisions: []  # every answer the night shift applied
