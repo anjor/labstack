@@ -12,6 +12,21 @@ Questions that stop all work. The night shift does not start while one is unansw
 
 Agents proceed on the recommendation until you answer.
 
+### Q1. Sign off the premise and SPEC.md for the damped-oscillator smoke study? (s-20261121-135048)
+
+The referee found the premise an honest smoke test: textbook, forced by linearity, no novelty. I applied its requested SPEC fixes: interior peaks only, a fixed fit window, the energy rate on peaks, a relative drift limit, and the marginal scale-separation gate dropped. Stages 4 and 5 go ahead meanwhile. Stage 6 waits for this answer.
+
+- (A) Sign off as written.
+  ```terms
+  freeze: [SPEC.md]
+  defaults: {converge_gamma: 1e-4, energy_drift: 1e-4, regime_max: 0.9}
+  ```
+  Cost: none; your time is one line.
+- (B) Change SPEC.md first. Say what in the answer words. Cost: one session to redo the edit, then a new question.
+- (C) Stop the study. Cost: none.
+
+Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261121-135048-1-referee.md. Cost: SPEC.md freezes, and later changes need a new section.
+
 ## For review
 
 Gates passed and decisions made, newest first, for your veto.

@@ -1,15 +1,19 @@
 # Status
 
-The front page. The lab manager updates it at the end of every session. The night shift reads the Stage line and stops when it says `done`.
+A damped oscillator, m x'' + c x' + k x = 0 (underdamped), decays at γ = c/(2m), and a numerical solution should recover it.
 
-Stage: 1 Question
+Stage: 4 Derive
 
 ## Next block
 
-Stage 1: the PI writes QUESTION.md.
+Stage 4: derivations of the analytic solution, the energy ripple and the peak-fit slope, each with a second route. They need no run budget.
 
 ## Queue
 
-1. Stage 2, prior art: waits for QUESTION.md.
+1. Derivations (stage 4): ready
+2. Solver, tests and view_run.py (stage 5): ready
+3. Pilot and controls (stage 6): waits for the sign-off, Q1
 
 ## Sessions, newest first
+
+- s-20261121-135048: done: prior.md and SPEC.md drafted, referee SUPPORTED, sign-off question Q1 raised.
