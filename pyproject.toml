@@ -3,7 +3,7 @@ name = "labstack"
 version = "0.1.0"
 description = "AI coworkers for computational physics, built on Claude Code."
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "pyyaml>=6"]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "pyyaml>=6", "sympy>=1.12"]
 
 [project.scripts]
 labstack = "labstack.cli:main"

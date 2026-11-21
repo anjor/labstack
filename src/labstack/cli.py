@@ -8,6 +8,7 @@ from pathlib import Path
 
 from labstack import TEMPLATE
 from labstack import study as nb
+from labstack.harness import run_all
 from labstack.nightshift import MAX_MINUTES, MAX_SESSIONS, NightShift, pid_alive, read_log
 
 
@@ -79,6 +80,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--stop-on-new-question", action="store_true", help="stop after any session that asks a question")
     sub.add_parser("brief", help="show the night shift's state and the morning brief").add_argument("study", type=Path)
     sub.add_parser("check", help="lint the notebook and check frozen sections").add_argument("study", type=Path)
+    sub.add_parser("derive", help="run every derivation script of a study").add_argument("study", type=Path)
     args = parser.parse_args(argv)
     if args.cmd == "new":
         new_study(args.study)
@@ -88,6 +90,8 @@ def main(argv: list[str] | None = None) -> None:
         brief(args.study)
     elif args.cmd == "check":
         check(args.study)
+    elif args.cmd == "derive":
+        sys.exit(1 if run_all(args.study.resolve()) else 0)
 
 
 if __name__ == "__main__":
