@@ -73,3 +73,45 @@ def test_answer_waits_while_a_night_shift_runs(study):
         main(["answer", str(study), "Q1", "A"])
     assert (study / "QUESTIONS.md").read_text() == before
     assert git(repo, "rev-list", "--count", "HEAD") == "1"
+
+
+def test_lowercase_letter_picks_its_option(study):
+    main(["answer", str(study), "Q1", "a"])
+    [q] = nb.questions(study)
+    assert q.answer == "A"
+    assert "SPEC.md#Kill criteria" in nb.load_acceptance(study)["frozen"]
+
+
+def unchanged(study: Path, *argv: str, match: str) -> None:
+    """The command refuses, and leaves QUESTIONS.md, acceptance.yaml and the history as they were."""
+    repo = study.parents[1]
+    before = (study / "QUESTIONS.md").read_text(), (study / "acceptance.yaml").read_text()
+    with pytest.raises(SystemExit, match=match):
+        main(["answer", str(study), *argv])
+    assert ((study / "QUESTIONS.md").read_text(), (study / "acceptance.yaml").read_text()) == before
+    assert git(repo, "rev-list", "--count", "HEAD") == "1"
+
+
+def test_answer_refuses_an_option_the_question_lacks(study):
+    unchanged(study, "Q1", "C", match=r"no option \(C\)")
+
+
+def test_answer_refuses_broken_terms(study):
+    questions = study / "QUESTIONS.md"
+    questions.write_text(questions.read_text().replace("defaults: {tol: 0.15}", "defaults: {tol: 0.15"))
+    git(study.parents[1], "commit", "-qam", "a broken terms block")
+    repo = study.parents[1]
+    before = questions.read_text()
+    with pytest.raises(SystemExit, match="not valid YAML"):
+        main(["answer", str(study), "Q1", "A"])
+    assert questions.read_text() == before
+    assert git(repo, "status", "--porcelain") == ""
+
+
+def test_answer_refuses_a_line_break(study):
+    unchanged(study, "Q1", "A\n### Q9. fake", match="one line")
+
+
+def test_answer_refuses_inside_a_night_session(study, monkeypatch):
+    monkeypatch.setenv("LABSTACK_SESSION", "s-20261123-000000")
+    unchanged(study, "Q1", "A", match="PI's command")

@@ -1,6 +1,7 @@
 """The labstack command line. Run `uv run labstack --help`."""
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -69,13 +70,15 @@ def brief(study: Path) -> None:
 
 def answer(study: Path, qid: str, text: str) -> None:
     """Write the PI's answer, copy its terms into acceptance.yaml, and commit both as the PI."""
+    if os.environ.get("LABSTACK_SESSION"):
+        sys.exit("labstack answer is the PI's command. A night session cannot run it.")
     study = study.resolve()
     repo = repo_root(study)
     if night_running(repo):
         sys.exit("A night shift is running. Answer after it stops. Its guard would blame the session "
                  "for the new ANSWER line.")
     try:
-        nb.add_answer(study, qid, text)
+        text = nb.add_answer(study, qid, text)
     except ValueError as e:
         sys.exit(str(e))
     applied = nb.apply_answers(study, now().date().isoformat())

@@ -95,23 +95,37 @@ def add_blocking_question(study: Path, text: str) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
-def add_answer(study: Path, qid: str, text: str) -> None:
+def add_answer(study: Path, qid: str, text: str) -> str:
     """Write `ANSWER: <text>` after the last non-blank line of question qid in QUESTIONS.md.
 
-    The question's block ends at the next `### ` or `## ` heading. Raises ValueError if the
-    question does not exist or already has an ANSWER line.
+    A leading option letter is upper-cased, must name one of the question's options, and its
+    terms must parse. Returns the text as written. Raises ValueError, writing nothing, otherwise.
     """
     path = study / "QUESTIONS.md"
-    lines = path.read_text().splitlines()
-    start = next((i for i, line in enumerate(lines) if (m := QUESTION_RE.match(line)) and m.group(1) == qid), None)
-    if start is None:
+    if "\n" in text or "\r" in text:
+        raise ValueError("An answer is one line.")
+    q = next((q for q in questions(study) if q.qid == qid), None)
+    if q is None:
         raise ValueError(f"{qid} is not in {path}")
-    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith(("### ", "## "))), len(lines))
-    if any(ANSWER_RE.match(line) for line in lines[start + 1:end]):
+    if any(ANSWER_RE.match(line) for line in q.lines):
         raise ValueError(f"{qid} has an answer already")
+    if m := re.compile(LETTER_RE.pattern, re.I).match(text):
+        letter = m.group(1).upper()
+        if letter not in {o.group(1) for line in q.lines if (o := OPTION_RE.match(line.strip()))}:
+            raise ValueError(f"{qid} has no option ({letter})")
+        try:
+            q.terms(letter)
+        except yaml.YAMLError as e:
+            raise ValueError(f"{qid} option ({letter}) has a terms block that is not valid YAML: {e}") from e
+        text = text[:m.start(1)] + letter + text[m.end(1):]
+    lines = path.read_text().splitlines()
+    start = next(i for i, line in enumerate(lines) if (h := QUESTION_RE.match(line)) and h.group(1) == qid)
+    end = next((i for i in range(start + 1, len(lines)) if QUESTION_RE.match(lines[i]) or SECTION_RE.match(lines[i])),
+               len(lines))
     last = max(i for i in range(start, end) if lines[i].strip())
     lines.insert(last + 1, f"ANSWER: {text}")
     path.write_text("\n".join(lines) + "\n")
+    return text
 
 
 def stage(study: Path) -> str:
