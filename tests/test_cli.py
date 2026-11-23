@@ -75,13 +75,6 @@ def test_answer_waits_while_a_night_shift_runs(study):
     assert git(repo, "rev-list", "--count", "HEAD") == "1"
 
 
-def test_lowercase_letter_picks_its_option(study):
-    main(["answer", str(study), "Q1", "a"])
-    [q] = nb.questions(study)
-    assert q.answer == "A"
-    assert "SPEC.md#Kill criteria" in nb.load_acceptance(study)["frozen"]
-
-
 def unchanged(study: Path, *argv: str, match: str) -> None:
     """The command refuses, and leaves QUESTIONS.md, acceptance.yaml and the history as they were."""
     repo = study.parents[1]
@@ -115,3 +108,8 @@ def test_answer_refuses_a_line_break(study):
 def test_answer_refuses_inside_a_night_session(study, monkeypatch):
     monkeypatch.setenv("LABSTACK_SESSION", "s-20261123-000000")
     unchanged(study, "Q1", "A", match="PI's command")
+
+
+def test_answer_needs_the_capital_letter_of_an_option(study):
+    unchanged(study, "Q1", "a", match="capital letter")
+    unchanged(study, "Q1", "a", "mix", "of", "B", match="capital letter")  # the PI's own words never pick A

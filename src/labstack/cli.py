@@ -78,7 +78,7 @@ def answer(study: Path, qid: str, text: str) -> None:
         sys.exit("A night shift is running. Answer after it stops. Its guard would blame the session "
                  "for the new ANSWER line.")
     try:
-        text = nb.add_answer(study, qid, text)
+        nb.add_answer(study, qid, text)
     except ValueError as e:
         sys.exit(str(e))
     applied = nb.apply_answers(study, now().date().isoformat())
