@@ -129,7 +129,7 @@ class NightShift:
         """
         self.plugin = self.state / "plugin"
         shutil.rmtree(self.plugin, ignore_errors=True)
-        for part in (".claude-plugin", "skills", "agents", "principles", "domains"):
+        for part in (".claude-plugin", "skills", "agents", "domains"):
             shutil.copytree(ROOT / part, self.plugin / part)
 
     def preflight(self) -> str | None:
