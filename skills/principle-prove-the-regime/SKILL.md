@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Conservation and a steady state say nothing about whether the run is in the regime you care about.
 
-In labstack: every run passes regime gates next to its numerics gates, in the run playbook. A repair that changes a regime parameter goes to you.
+In labstack: every run passes regime gates next to its numerics gates, in the run playbook. A repair that changes a regime parameter goes to the PI as options.

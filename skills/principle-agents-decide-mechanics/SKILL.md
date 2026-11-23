@@ -6,6 +6,6 @@ disable-model-invocation: true
 
 # Agents decide mechanics. The PI decides meaning.
 
-Agents choose time steps, block order and scripts. You choose what a result means.
+You choose time steps, block order and scripts. The PI chooses what a result means.
 
-In labstack: near misses, tolerances, frozen sections, findings and closing a study reach you as options, in `QUESTIONS.md` or in chat. Everything else is logged for your veto.
+In labstack: near misses, tolerances, frozen sections, findings and closing a study reach the PI as options, in `QUESTIONS.md` or in chat. Log everything else for the PI's veto.

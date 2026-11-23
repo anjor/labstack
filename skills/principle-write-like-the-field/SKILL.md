@@ -8,4 +8,4 @@ disable-model-invocation: true
 
 Name the reference papers that set the house style.
 
-In labstack: `prior.md` names them, in the prior-art playbook. You write the paper yourself, in stage 10.
+In labstack: `prior.md` names them, in the prior-art playbook. The PI writes the paper, in stage 10.

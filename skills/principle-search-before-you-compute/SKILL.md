@@ -10,4 +10,4 @@ Check what is known before any production run.
 
 Study 02 spent three months confirming a known linear result.
 
-In labstack: the prior-art playbook writes `prior.md` in stage 2, and the referee judges it. No run starts until you sign off `SPEC.md`. The check-a-result playbook searches before it computes.
+In labstack: the prior-art playbook writes `prior.md` in stage 2, and the referee judges it. No run starts until the PI signs off `SPEC.md`. The check-a-result playbook searches before it computes.

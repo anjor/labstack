@@ -31,9 +31,9 @@ Questions wait in the study's `QUESTIONS.md`. Answer one from the shell, or from
 uv run labstack answer studies/01-landau-damping Q3 B
 ```
 
-The letter picks the option. Words after it are notes for the agents. `labstack answer` writes the `ANSWER:` line under the question, copies the option's terms into `acceptance.yaml`, where gate code reads them, and commits both files under your git identity. It refuses while a night shift runs, because the night's guard would blame the session for the new line.
+The capital letter picks the option, and the command refuses a letter the question has no option for. Words after it are notes for the agents. `labstack answer` writes the `ANSWER:` line under the question, copies the option's terms into `acceptance.yaml`, where gate code reads them, and commits both files under your git identity. It refuses while a night shift runs, because the night's guard would blame the session for the new line.
 
-You can also add `ANSWER: B` under the question by hand. The next night shift then copies the terms and commits your edit. Write `VETO: <why>` under a For review item to veto it.
+You can also add `ANSWER: B` under the question by hand. To answer in your own words with no terms, add the line by hand and start it with a word. The next night shift then copies the terms and commits your edit. Write `VETO: <why>` under a For review item to veto it.
 
 Before the first night of Landau damping, write `studies/01-landau-damping/QUESTION.md`. Until you do, the first session asks you to and stops.
 
@@ -78,7 +78,7 @@ To run with the lid closed, run `sudo pmset -a disablesleep 1` before the night 
 | Run viewer | each study's `view_run.py` | Draws one standard panel per run. The checkers look at it |
 | Domains | `domains/<domain>/` | The gotcha list and known results. The plasma list is empty |
 
-The mode is 498 lines of markdown and the principle skills 144. The harness is 934 lines of Python and a 143-line permissions file, without tests. `uv run pytest` runs the tests.
+The mode is 508 lines of markdown and the principle skills 144. The harness is 952 lines of Python and a 143-line permissions file, without tests. `uv run pytest` runs the tests.
 
 ### The guards
 
