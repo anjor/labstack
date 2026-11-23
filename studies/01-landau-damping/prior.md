@@ -1,6 +1,6 @@
 # Prior art
 
-The prior-art skill writes this file in stage 2. The referee judges it. The PI signs it off together with SPEC.md.
+The prior-art playbook writes this file in stage 2. The referee judges it. The PI signs it off together with SPEC.md.
 
 ## Known results
 

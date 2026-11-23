@@ -8,7 +8,7 @@ Use this playbook for a number, a derivation, a dispersion relation or a paper's
 
 1. State the claim as one testable sentence, with its number, its tolerance and its falsifier.
 2. Search before you compute. If the result is known, cite the reference and the equation number. Otherwise mark it "from memory, unchecked".
-3. Write the expected value and the null in `scratch/check-<slug>/prediction.md` before you compute. The critic never sees this file.
+3. Write the expected value and the null in `scratch/prediction-<slug>.md` before you compute. It sits outside the check folder, because the critic works in that folder and must never see it.
 4. Write route one in `scratch/check-<slug>/route1.py` with `labstack.harness.Checks`. Write route two in `scratch/check-<slug>/route2.py`, by a different method that shares no code with route one. Run both with `uv run python`.
 5. Explain the number. Say why it has its value. Rule out the wrong quantity, factors of 2 and 2π, signs and units.
 6. Call `labstack:critic`, round 1, with the claim, its tolerance and its falsifier stated neutrally, and the paths of both routes. Leave out the expected value and any file that holds it. A live check on 2026-11-23 handed the critic a claim file with its prediction in it. Save the request and the whole report as `scratch/check-<slug>/review-<k>.md`.
