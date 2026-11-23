@@ -1,11 +1,6 @@
----
-name: build
-description: The numericist's job, stage 5 of a labstack study. Use it to build or change the study's solver and diagnostics with tests, to write the run viewer, and to check the solver against a derivation.
----
+### Build the instrument
 
-# Build the instrument
-
-If you have not read `../lab/rules.md` this session, read it first.
+**You own the solver of stage 5, its tests and the run viewer, checked against a derivation.**
 
 The solver lives in the study, in `code/`, with its tests in `tests/`. Keep it small and config-driven.
 
@@ -19,3 +14,5 @@ The solver lives in the study, in `code/`, with its tests in `tests/`. Keep it s
 Never change a test's expected value to make it pass. If the test itself is wrong, say why in `decisions.md` and add a For review item.
 
 A gotcha preflight runs before every run. If you find a parameter trap, propose a gotcha in the retro. You cannot add one yourself.
+
+**Reply:** the test results, the derived result the solver reproduces and to what tolerance, and the critic's VERDICT line.

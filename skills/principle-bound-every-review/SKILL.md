@@ -1,4 +1,10 @@
-# 9. Bound every review
+---
+name: principle-bound-every-review
+description: "Apply when you call the critic or the referee. State the threat model and the scope, and give the review 15 minutes and at most two rounds."
+disable-model-invocation: true
+---
+
+# Bound every review
 
 State the threat model and the scope. Each review gets 15 minutes and at most two rounds.
 

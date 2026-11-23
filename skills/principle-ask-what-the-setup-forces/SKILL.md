@@ -1,4 +1,10 @@
-# 3. Ask what the setup forces
+---
+name: principle-ask-what-the-setup-forces
+description: "Apply when you read meaning into a result. Ask whether the forcing, the normalisation, the boundary conditions or the initial state alone guarantee it."
+disable-model-invocation: true
+---
+
+# Ask what the setup forces
 
 Some results follow from the forcing or the normalisation alone.
 

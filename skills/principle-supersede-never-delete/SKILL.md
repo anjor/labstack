@@ -1,4 +1,10 @@
-# 12. Supersede, never delete
+---
+name: principle-supersede-never-delete
+description: "Apply when you correct a log entry, a decision, a claim or any committed record. Append the correction and keep the old text."
+disable-model-invocation: true
+---
+
+# Supersede, never delete
 
 Logs are append-only, and old documents get a banner.
 

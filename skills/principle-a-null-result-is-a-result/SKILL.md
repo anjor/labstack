@@ -1,4 +1,10 @@
-# 10. A null result is a result
+---
+name: principle-a-null-result-is-a-result
+description: "Apply when you write a pre-registration, or when a kill criterion is met. Write kill criteria before the runs, and treat a met one as a result."
+disable-model-invocation: true
+---
+
+# A null result is a result
 
 Kill criteria are written down before the runs.
 
