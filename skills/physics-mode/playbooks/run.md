@@ -2,6 +2,8 @@
 
 **You own the runs of stages 6 to 8 and their gates. The PI owns near misses, regime changes and going to production.**
 
+Before step 1, read these principle skills in full: `../../principle-predict-before-you-run/SKILL.md`, `../../principle-prove-the-regime/SKILL.md`, `../../principle-agents-decide-mechanics/SKILL.md`, `../../principle-a-null-result-is-a-result/SKILL.md`, `../../principle-save-every-judgment-as-data/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
+
 #### One run
 
 ```python

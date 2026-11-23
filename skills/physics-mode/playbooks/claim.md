@@ -2,7 +2,7 @@
 
 **You own the claims ledger of stage 9. The PI calls a finding.**
 
-Explain every number.
+Before step 1, read these principle skills in full: `../../principle-explain-every-number/SKILL.md`, `../../principle-ask-what-the-setup-forces/SKILL.md`, `../../principle-agents-decide-mechanics/SKILL.md`, `../../principle-supersede-never-delete/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
 
 1. Write each claim as a row of `claims.md`: the next free C<n>; the claim in one sentence, with its number and uncertainty; the falsifier, meaning the result that would make it false; status `open`; the evidence, as run IDs and derivation scripts; and an empty Verdicts cell.
 2. Compare each claim with its control run and with the null and trivial predictions of `prior.md`. Say in the evidence what the control shows. A result the control also shows is not a finding.

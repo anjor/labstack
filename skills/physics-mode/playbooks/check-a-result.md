@@ -2,6 +2,8 @@
 
 **You own the check: the claim, two routes and the evidence. The critic owns the verdict.**
 
+Before step 1, read these principle skills in full: `../../principle-search-before-you-compute/SKILL.md`, `../../principle-predict-before-you-run/SKILL.md`, `../../principle-two-routes-to-every-number/SKILL.md`, `../../principle-explain-every-number/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
+
 Use this playbook for a number, a derivation, a dispersion relation or a paper's result outside a study. Work in `scratch/check-<slug>/`, which git ignores at any depth.
 
 1. State the claim as one testable sentence, with its number, its tolerance and its falsifier.

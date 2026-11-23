@@ -2,6 +2,8 @@
 
 **You own the solver of stage 5, its tests and the run viewer, checked against a derivation.**
 
+Before step 1, read these principle skills in full: `../../principle-two-routes-to-every-number/SKILL.md`, `../../principle-explain-every-number/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
+
 The solver lives in the study, in `code/`, with its tests in `tests/`. Keep it small and config-driven.
 
 1. Read the equations and diagnostics in SPEC.md, and the derivations.

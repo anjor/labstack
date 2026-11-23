@@ -2,6 +2,8 @@
 
 **You own one block of a study, from orienting to the close-out commit.**
 
+Before step 1, read these principle skills in full: `../../principle-agents-decide-mechanics/SKILL.md`, `../../principle-save-every-judgment-as-data/SKILL.md`, `../../principle-supersede-never-delete/SKILL.md`.
+
 A block is one coherent unit, such as a derivation with its review, or a pilot with its gates. This playbook runs live and at night. In a live chat the PI may name the block. Otherwise step 4 picks it. You do no physics in this playbook. The stage's playbook does.
 
 #### The research cycle

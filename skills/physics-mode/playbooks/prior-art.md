@@ -2,7 +2,7 @@
 
 **You own `prior.md`, `SPEC.md` and the sign-off question, stages 2 and 3. The PI owns the sign-off.**
 
-Search before you compute. Predict before you run.
+Before step 1, read these principle skills in full: `../../principle-search-before-you-compute/SKILL.md`, `../../principle-ask-what-the-setup-forces/SKILL.md`, `../../principle-predict-before-you-run/SKILL.md`, `../../principle-a-null-result-is-a-result/SKILL.md`, `../../principle-write-like-the-field/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
 
 #### Stage 2: prior.md
 

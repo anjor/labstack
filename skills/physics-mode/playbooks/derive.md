@@ -2,7 +2,7 @@
 
 **You own the derivations of stage 4, each with a second route and the critic's verdict.**
 
-Two routes to every number.
+Before step 1, read these principle skills in full: `../../principle-two-routes-to-every-number/SKILL.md`, `../../principle-explain-every-number/SKILL.md`, `../../principle-bound-every-review/SKILL.md`.
 
 1. Pick the predictions in SPEC.md that a derivation can settle: the expected value, the null value, a limit case, a conserved quantity.
 2. Write each derivation as `derivations/<topic>.py`, with the harness:

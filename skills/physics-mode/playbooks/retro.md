@@ -2,6 +2,8 @@
 
 **You own the lessons of stage 11, and of any correction that repeats. The PI adopts the checks.**
 
+Before step 1, read these principle skills in full: `../../principle-save-every-judgment-as-data/SKILL.md`, `../../principle-supersede-never-delete/SKILL.md`.
+
 Each correction becomes the strongest thing that can enforce it.
 
 1. Read QUESTION.md, prior.md, SPEC.md, claims.md, decisions.md, QUESTIONS.md and the log.
