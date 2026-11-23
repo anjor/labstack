@@ -99,3 +99,11 @@ def test_terms_and_acceptance_read_exponents_as_numbers(tmp_path):
     assert q.terms("B") == {"defaults": {"energy_drift": 1e-4, "q_max": 2000.0}}
     (study / "acceptance.yaml").write_text("defaults: {tol: 1e-4}\n")  # as the PI might write it by hand
     assert nb.load_acceptance(study)["defaults"] == {"tol": 1e-4}
+
+
+def test_acceptance_keeps_a_string_that_looks_like_a_number(tmp_path):
+    study = make(tmp_path)
+    acc = nb.load_acceptance(study)
+    acc["runs"] = {"r1": {"label": "1e3", "tol": 1e-4}}
+    nb.save_acceptance(study, acc)
+    assert nb.load_acceptance(study)["runs"] == {"r1": {"label": "1e3", "tol": 1e-4}}

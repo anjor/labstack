@@ -35,6 +35,8 @@ The capital letter picks the option, and the command refuses a letter the questi
 
 You can also add `ANSWER: B` under the question by hand. To answer in your own words with no terms, add the line by hand and start it with a word. The next night shift then copies the terms and commits your edit. Write `VETO: <why>` under a For review item to veto it.
 
+Answer and veto before a night starts or after it stops, never while it runs. The guards read the working tree, so an edit you make during a session counts as the session's.
+
 Before the first night of Landau damping, write `studies/01-landau-damping/QUESTION.md`. Until you do, the first session asks you to and stops.
 
 ## Start a night shift and read the brief

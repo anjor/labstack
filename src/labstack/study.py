@@ -26,8 +26,13 @@ class Loader(yaml.SafeLoader):
     """safe_load, except that 1e-4 is a number. YAML 1.1 reads an exponent without a dot as a string."""
 
 
-Loader.add_implicit_resolver("tag:yaml.org,2002:float",
-                             re.compile(r"^[-+]?(?:\d+\.?\d*|\.\d+)[eE][-+]?\d+$"), list("-+0123456789."))
+class Dumper(yaml.SafeDumper):
+    """safe_dump that quotes a string such as "1e3", so Loader reads it back as a string."""
+
+
+for _cls in (Loader, Dumper):
+    _cls.add_implicit_resolver("tag:yaml.org,2002:float",
+                               re.compile(r"^[-+]?(?:\d+\.?\d*|\.\d+)[eE][-+]?\d+$"), list("-+0123456789."))
 
 ACCEPTANCE_HEADER = """\
 # The PI's terms. Code reads this file. Agents never edit it.
@@ -151,7 +156,7 @@ def load_acceptance(study: Path) -> dict:
 
 
 def save_acceptance(study: Path, acc: dict) -> None:
-    body = yaml.safe_dump(acc, sort_keys=False, allow_unicode=True, width=100)
+    body = yaml.dump(acc, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=100)
     (study / "acceptance.yaml").write_text(ACCEPTANCE_HEADER + body)
 
 

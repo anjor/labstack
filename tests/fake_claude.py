@@ -59,6 +59,16 @@ elif mode == "veto":
     questions.write_text(questions.read_text().replace(
         "## Answered", "### R1. Gate passed on the pilot.\nVETO: rerun it longer\n\n## Answered"))
     commit("veto for the PI")
+elif mode == "drop-veto":
+    questions = study / "QUESTIONS.md"
+    questions.write_text(questions.read_text().replace("VETO: rerun it longer\n", ""))
+    commit("tidy the questions")
+elif mode == "move-veto":
+    questions = study / "QUESTIONS.md"
+    text = questions.read_text().replace("### R1. Gate passed on the pilot.\nVETO: rerun it longer\n", "")
+    questions.write_text(text.replace("## Answered\n", "## Answered\n\n### R1. Gate passed on the pilot.\n"
+                                      "- VETO: rerun it longer\n- Handled (s-1): reran it.\n"))
+    commit("handle the veto")
 elif mode == "done":
     status = study / "STATUS.md"
     status.write_text(status.read_text().replace("Stage: 1 Question", "Stage: done"))

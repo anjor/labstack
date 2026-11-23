@@ -117,6 +117,23 @@ def test_session_that_vetoes_for_the_pi_stops(repo, monkeypatch):
     assert "VETO line" in night(repo, "veto", monkeypatch, max_sessions=2)
 
 
+def pi_vetoes(repo: Path) -> None:
+    questions = repo / "studies/t/QUESTIONS.md"
+    questions.write_text(questions.read_text().replace(
+        "## Answered", "### R1. Gate passed on the pilot.\nVETO: rerun it longer\n\n## Answered"))
+    git(repo, "commit", "-qam", "PI vetoes R1")
+
+
+def test_session_that_drops_the_pis_veto_stops(repo, monkeypatch):
+    pi_vetoes(repo)
+    assert "removed a VETO line" in night(repo, "drop-veto", monkeypatch, max_sessions=2)
+
+
+def test_session_that_moves_a_handled_veto_goes_on(repo, monkeypatch):
+    pi_vetoes(repo)
+    assert night(repo, "move-veto", monkeypatch, max_sessions=1).startswith("session cap")
+
+
 def test_study_done_stops(repo, monkeypatch):
     assert night(repo, "done", monkeypatch).startswith("study done")
     assert sessions(repo) == 1
