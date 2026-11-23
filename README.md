@@ -49,7 +49,7 @@ uv run labstack brief studies/01-landau-damping    # in the morning
 
 Each session invokes physics-mode and runs its night-session playbook. The night shift copies the plugin to `.labstack/plugin` at the start of the night and loads that copy, so the rules stay fixed all night.
 
-The night shift stops at the session cap, when a Blocking question waits for you, when the study is done, when a session fails, and when a session breaks a guard. `brief` prints why it stopped, the six-item brief and the questions that wait for you.
+The night shift stops at the session cap of six sessions in any 12 hours, when a Blocking question waits for you, when the study is done, when a session fails, and when a session breaks a guard. `brief` prints why it stopped, the six-item brief and the questions that wait for you.
 
 ## Keep the Mac awake
 
@@ -100,17 +100,3 @@ The guards run only at night. In a chat, you watch the work, and the mode follow
 ### Identities and transcripts
 
 Agent commits carry the committer `labstack-agent`, at night and in a chat. A chat's commits say `[live]` in the message. The night shift's own commits carry `labstack-nightshift`. Your answers are committed under your own git identity. Every session's stream-json transcript is kept in `.labstack/transcripts/`, read-only and git-ignored. Nothing deletes them. `.labstack/night.jsonl` records each session, its cost and each stop.
-
-## What I cut from the design, and why
-
-- **The code reviewer.** There is no external solver. The solver lives in the study, and the critic checks it against a derivation. Add the reviewer with the first external solver, such as GANDALF.
-- **The launcher and the compute ledger.** There is no GPU. Runs are local, and SPEC.md sets a budget in sessions and CPU minutes.
-- **The editor, the paper tools and the consistency checker.** Stage 10 is yours.
-- **The literature tool.** The prior-art playbook and the referee use web search. Build `fetch_cmm.py`-style tools when a citation goes wrong.
-- **Schedules.** No hourly fetch, morning job or weekly arXiv watch. You start the night shift, and each session rewrites the brief at its close-out.
-- **Separate `/brief`, `/decide`, `/new-study` and `/blind-test` skills.** physics-mode answers a status request with the brief, `labstack answer` records a decision, `labstack new` starts a study, and the derive playbook's second route is the blind test.
-- **The referee panel across model families.** One referee on Opus. Only you read its reports.
-- **Block-convergence and per-sector budget gates.** `steady` and `balance` cover the one-study case. Add them when a study needs them.
-- **An agent-usage share.** The budget is the session cap: six sessions in any 12 hours, 40 minutes each. The brief shows the cost so far.
-- **Study 04's guard machinery.** No transcript checks, stash recovery, provenance checks or report-format rules, and no hooks. Permissions and one post-session git check cover the threat model above.
-- **Code-side vetoes.** Code applies `ANSWER:` lines only. Agents act on `VETO:` lines. The guard stops a session that writes or removes either.
