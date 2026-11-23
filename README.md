@@ -69,7 +69,7 @@ To run with the lid closed, run `sudo pmset -a disablesleep 1` before the night 
 | Worker contract | `skills/physics-mode/worker.md` | The rules every agent the mode starts reads first |
 | Notebook rules | `skills/physics-mode/notebook.md` | The study files, commits, questions to the PI, saved reviews, the log, claims and the instruments |
 | Playbooks | `skills/physics-mode/playbooks/` | `check-a-result` outside a study, `next-block` for one block of a study, `night-session`, and the stages: `prior-art` (2 and 3), `derive` (4), `build` (5), `run` (6 to 8), `claim` (9) and `retro` (11) |
-| Principles | `skills/principle-<slug>/` | The twelve rules, one skill each. The mode reads one when it applies |
+| Principles | `skills/principle-<slug>/` | The twelve rules, one skill each. Each playbook names the ones it applies, and the agent reads them before step 1. Night sessions skipped them until the playbooks named them |
 | Checkers | `agents/` | `critic`, blind to conclusions, recomputes from raw outputs. `referee` reads the literature and judges premise, regime and novelty. Each review gets 15 minutes and two rounds. INCONCLUSIVE is never a pass |
 | Study template | `templates/study/` | QUESTION.md, prior.md, SPEC.md, STATUS.md, BRIEF.md, QUESTIONS.md, decisions.md, claims.md, runs.md, acceptance.yaml, log/ and view_run.py. `uv run labstack new <path> --domain <d>` copies it |
 | Night shift | `src/labstack/nightshift.py` | Starts fresh headless sessions, one block each, and runs the guards after each |
