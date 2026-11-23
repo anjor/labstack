@@ -1,6 +1,9 @@
 {
   "name": "labstack",
-  "version": "0.1.0",
-  "description": "AI coworkers for computational physics: a lab manager, makers, a blind critic, a referee and a night shift.",
+  "version": "0.2.0",
+  "description": "physics-mode, a working mode for computational physics: playbooks, principle skills, a blind critic, a referee and a night shift.",
+  "author": {
+    "name": "Anjor Kanekar"
+  },
   "license": "MIT"
 }
