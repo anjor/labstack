@@ -143,7 +143,7 @@ def preflight(study: Path, config: dict) -> list[str]:
 def new_run(study: Path, label: str, config: dict) -> Path:
     """Create runs/<run id>/ with the config and a meta record. Refuses before the sign-off."""
     if not any(k.startswith("SPEC.md#") for k in nb.load_acceptance(study)["frozen"]):
-        raise RuntimeError("SPEC.md is not signed off. Runs wait for the PI's sign-off (principle 2).")
+        raise RuntimeError("SPEC.md is not signed off. Runs wait for the PI's sign-off (predict before you run).")
     if problems := preflight(study, config):
         raise RuntimeError("preflight refused the run: " + "; ".join(problems))
     now = dt.datetime.now(dt.timezone.utc)

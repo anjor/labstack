@@ -2,9 +2,9 @@
   "$comment": [
     "Permissions for night-shift sessions, design section 4.4. Agents never edit this file.",
     "Free: reading, derivations, local runs, analysis and edits inside the study folder (allow, and acceptEdits).",
-    "Log and continue: passing a gate on a SUPPORTED verdict and choosing the next block. The lab skill logs them for the PI's veto.",
-    "Options to the PI: near misses, tolerances, frozen sections, findings and closing a study. They go to QUESTIONS.md; acceptance.yaml and frozen sections are guarded.",
-    "Never: anything that leaves the repo, pushing, rewriting history, and editing the harness, principles, agents, skills or the PI's files (deny).",
+    "Log and continue: passing a gate on a SUPPORTED verdict and choosing the next block. The physics-mode skill logs them for the PI's veto.",
+    "Options to the PI: near misses, tolerances, frozen sections, findings and closing a study. They go to QUESTIONS.md; acceptance.yaml and frozen sections are guarded, and only the PI runs labstack answer.",
+    "Never: anything that leaves the repo, pushing, rewriting history, and editing the harness, agents, skills or the PI's files (deny).",
     "Anything not allowed here is refused, because sessions run with --permission-prompts none."
   ],
   "permissions": {
@@ -95,11 +95,11 @@
       "Bash(uv pip*)",
       "Bash(pip *)",
       "Bash(rm *)",
+      "Bash(uv run labstack answer*)",
       "Edit(./src/**)",
       "Edit(./tests/**)",
       "Edit(./skills/**)",
       "Edit(./agents/**)",
-      "Edit(./principles/**)",
       "Edit(./templates/**)",
       "Edit(./domains/**)",
       "Edit(./.claude/**)",
@@ -117,7 +117,6 @@
       "Write(./tests/**)",
       "Write(./skills/**)",
       "Write(./agents/**)",
-      "Write(./principles/**)",
       "Write(./templates/**)",
       "Write(./domains/**)",
       "Write(./.claude/**)",

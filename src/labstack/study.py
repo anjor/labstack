@@ -95,6 +95,25 @@ def add_blocking_question(study: Path, text: str) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
+def add_answer(study: Path, qid: str, text: str) -> None:
+    """Write `ANSWER: <text>` after the last non-blank line of question qid in QUESTIONS.md.
+
+    The question's block ends at the next `### ` or `## ` heading. Raises ValueError if the
+    question does not exist or already has an ANSWER line.
+    """
+    path = study / "QUESTIONS.md"
+    lines = path.read_text().splitlines()
+    start = next((i for i, line in enumerate(lines) if (m := QUESTION_RE.match(line)) and m.group(1) == qid), None)
+    if start is None:
+        raise ValueError(f"{qid} is not in {path}")
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith(("### ", "## "))), len(lines))
+    if any(ANSWER_RE.match(line) for line in lines[start + 1:end]):
+        raise ValueError(f"{qid} has an answer already")
+    last = max(i for i in range(start, end) if lines[i].strip())
+    lines.insert(last + 1, f"ANSWER: {text}")
+    path.write_text("\n".join(lines) + "\n")
+
+
 def stage(study: Path) -> str:
     m = re.search(r"^Stage:\s*(.+)$", (study / "STATUS.md").read_text(), re.M)
     return m.group(1).strip() if m else ""
