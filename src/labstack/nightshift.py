@@ -36,7 +36,7 @@ You are session {sid} of labstack's night shift, working on the study in {study}
 This is session {k} of at most {n} tonight. It started at {start} UTC.
 The night shift ends it at {end} UTC, {minutes} minutes after the start.
 Nobody is watching and nobody can answer. Decisions for the PI go in {study}/QUESTIONS.md.
-Invoke the labstack:lab skill and follow it. Do one block, log it, and commit before you end.
+Invoke the labstack:physics-mode skill and run its night-session playbook. Do one block, log it, and commit before you end.
 """
 
 
@@ -129,7 +129,7 @@ class NightShift:
         """
         self.plugin = self.state / "plugin"
         shutil.rmtree(self.plugin, ignore_errors=True)
-        for part in (".claude-plugin", "skills", "agents", "principles", "domains"):
+        for part in (".claude-plugin", "skills", "agents", "domains"):
             shutil.copytree(ROOT / part, self.plugin / part)
 
     def preflight(self) -> str | None:
@@ -202,7 +202,7 @@ class NightShift:
         for line in git(self.repo, "diff", "--name-status", "--no-renames", before, "HEAD").splitlines():
             status, path = line.split("\t", 1)
             if not path.startswith(prefix):
-                problems.append(f"changed {path}, outside the study (harness, principles, agents or skills)")
+                problems.append(f"changed {path}, outside the study (harness, skills or agents)")
                 continue
             rel = path[len(prefix):]
             if rel in PI_FILES:

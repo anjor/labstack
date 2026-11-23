@@ -1,7 +1,7 @@
 """The study notebook as data: questions, answers, the acceptance file, frozen sections and the lint.
 
 Code reads the PI's judgments from here. Agents write prose. The PI writes ANSWER lines.
-The night shift turns each answer into terms in acceptance.yaml.
+The night shift and `labstack answer` turn each answer into terms in acceptance.yaml.
 """
 
 import hashlib
@@ -22,7 +22,7 @@ TERM_KEYS = ("defaults", "runs", "freeze")  # what an answer may change in accep
 
 ACCEPTANCE_HEADER = """\
 # The PI's terms. Code reads this file. Agents never edit it.
-# The night shift adds the terms of each option the PI picks in QUESTIONS.md.
+# The night shift and `labstack answer` add the terms of each option the PI picks in QUESTIONS.md.
 # domain picks domains/<domain>/gotchas.py; defaults and runs hold gate limits;
 # frozen holds "file#heading": sha256 for each signed-off section.
 """
@@ -92,6 +92,40 @@ def add_blocking_question(study: Path, text: str) -> None:
     start = next(i for i, line in enumerate(lines) if line.strip().lower().startswith("## blocking"))
     end = next((i for i in range(start + 1, len(lines)) if SECTION_RE.match(lines[i])), len(lines))
     lines[end:end] = [*text.rstrip().splitlines(), ""]
+    path.write_text("\n".join(lines) + "\n")
+
+
+def add_answer(study: Path, qid: str, text: str) -> None:
+    """Write `ANSWER: <text>` after the last non-blank line of question qid in QUESTIONS.md.
+
+    The text starts with the capital letter of one of the question's options, whose terms must
+    parse. Raises ValueError, writing nothing, otherwise.
+    """
+    hint = "Start the answer with the capital letter of an option, such as A. To answer in your own words, with no terms, add the ANSWER line by hand."
+    path = study / "QUESTIONS.md"
+    if "\n" in text or "\r" in text:
+        raise ValueError("An answer is one line.")
+    q = next((q for q in questions(study) if q.qid == qid), None)
+    if q is None:
+        raise ValueError(f"{qid} is not in {path}")
+    if any(ANSWER_RE.match(line) for line in q.lines):
+        raise ValueError(f"{qid} has an answer already")
+    m = LETTER_RE.match(text)
+    if m is None:
+        raise ValueError(hint)
+    letter = m.group(1)
+    if letter not in {o.group(1) for line in q.lines if (o := OPTION_RE.match(line.strip()))}:
+        raise ValueError(f"{qid} has no option ({letter}). {hint}")
+    try:
+        q.terms(letter)
+    except yaml.YAMLError as e:
+        raise ValueError(f"{qid} option ({letter}) has a terms block that is not valid YAML: {e}") from e
+    lines = path.read_text().splitlines()
+    start = next(i for i, line in enumerate(lines) if (h := QUESTION_RE.match(line)) and h.group(1) == qid)
+    end = next((i for i in range(start + 1, len(lines)) if QUESTION_RE.match(lines[i]) or SECTION_RE.match(lines[i])),
+               len(lines))
+    last = max(i for i in range(start, end) if lines[i].strip())
+    lines.insert(last + 1, f"ANSWER: {text}")
     path.write_text("\n".join(lines) + "\n")
 
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "labstack",
+  "description": "labstack, AI coworkers for computational physics, as one plugin.",
+  "owner": {
+    "name": "Anjor Kanekar"
+  },
+  "plugins": [
+    {
+      "name": "labstack",
+      "source": "./",
+      "description": "physics-mode, a working mode for computational physics: playbooks, principle skills, a blind critic, a referee and a night shift."
+    }
+  ]
+}

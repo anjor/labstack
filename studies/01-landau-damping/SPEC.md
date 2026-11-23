@@ -1,6 +1,6 @@
 # Pre-registration
 
-The prior-art skill writes this file in stage 3. When the PI signs it off, every `##` section is frozen. A frozen section never changes. To add something later, add a new section and ask the PI to freeze it.
+The prior-art playbook writes this file in stage 3. When the PI signs it off, every `##` section is frozen. A frozen section never changes. To add something later, add a new section and ask the PI to freeze it.
 
 ## Equations
 

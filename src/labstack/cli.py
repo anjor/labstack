@@ -1,15 +1,18 @@
 """The labstack command line. Run `uv run labstack --help`."""
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 from labstack import TEMPLATE
 from labstack import study as nb
 from labstack.harness import run_all
-from labstack.nightshift import MAX_MINUTES, MAX_SESSIONS, NightShift, pid_alive, read_log
+from labstack.nightshift import MAX_MINUTES, MAX_SESSIONS, NightShift, git, now, pid_alive, read_log
 
 
 def repo_root(path: Path) -> Path:
@@ -36,13 +39,17 @@ def night(args: argparse.Namespace) -> None:
     shift.run()
 
 
+def night_running(repo: Path) -> bool:
+    lock = repo / ".labstack" / "night.lock"
+    return lock.exists() and pid_alive(int(lock.read_text() or 0))
+
+
 def brief(study: Path) -> None:
-    """The night shift's state, the lab manager's brief, and the questions that wait for the PI."""
+    """The night shift's state, the study's brief, and the questions that wait for the PI."""
     study = study.resolve()
     repo = repo_root(study)
     events = read_log(repo / ".labstack" / "night.jsonl")
-    lock = repo / ".labstack" / "night.lock"
-    if lock.exists() and pid_alive(int(lock.read_text() or 0)):
+    if night_running(repo):
         print("Night shift: running.")
     elif stops := [e for e in events if e["event"] == "stop"]:
         print(f"Night shift: stopped at {stops[-1]['time']}: {stops[-1]['reason']}")
@@ -59,6 +66,39 @@ def brief(study: Path) -> None:
     if problems := nb.lint(study):
         print("\nNotebook problems the next session will fix:")
         print("".join(f"- {p}\n" for p in problems), end="")
+
+
+def answer(study: Path, qid: str, text: str) -> None:
+    """Write the PI's answer, copy its terms into acceptance.yaml, and commit both as the PI."""
+    if os.environ.get("LABSTACK_SESSION"):
+        sys.exit("labstack answer is the PI's command. A night session cannot run it.")
+    study = study.resolve()
+    repo = repo_root(study)
+    if night_running(repo):
+        sys.exit("A night shift is running. Answer after it stops. Its guard would blame the session "
+                 "for the new ANSWER line.")
+    try:
+        nb.add_answer(study, qid, text)
+    except ValueError as e:
+        sys.exit(str(e))
+    applied = nb.apply_answers(study, now().date().isoformat())
+    acc = nb.load_acceptance(study)
+    for d in acc["decisions"]:
+        if d["question"] not in applied:
+            continue
+        sections = [key for key in acc["frozen"] if key.split("#", 1)[0] in d["froze"]]
+        if d["terms"] or sections:
+            terms = yaml.safe_dump(d["terms"], default_flow_style=True, sort_keys=False).strip()
+            print(f"{d['question']}: applied terms {terms}; froze {', '.join(sections) or 'nothing'}")
+        else:
+            print(f"{d['question']}: the answer carried no terms.")
+    if qid not in applied:
+        print(f"{qid}: acceptance.yaml recorded this question before, so no terms changed.")
+    paths = [str(study / "QUESTIONS.md"), str(study / "acceptance.yaml")]
+    message = f"PI: answer {qid} ({text})"
+    git(repo, "add", "--", *paths)
+    git(repo, "commit", "-q", "-m", message, "--", *paths)
+    print(f"Committed: {message}")
 
 
 def check(study: Path) -> None:
@@ -83,6 +123,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--claude", default="claude", help="the Claude Code executable")
     p.add_argument("--stop-on-new-question", action="store_true", help="stop after any session that asks a question")
     sub.add_parser("brief", help="show the night shift's state and the morning brief").add_argument("study", type=Path)
+    p = sub.add_parser("answer", help="answer a question in QUESTIONS.md, apply its terms and commit")
+    p.add_argument("study", type=Path)
+    p.add_argument("qid", help="the question, such as Q3")
+    p.add_argument("text", nargs="+", help="the option's letter, then any notes for the agents")
     sub.add_parser("check", help="lint the notebook and check frozen sections").add_argument("study", type=Path)
     sub.add_parser("derive", help="run every derivation script of a study").add_argument("study", type=Path)
     args = parser.parse_args(argv)
@@ -92,6 +136,8 @@ def main(argv: list[str] | None = None) -> None:
         night(args)
     elif args.cmd == "brief":
         brief(args.study)
+    elif args.cmd == "answer":
+        answer(args.study, args.qid, " ".join(args.text))
     elif args.cmd == "check":
         check(args.study)
     elif args.cmd == "derive":

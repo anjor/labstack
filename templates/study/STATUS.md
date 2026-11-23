@@ -1,6 +1,6 @@
 # Status
 
-The front page. The lab manager updates it at the end of every session. The night shift reads the Stage line and stops when it says `done`.
+The front page. The next-block playbook updates it at the end of every block. The night shift reads the Stage line and stops when it says `done`.
 
 Stage: 1 Question
 

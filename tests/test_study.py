@@ -1,7 +1,9 @@
-"""The notebook parser: options and terms, and the lint."""
+"""The notebook parser: options and terms, answers, and the lint."""
 
 import shutil
 from pathlib import Path
+
+import pytest
 
 from labstack import TEMPLATE
 from labstack import study as nb
@@ -23,11 +25,28 @@ ANSWER: (B) and keep the old run
 """
 
 
-def make(tmp_path: Path) -> Path:
+TWO = """
+### Q1. Sign off SPEC.md? (s-1)
+
+- (A) Sign off.
+- (B) Rethink.
+
+Recommendation: (A).
+
+### Q2. Which time step? (s-1)
+
+- (A) dt/2.
+- (B) dt/4.
+
+Recommendation: (A).
+"""
+
+
+def make(tmp_path: Path, blocking: str = QUESTION) -> Path:
     study = tmp_path / "s"
     shutil.copytree(TEMPLATE, study)
     path = study / "QUESTIONS.md"
-    path.write_text(path.read_text().replace("## Open, not blocking", QUESTION + "\n## Open, not blocking"))
+    path.write_text(path.read_text().replace("## Open, not blocking", blocking + "\n## Open, not blocking"))
     return study
 
 
@@ -49,3 +68,24 @@ def test_lint_catches_a_supported_claim_without_a_review(tmp_path):
     (study / "reviews").mkdir()
     (study / "reviews" / "x.md").write_text("# Review\n\nRequest:\nx\n\nReport:\nVERDICT: SUPPORTED\n")
     assert nb.lint(study) == []
+
+
+def test_add_answer_lands_under_its_own_question(tmp_path):
+    study = make(tmp_path, TWO)
+    nb.add_answer(study, "Q1", "B, and widen the window")
+    nb.add_answer(study, "Q2", "A")
+    q1, q2 = nb.questions(study)
+    assert (q1.answer, q1.letter(), q2.answer) == ("B, and widen the window", "B", "A")
+    lines = (study / "QUESTIONS.md").read_text().splitlines()
+    for answer in ("ANSWER: B, and widen the window", "ANSWER: A"):
+        i = lines.index(answer)
+        assert (lines[i - 1], lines[i + 1]) == ("Recommendation: (A).", "")
+
+
+def test_add_answer_refuses_an_unknown_or_answered_question(tmp_path):
+    study = make(tmp_path)  # Q3 has an answer
+    before = (study / "QUESTIONS.md").read_text()
+    for qid in ("Q9", "Q3"):
+        with pytest.raises(ValueError):
+            nb.add_answer(study, qid, "A")
+    assert (study / "QUESTIONS.md").read_text() == before
