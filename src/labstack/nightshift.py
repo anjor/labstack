@@ -213,16 +213,16 @@ class NightShift:
                 if new is None or not new.startswith(old):
                     problems.append(f"rewrote {path}, which is append-only")
         problems += nb.frozen_violations(self.study_dir)
-        problems += self.new_answer_lines(before)
+        problems += self.new_pi_lines(before)
         return problems
 
-    def new_answer_lines(self, before: str) -> list[str]:
-        """ANSWER lines are the PI's words. A session that adds one has answered for the PI."""
+    def new_pi_lines(self, before: str) -> list[str]:
+        """ANSWER and VETO lines are the PI's words. A session that adds one has spoken for the PI."""
         path = f"{self.study}/QUESTIONS.md"
         old = git(self.repo, "show", f"{before}:{path}", check=False).splitlines()
         new = (self.repo / path).read_text().splitlines()
-        added = answer_lines(new) - answer_lines(old)
-        return [f"wrote an ANSWER line in QUESTIONS.md: {a}" for a in added]
+        added = pi_lines(new) - pi_lines(old)
+        return [f"wrote {'a VETO' if nb.VETO_RE.match(a) else 'an ANSWER'} line in QUESTIONS.md: {a}" for a in added]
 
     def write_guard_question(self, sid: str, before: str, problems: list[str]) -> None:
         after = self.head()
@@ -293,8 +293,8 @@ def kill_group(proc: subprocess.Popen) -> None:
             continue
 
 
-def answer_lines(lines: list[str]) -> Counter:
-    return Counter(line.strip() for line in lines if nb.ANSWER_RE.match(line))
+def pi_lines(lines: list[str]) -> Counter:
+    return Counter(line.strip() for line in lines if nb.ANSWER_RE.match(line) or nb.VETO_RE.match(line))
 
 
 def pid_alive(pid: int) -> bool:

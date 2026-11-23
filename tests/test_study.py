@@ -89,3 +89,13 @@ def test_add_answer_refuses_an_unknown_or_answered_question(tmp_path):
         with pytest.raises(ValueError):
             nb.add_answer(study, qid, "A")
     assert (study / "QUESTIONS.md").read_text() == before
+
+
+def test_terms_and_acceptance_read_exponents_as_numbers(tmp_path):
+    study = make(tmp_path)
+    path = study / "QUESTIONS.md"
+    path.write_text(path.read_text().replace("defaults: {dt_factor: 0.5}", "defaults: {energy_drift: 1e-4, q_max: 2E3}"))
+    [q] = nb.questions(study)
+    assert q.terms("B") == {"defaults": {"energy_drift": 1e-4, "q_max": 2000.0}}
+    (study / "acceptance.yaml").write_text("defaults: {tol: 1e-4}\n")  # as the PI might write it by hand
+    assert nb.load_acceptance(study)["defaults"] == {"tol": 1e-4}

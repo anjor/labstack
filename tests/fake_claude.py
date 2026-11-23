@@ -54,6 +54,11 @@ elif mode == "answer":
         "## For review",
         "### Q1. Which step?\n\n- (A) dt/2.\n- (B) dt/4.\n\nRecommendation: (A).\nANSWER: A\n\n## For review"))
     commit("answer for the PI")
+elif mode == "veto":
+    questions = study / "QUESTIONS.md"
+    questions.write_text(questions.read_text().replace(
+        "## Answered", "### R1. Gate passed on the pilot.\nVETO: rerun it longer\n\n## Answered"))
+    commit("veto for the PI")
 elif mode == "done":
     status = study / "STATUS.md"
     status.write_text(status.read_text().replace("Stage: 1 Question", "Stage: done"))

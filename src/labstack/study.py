@@ -15,10 +15,19 @@ import yaml
 SECTION_RE = re.compile(r"^##\s+(.+?)\s*$")
 QUESTION_RE = re.compile(r"^###\s+(Q\d+)\b[.:]?\s*(.*)$")
 ANSWER_RE = re.compile(r"^\s*[>*-]*\s*ANSWER:\s*(.*)$")
+VETO_RE = re.compile(r"^\s*[>*-]*\s*VETO:\s*(.*)$")
 LETTER_RE = re.compile(r"^\(?([A-Z])\)?(?=[\s.,:;]|$)")
 OPTION_RE = re.compile(r"^[-*]?\s*\**\(([A-Z])\)")
 VERDICT_RE = re.compile(r"^\s*VERDICT:\s*(SUPPORTED|REFUTED|INCONCLUSIVE)\b", re.M)
 TERM_KEYS = ("defaults", "runs", "freeze")  # what an answer may change in acceptance.yaml
+
+
+class Loader(yaml.SafeLoader):
+    """safe_load, except that 1e-4 is a number. YAML 1.1 reads an exponent without a dot as a string."""
+
+
+Loader.add_implicit_resolver("tag:yaml.org,2002:float",
+                             re.compile(r"^[-+]?(?:\d+\.?\d*|\.\d+)[eE][-+]?\d+$"), list("-+0123456789."))
 
 ACCEPTANCE_HEADER = """\
 # The PI's terms. Code reads this file. Agents never edit it.
@@ -57,7 +66,7 @@ class Question:
             s = line.strip()
             if inside:
                 if s.startswith("```"):
-                    return yaml.safe_load(textwrap.dedent("\n".join(buf))) or {}
+                    return yaml.load(textwrap.dedent("\n".join(buf)), Loader) or {}
                 buf.append(line)
             elif m := OPTION_RE.match(s):
                 current = m.group(1)
@@ -135,7 +144,7 @@ def stage(study: Path) -> str:
 
 
 def load_acceptance(study: Path) -> dict:
-    acc = yaml.safe_load((study / "acceptance.yaml").read_text()) or {}
+    acc = yaml.load((study / "acceptance.yaml").read_text(), Loader) or {}
     for key, empty in (("domain", "none"), ("defaults", {}), ("runs", {}), ("frozen", {}), ("decisions", [])):
         acc[key] = acc.get(key) or empty
     return acc

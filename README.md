@@ -88,7 +88,7 @@ After each session the night shift checks the session's commits. It stops the ni
 - changed `QUESTION.md` or `acceptance.yaml`, which are yours;
 - changed a frozen section of SPEC.md;
 - rewrote a line of the log or `decisions.md`, which are append-only;
-- wrote an `ANSWER:` line;
+- wrote an `ANSWER:` or `VETO:` line;
 - left its branch or rewrote history.
 
 The threat model is honest mistakes and hopeful readings. The guards do not defend against a hostile agent. A session can still run Python that writes anywhere on disk. The guards see only what reaches git, and a file outside git can be changed unseen.
@@ -111,4 +111,4 @@ Agent commits carry the committer `labstack-agent`, at night and in a chat. A ch
 - **Block-convergence and per-sector budget gates.** `steady` and `balance` cover the one-study case. Add them when a study needs them.
 - **An agent-usage share.** The budget is the session cap: six sessions in any 12 hours, 40 minutes each. The brief shows the cost so far.
 - **Study 04's guard machinery.** No transcript checks, stash recovery, provenance checks or report-format rules, and no hooks. Permissions and one post-session git check cover the threat model above.
-- **Code-side vetoes.** Code reads `ANSWER:` lines only. Agents handle `VETO:` lines.
+- **Code-side vetoes.** Code applies `ANSWER:` lines only. Agents act on `VETO:` lines. The guard stops a session that writes either.

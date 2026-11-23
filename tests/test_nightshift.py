@@ -113,6 +113,10 @@ def test_session_that_answers_for_the_pi_stops(repo, monkeypatch):
     assert "ANSWER line" in night(repo, "answer", monkeypatch, max_sessions=2)
 
 
+def test_session_that_vetoes_for_the_pi_stops(repo, monkeypatch):
+    assert "VETO line" in night(repo, "veto", monkeypatch, max_sessions=2)
+
+
 def test_study_done_stops(repo, monkeypatch):
     assert night(repo, "done", monkeypatch).startswith("study done")
     assert sessions(repo) == 1
