@@ -8,12 +8,16 @@ It is step 1 of the design in `krmhd-research/docs/physics_stack.md`, cut down t
 
 ## Use it in a chat
 
-Install labstack from this repo's marketplace, once:
+Install labstack from this repo's marketplace on GitHub, once:
 
 ```sh
-claude plugin marketplace add ~/repos/anjor/labstack
+claude plugin marketplace add anjor/labstack
 claude plugin install labstack@labstack
 ```
+
+The install clones the repo and copies only tracked files. A local path, `marketplace add ~/repos/anjor/labstack`, would copy the whole working tree, `.venv` included, about 190 MB.
+
+The plugin has no `version`, so its version is the commit SHA of `main`. To pick up merged changes, run `claude plugin marketplace update labstack` and `claude plugin update labstack@labstack`, then restart Claude Code. The night shift does not need this, because it copies the skills from the working tree each night.
 
 Then run `claude` from the repo and type `/labstack:physics-mode`. Ask it to check a result, to run the next block of a study, or for a study's status. Start a study with `uv run labstack new studies/<NN-slug> --domain <d>`. The mode drafts `QUESTION.md` in chat, and you write the file.
 
