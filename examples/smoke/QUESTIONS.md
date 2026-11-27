@@ -27,9 +27,14 @@ The referee found the premise an honest smoke test: textbook, forced by linearit
 
 Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261121-135048-1-referee.md. Cost: SPEC.md freezes, and later changes need a new section.
 ANSWER: A
+Handled (s-20261127-103917): SPEC.md is frozen and its terms are in acceptance.yaml. Stage 4 went ahead.
 
 ## For review
 
 Gates passed and decisions made, newest first, for your veto.
+
+### R1. Stage 4 gate passed: derivations C1 and C2 (s-20261127-103917)
+
+Peak slope is exactly -gamma; the half-period energy ratio is exactly exp(-2 gamma pi/omega_d); `VERDICT: SUPPORTED` in reviews/s-20261127-103917-1-critic.md. See decisions.md row of 2026-11-27 and the log entry.
 
 ## Answered

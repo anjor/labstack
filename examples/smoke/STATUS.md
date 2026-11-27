@@ -2,18 +2,18 @@
 
 A damped oscillator, m x'' + c x' + k x = 0 (underdamped), decays at γ = c/(2m), and a numerical solution should recover it.
 
-Stage: 4 Derive
+Stage: 5 Instrument
 
 ## Next block
 
-Stage 4: derivations of the analytic solution, the energy ripple and the peak-fit slope, each with a second route. They need no run budget.
+Stage 5: the RK4 solver in code/, its tests in tests/, and view_run.py. The solver must match the analytic solution of derivations/oscillator.py, then pass the critic.
 
 ## Queue
 
-1. Derivations (stage 4): ready
-2. Solver, tests and view_run.py (stage 5): ready
-3. Pilot and controls (stage 6): waits for the sign-off, Q1
+1. Solver, tests and view_run.py (stage 5): ready
+2. Pilot and controls (stage 6): ready after stage 5; Q1 is answered and SPEC.md is frozen
 
 ## Sessions, newest first
 
+- s-20261127-103917: done: stage 4 derivations with two routes; critic SUPPORTED (C1, C2).
 - s-20261121-135048: done: prior.md and SPEC.md drafted, referee SUPPORTED, sign-off question Q1 raised.
