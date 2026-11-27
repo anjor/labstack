@@ -29,9 +29,23 @@ Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261121-135048
 ANSWER: A
 Handled (s-20261127-103917): SPEC.md is frozen and its terms are in acceptance.yaml. Stage 4 went ahead.
 
+### Q2. Where should the study's tests live? (s-20261127-104326)
+
+Writes to examples/smoke/tests/ are denied by the permission settings, and scratch/ is git-ignored. The tests are in code/test_oscillator.py, and 6 pass. The build playbook names tests/.
+
+- (A) Keep them in code/. Cost: none.
+- (B) Allow writes to tests/ and move them there. Cost: one settings change from you, a small block next session.
+- (C) Other, in your words.
+
+Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261127-104326-1-critic.md; the tests pass from code/. Cost: the layout differs from the playbook.
+
 ## For review
 
 Gates passed and decisions made, newest first, for your veto.
+
+### R2. Stage 5 gate passed: RK4 solver and viewer (s-20261127-104326)
+
+6 tests pass; e = 5.65e-9 at dt = 0.01; fourth-order error; `VERDICT: SUPPORTED` in reviews/s-20261127-104326-1-critic.md. Tests sit in code/ (see Q2). See the decisions.md row of 2026-11-27.
 
 ### R1. Stage 4 gate passed: derivations C1 and C2 (s-20261127-103917)
 

@@ -1,0 +1,8 @@
+# Main run parameters from SPEC.md (dimensionless, time in 1/omega_0). Used by the tests and as the pilot template.
+m: 1.0
+k: 1.0
+c: 0.2
+x0: 1.0
+v0: 0.0
+dt: 0.01
+tmax: 60.0
