@@ -46,7 +46,7 @@ def main():
         ]
         if g:
             res.insert(1, gates.converged("gamma_meas dt 0.005 vs 0.0025", gm[1], gm[2], lim["converge_gamma"]))
-            res.append(gates.differs("decay vs control 3", gm[0], ctrl_gamma, ctrl_scatter))
+            res.append(gates.differs("decay vs control 3", gm[0], ctrl_gamma, ctrl_scatter, lim["differs_factor"]))
         else:
             ctrl_gamma = gm[0]
             ctrl_scatter = max(max(abs(a) for a in gm), 1e-12)

@@ -3,7 +3,8 @@
 Run from the repo root: uv run python examples/smoke/code/reeval_gates.py
 Limits come from acceptance.yaml through gates.limits, control 3's gamma_abs_max included (Q3, answer A).
 gamma_meas at dt is read from each run's raw out.npz. The dt/2 and dt/4 values are recomputed in memory from
-the run's config.yaml. Each run gets gates_round2.md; the first gates.md stays (supersede, never delete).
+the run's config.yaml. Each run gets gates_round3.md (differs factor from acceptance.yaml, Q4 A); gates.md and
+gates_round2.md stay (supersede, never delete).
 """
 import sys
 from pathlib import Path
@@ -42,7 +43,7 @@ def main():
         if g:
             res[:0] = [gates.converged("gamma_meas dt 0.01 vs 0.005", gm[0], gm[1], lim["converge_gamma"]),
                        gates.converged("gamma_meas dt 0.005 vs 0.0025", gm[1], gm[2], lim["converge_gamma"])]
-            res.append(gates.differs("decay vs control 3", gm[0], ctrl_gamma, ctrl_scatter))
+            res.append(gates.differs("decay vs control 3", gm[0], ctrl_gamma, ctrl_scatter, lim["differs_factor"]))
         else:
             res.insert(0, gates.within("|gamma_meas| (control 3, Q3 A)", abs(gm[0]), 0.0, lim["gamma_abs_max"]))
             ctrl_gamma = gm[0]
@@ -50,9 +51,9 @@ def main():
         out = gates.outcome(res)
         rows = "".join(f"| {r.name} | {r.kind} | {r.value:.6g} | {r.limit} | {'yes' if r.passed else 'no'} | {r.miss:.1%} |\n"
                        for r in res)
-        (run_dir / "gates_round2.md").write_text(
-            f"# Gates, round 2: {run_dir.name}\n\nLimits from acceptance.yaml (Q3 answer A for control 3). "
-            f"Supersedes gates.md for control 3's convergence row.\n\n| Gate | Kind | Value | Limit | Pass | Miss |\n"
+        (run_dir / "gates_round3.md").write_text(
+            f"# Gates, round 3: {run_dir.name}\n\nLimits from acceptance.yaml (Q3 A for control 3, Q4 A for the differs factor). "
+            f"Supersedes gates_round2.md.\n\n| Gate | Kind | Value | Limit | Pass | Miss |\n"
             f"|---|---|---|---|---|---|\n{rows}\nOutcome: {out}\n")
         print(label, run_dir.name, out, [f"{r.name}: {r.value:.4g}" for r in res])
 
