@@ -1,8 +1,8 @@
 """Stage 6: pilot and controls with gates. Run from the repo root: uv run python examples/smoke/code/run_pilot.py
 
 Control 3 runs first, because the `differs` gate of the other runs uses its gamma_meas as the control value.
-Limits come from acceptance.yaml (gates.limits). The only literal limit is control 3's gamma_meas < 1e-6,
-which SPEC.md Predictions states and acceptance.yaml does not hold; it is reported as a gate and noted in decisions.md.
+Limits come from acceptance.yaml (gates.limits), including control 3's gamma_abs_max (Q3, answer A).
+Since s-20261127-105434 no limit is a literal. Re-evaluation on existing runs: code/reeval_gates.py.
 """
 import json
 import sys
@@ -17,7 +17,6 @@ from labstack import gates  # noqa: E402
 
 STUDY = Path("examples/smoke")
 RUNS = [("control3", "control3_undamped"), ("pilot", "pilot_main"), ("control1", "control1_k"), ("control2", "control2_ic")]
-CTRL3_GAMMA_MAX = 1e-6  # SPEC.md Predictions, Control 3
 
 
 def gamma_at(cfg, f):
@@ -41,7 +40,7 @@ def main():
         regime = cfg["c"] ** 2 / (4 * cfg["m"] * cfg["k"])
         res = [
             gates.converged("gamma_meas dt 0.01 vs 0.005", gm[0], gm[1], lim["converge_gamma"]) if g else
-            gates.within("|gamma_meas| (control 3, SPEC Predictions)", abs(gm[0]), 0.0, CTRL3_GAMMA_MAX),
+            gates.within("|gamma_meas| (control 3, Q3 A)", abs(gm[0]), 0.0, lim["gamma_abs_max"]),
             gates.drift("energy vs analytic at tmax", np.array([1.0, ratio[-1]]), lim["energy_drift"]),
             gates.within("c^2/(4mk)", regime, 0.0, lim["regime_max"]),
         ]

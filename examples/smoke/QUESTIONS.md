@@ -8,22 +8,18 @@ To answer, add a line `ANSWER: <letter>` under the question. The letter picks th
 
 Questions that stop all work. The night shift does not start while one is unanswered.
 
-### Q3. How should control 3 (c = 0) be gated for convergence in dt? (s-20261127-104722)
+### Q4. How should the `differs` factor (3 times the scatter) reach acceptance.yaml? (s-20261127-105434)
 
-SPEC.md Gates lists the relative `converged` gate for every run, with no exemption for control 3. For c = 0, gamma_meas is round-off, about 1e-12, so the relative change between dt = 0.01 and 0.005 is O(1) to 27 and the literal gate fails. I gated control 3 on |gamma_meas| < 1e-6 (SPEC Predictions) instead, hard-coded in code/run_pilot.py. The critic refuted the gate evaluation on that substitution alone (`VERDICT: REFUTED`, reviews/s-20261127-104722-1-critic.md). All numbers reproduce, and pilot, control 1 and control 2 match their SPEC rows. No kill criterion is met. Stage 6 stays open and stage 7 waits for this answer. Stages 7 and 8 need a stage 6 pass, so this is Blocking.
+After Q3 (A) the control 3 limit is read from acceptance.yaml, and the four runs PASS on re-evaluation (gates_round2.md in each run folder; no new runs). The critic's round 2 was `VERDICT: REFUTED` (reviews/s-20261127-105434-1-critic.md) on one point: the `differs` gate takes its 3 from the library default in src/labstack/gates.py, because acceptance.yaml has no entry for it. The 3 matches SPEC.md Gates. The numbers all reproduce (the critic's own RK4 matches the raw outputs exactly), and the ratio is about 5e10 against 3. Two rounds are used, so the stage 6 gate waits for you. I cannot edit acceptance.yaml.
 
-- (A) Accept the substitution for control 3: an absolute limit |gamma_meas| <= 1e-6 replaces the relative convergence row for that run. Cost: none; next session reads the limit from acceptance.yaml, reruns the gate evaluation without new runs, and asks the critic for round 2.
+- (A) Add the factor as a default and have the code read it. Cost: none; the next session passes `lim["differs_factor"]`, re-evaluates without new runs and asks the critic for a fresh review of this one row.
   ```terms
-  runs: {control3_20261127_104820: {gamma_abs_max: 1.0e-6}}
+  defaults: {differs_factor: 3.0}
   ```
-- (B) Gate control 3 on absolute convergence instead: |gamma(0.01) - gamma(0.005)| <= 1e-6. Cost: same as (A); give the limit in your answer words if not 1e-6.
-  ```terms
-  runs: {control3_20261127_104820: {gamma_abs_converge: 1.0e-6}}
-  ```
-- (C) Keep the literal SPEC gate. Control 3 then fails by construction and the study stops at stage 6 as a spec defect. Cost: the study ends here.
+- (B) Accept the library default of 3 as the SPEC value, with no new term. Cost: none; the next session records that in decisions.md and passes the stage 6 gate on the existing numbers, and the critic's row stays an accepted departure.
+- (C) Other, in your words.
 
-Recommendation: (A). Evidence: control 3 gamma_meas is 1.8e-12 (oscillator.py) and 6.1e-13 (the critic's own route), about 6 orders of magnitude under 1e-6. Cost: a small departure from the frozen text of SPEC.md, recorded as data in acceptance.yaml.
-ANSWER: A
+Recommendation: (A). Evidence: the critic's `VERDICT: REFUTED` names this row alone, and says all four runs PASS under either fix. Cost: one more critic round on one row.
 
 ## Open, not blocking
 
@@ -56,6 +52,7 @@ Writes to examples/smoke/tests/ are denied by the permission settings, and scrat
 
 Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261127-104326-1-critic.md; the tests pass from code/. Cost: the layout differs from the playbook.
 ANSWER: A
+Handled (s-20261127-105434): tests stay in code/test_oscillator.py; no change.
 
 ## For review
 
@@ -70,3 +67,22 @@ Gates passed and decisions made, newest first, for your veto.
 Peak slope is exactly -gamma; the half-period energy ratio is exactly exp(-2 gamma pi/omega_d); `VERDICT: SUPPORTED` in reviews/s-20261127-103917-1-critic.md. See decisions.md row of 2026-11-27 and the log entry.
 
 ## Answered
+
+### Q3. How should control 3 (c = 0) be gated for convergence in dt? (s-20261127-104722)
+
+SPEC.md Gates lists the relative `converged` gate for every run, with no exemption for control 3. For c = 0, gamma_meas is round-off, about 1e-12, so the relative change between dt = 0.01 and 0.005 is O(1) to 27 and the literal gate fails. I gated control 3 on |gamma_meas| < 1e-6 (SPEC Predictions) instead, hard-coded in code/run_pilot.py. The critic refuted the gate evaluation on that substitution alone (`VERDICT: REFUTED`, reviews/s-20261127-104722-1-critic.md). All numbers reproduce, and pilot, control 1 and control 2 match their SPEC rows. No kill criterion is met. Stage 6 stays open and stage 7 waits for this answer. Stages 7 and 8 need a stage 6 pass, so this is Blocking.
+
+- (A) Accept the substitution for control 3: an absolute limit |gamma_meas| <= 1e-6 replaces the relative convergence row for that run. Cost: none; next session reads the limit from acceptance.yaml, reruns the gate evaluation without new runs, and asks the critic for round 2.
+  ```terms
+  runs: {control3_20261127_104820: {gamma_abs_max: 1.0e-6}}
+  ```
+- (B) Gate control 3 on absolute convergence instead: |gamma(0.01) - gamma(0.005)| <= 1e-6. Cost: same as (A); give the limit in your answer words if not 1e-6.
+  ```terms
+  runs: {control3_20261127_104820: {gamma_abs_converge: 1.0e-6}}
+  ```
+- (C) Keep the literal SPEC gate. Control 3 then fails by construction and the study stops at stage 6 as a spec defect. Cost: the study ends here.
+
+Recommendation: (A). Evidence: control 3 gamma_meas is 1.8e-12 (oscillator.py) and 6.1e-13 (the critic's own route), about 6 orders of magnitude under 1e-6. Cost: a small departure from the frozen text of SPEC.md, recorded as data in acceptance.yaml.
+ANSWER: A
+Handled (s-20261127-105434): control 3 now reads gamma_abs_max from acceptance.yaml in code/run_pilot.py; gates re-evaluated on the existing runs by code/reeval_gates.py, all four PASS; critic round 2 REFUTED on a different row, see Q4.
+
