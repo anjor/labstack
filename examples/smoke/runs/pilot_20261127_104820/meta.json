@@ -1,0 +1,9 @@
+{
+ "run_id": "pilot_20261127_104820",
+ "label": "pilot",
+ "commit": "f874f7b-dirty",
+ "started": "2026-11-27T10:48:20.386026+00:00",
+ "finished": "2026-11-27T10:48:20.743447+00:00",
+ "gates": "PASS",
+ "wall_s": 0.4
+}

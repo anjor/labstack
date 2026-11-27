@@ -8,6 +8,22 @@ To answer, add a line `ANSWER: <letter>` under the question. The letter picks th
 
 Questions that stop all work. The night shift does not start while one is unanswered.
 
+### Q3. How should control 3 (c = 0) be gated for convergence in dt? (s-20261127-104722)
+
+SPEC.md Gates lists the relative `converged` gate for every run, with no exemption for control 3. For c = 0, gamma_meas is round-off, about 1e-12, so the relative change between dt = 0.01 and 0.005 is O(1) to 27 and the literal gate fails. I gated control 3 on |gamma_meas| < 1e-6 (SPEC Predictions) instead, hard-coded in code/run_pilot.py. The critic refuted the gate evaluation on that substitution alone (`VERDICT: REFUTED`, reviews/s-20261127-104722-1-critic.md). All numbers reproduce, and pilot, control 1 and control 2 match their SPEC rows. No kill criterion is met. Stage 6 stays open and stage 7 waits for this answer. Stages 7 and 8 need a stage 6 pass, so this is Blocking.
+
+- (A) Accept the substitution for control 3: an absolute limit |gamma_meas| <= 1e-6 replaces the relative convergence row for that run. Cost: none; next session reads the limit from acceptance.yaml, reruns the gate evaluation without new runs, and asks the critic for round 2.
+  ```terms
+  runs: {control3_20261127_104820: {gamma_abs_max: 1.0e-6}}
+  ```
+- (B) Gate control 3 on absolute convergence instead: |gamma(0.01) - gamma(0.005)| <= 1e-6. Cost: same as (A); give the limit in your answer words if not 1e-6.
+  ```terms
+  runs: {control3_20261127_104820: {gamma_abs_converge: 1.0e-6}}
+  ```
+- (C) Keep the literal SPEC gate. Control 3 then fails by construction and the study stops at stage 6 as a spec defect. Cost: the study ends here.
+
+Recommendation: (A). Evidence: control 3 gamma_meas is 1.8e-12 (oscillator.py) and 6.1e-13 (the critic's own route), about 6 orders of magnitude under 1e-6. Cost: a small departure from the frozen text of SPEC.md, recorded as data in acceptance.yaml.
+
 ## Open, not blocking
 
 Agents proceed on the recommendation until you answer.
