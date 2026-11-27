@@ -23,6 +23,7 @@ SPEC.md Gates lists the relative `converged` gate for every run, with no exempti
 - (C) Keep the literal SPEC gate. Control 3 then fails by construction and the study stops at stage 6 as a spec defect. Cost: the study ends here.
 
 Recommendation: (A). Evidence: control 3 gamma_meas is 1.8e-12 (oscillator.py) and 6.1e-13 (the critic's own route), about 6 orders of magnitude under 1e-6. Cost: a small departure from the frozen text of SPEC.md, recorded as data in acceptance.yaml.
+ANSWER: A
 
 ## Open, not blocking
 

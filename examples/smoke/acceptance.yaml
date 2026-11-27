@@ -7,7 +7,9 @@ defaults:
   converge_gamma: 0.0001
   energy_drift: 0.0001
   regime_max: 0.9
-runs: {}
+runs:
+  control3_20261127_104820: &id001
+    gamma_abs_max: 1.0e-06
 frozen:
   SPEC.md#Equations: 95f796d78a14b00086b666c92c5038c85c571fd6df85918ec1fd02b6f341b870
   SPEC.md#Diagnostics: bae06b00c13caf6348921d43abf95638deb9d9bec8e111b8ba9b328eb2d07e23
@@ -28,3 +30,10 @@ decisions:
       regime_max: 0.9
   froze:
   - SPEC.md
+- question: Q3
+  date: '2026-11-27'
+  answer: A
+  terms:
+    runs:
+      control3_20261127_104820: *id001
+  froze: []
