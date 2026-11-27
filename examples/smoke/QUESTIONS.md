@@ -55,6 +55,7 @@ Writes to examples/smoke/tests/ are denied by the permission settings, and scrat
 - (C) Other, in your words.
 
 Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261127-104326-1-critic.md; the tests pass from code/. Cost: the layout differs from the playbook.
+ANSWER: A
 
 ## For review
 

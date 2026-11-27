@@ -37,3 +37,8 @@ decisions:
     runs:
       control3_20261127_104820: *id001
   froze: []
+- question: Q2
+  date: '2026-11-27'
+  answer: A
+  terms: {}
+  froze: []
