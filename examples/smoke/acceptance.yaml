@@ -1,7 +1,30 @@
 # The PI's terms. Code reads this file. Agents never edit it.
-# The night shift adds the terms of each option the PI picks in QUESTIONS.md.
-domain: none   # picks domains/<domain>/gotchas.py for the preflight; none means no gotchas
-defaults: {}   # gate limits for every run
-runs: {}       # limits for one run: {run_id: {limit: value}}
-frozen: {}     # "SPEC.md#Heading": sha256, written when the PI signs off
-decisions: []  # every answer the night shift applied
+# The night shift and `labstack answer` add the terms of each option the PI picks in QUESTIONS.md.
+# domain picks domains/<domain>/gotchas.py; defaults and runs hold gate limits;
+# frozen holds "file#heading": sha256 for each signed-off section.
+domain: none
+defaults:
+  converge_gamma: 0.0001
+  energy_drift: 0.0001
+  regime_max: 0.9
+runs: {}
+frozen:
+  SPEC.md#Equations: 95f796d78a14b00086b666c92c5038c85c571fd6df85918ec1fd02b6f341b870
+  SPEC.md#Diagnostics: bae06b00c13caf6348921d43abf95638deb9d9bec8e111b8ba9b328eb2d07e23
+  SPEC.md#Controls: f0e3fef7db172f563942d95ea874ccf2228e52c9558c61fdcef6f5818d0a4ae4
+  SPEC.md#Predictions: 2339a6bcfd63d890b519b94421d11f58f9cf162440e8628c9e8150c75700df93
+  SPEC.md#Gates: d5825c4bb1ac0bdc8747c5a6d0f520f2ef439f0a652b7adacff2deb411dbe9bf
+  SPEC.md#Kill criteria: 4c47cc18d349a1852d88b8b98e5dac4333bb47213ec01eee186f9bc3367321c1
+  SPEC.md#Budget: 30f45a01b7a2c025b7813daea9d0bbc46723103eecaa5cebb1a2f7599fd53702
+  SPEC.md#Run viewer panel: 3d2b2760556df8f5979b65e18073ec196b8ae95a315d0e151e3dd7fc4f7d9cad
+decisions:
+- question: Q1
+  date: '2026-11-27'
+  answer: A
+  terms:
+    defaults:
+      converge_gamma: 0.0001
+      energy_drift: 0.0001
+      regime_max: 0.9
+  froze:
+  - SPEC.md

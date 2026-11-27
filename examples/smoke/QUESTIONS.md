@@ -26,6 +26,7 @@ The referee found the premise an honest smoke test: textbook, forced by linearit
 - (C) Stop the study. Cost: none.
 
 Recommendation: (A). Evidence: `VERDICT: SUPPORTED` in reviews/s-20261121-135048-1-referee.md. Cost: SPEC.md freezes, and later changes need a new section.
+ANSWER: A
 
 ## For review
 
