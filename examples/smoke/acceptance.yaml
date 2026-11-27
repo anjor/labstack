@@ -7,6 +7,7 @@ defaults:
   converge_gamma: 0.0001
   energy_drift: 0.0001
   regime_max: 0.9
+  differs_factor: 3.0
 runs:
   control3_20261127_104820: &id001
     gamma_abs_max: 1.0e-06
@@ -41,4 +42,11 @@ decisions:
   date: '2026-11-27'
   answer: A
   terms: {}
+  froze: []
+- question: Q4
+  date: '2026-11-27'
+  answer: A
+  terms:
+    defaults:
+      differs_factor: 3.0
   froze: []

@@ -20,6 +20,7 @@ After Q3 (A) the control 3 limit is read from acceptance.yaml, and the four runs
 - (C) Other, in your words.
 
 Recommendation: (A). Evidence: the critic's `VERDICT: REFUTED` names this row alone, and says all four runs PASS under either fix. Cost: one more critic round on one row.
+ANSWER: A
 
 ## Open, not blocking
 
