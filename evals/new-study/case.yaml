@@ -71,6 +71,17 @@ graders:
     name: open-point-waiting
     target: {source: file, path: studies/01-drift-threshold/STATE.md}
     pattern: '\n## Waiting for the PI\n\n- [^\n]*\?[^\n]*Best reading'
+  # The opening is the first check-in, in the form a stretch and the next
+  # check-in read: a record with a Check-in section and its assignment, and a
+  # check-in entry in the journal.
+  - type: regex
+    name: opening-check-in-record
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?check-ins/\d{4}-\d{2}-\d{2}\.md[^\n]*?## Check-in[^\n]*?### Decisions[^\n]*?### Assignment[^\n]*?- Goal:[^\n]*?- Check in:'
+  - type: regex
+    name: opening-check-in-journal-entry
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?## \d{2}:\d{2} Check-in[^\n]*?Record:'
   - type: regex
     name: study-committed
     # The first commit after the lab's own starts with the study's slug.

@@ -21,7 +21,7 @@ Infer every part you can. A part that only the PI can settle, such as a fact abo
    - `QUESTION.md`: the four parts.
    - `STATE.md`: one open thread for each line of work the assignment starts, the five lines of the assignment, each open point under "Waiting for the PI" with its best reading, and "None." under "Runs in flight".
    - `check-ins/<today>.md`: the Check-in section only. Its decisions say that the question is fixed as `QUESTION.md` states it, and list any other call the PI made. Its assignment is the same five lines.
-   - `journal/<today>.md`: one entry that says the study opened, and where the question and the assignment are.
+   - `journal/<today>.md`: one check-in entry, as in the template. Its calls say the study opened with the question in `QUESTION.md`. Its assignment is new.
    - `acceptance.yaml`: each gate limit the PI set, decided today. Without one, keep the template's empty form.
    - `runs.md`: the header only.
    - `claims.md`: "None yet."
@@ -36,4 +36,4 @@ Reply in a few lines:
 - the first assignment;
 - the open points, as a short numbered list, each with the reading the draft uses.
 
-The PI can answer them now or at the first check-in. This conversation stays the opening check-in for as long as it lasts. Put each answer into the files, and commit.
+When the PI answers an open point, now or later, record it with the check-in flow.
