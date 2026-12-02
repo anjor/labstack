@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "labstack",
-  "description": "labstack, AI coworkers for computational physics, as one plugin.",
+  "description": "Research with an AI student, the way a professor works with a graduate student.",
   "owner": {
     "name": "Anjor Kanekar"
   },
@@ -9,7 +9,7 @@
     {
       "name": "labstack",
       "source": "./",
-      "description": "physics-mode, a working mode for computational physics: playbooks, principle skills, a blind critic, a referee and a night shift."
+      "description": "Research with an AI student, the way a professor works with a graduate student."
     }
   ]
 }

@@ -1,9 +1,0 @@
-{
- "run_id": "control2_20261127_104821",
- "label": "control2",
- "commit": "f874f7b-dirty",
- "started": "2026-11-27T10:48:21.109321+00:00",
- "finished": "2026-11-27T10:48:21.472665+00:00",
- "gates": "PASS",
- "wall_s": 0.4
-}
