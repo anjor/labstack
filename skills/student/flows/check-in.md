@@ -1,0 +1,34 @@
+# Check-in
+
+The PI makes the calls on meaning, and you write them down where the next stretch and the code read them. The PI answers in chat, often a line per decision, as in "Q1: A. Q2: B, but cap it at 2 GPU-hours." Every exchange in which the PI makes a call is a check-in, a one-line answer to one waiting question included. You do all the writing. The PI never edits a file or runs a command.
+
+## 1. Find what the PI is answering
+
+1. Take the study the PI names. Otherwise take the study whose report or waiting question the PI is answering. When only one study has an assignment, take it.
+2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. When no report waits, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
+3. Read `STATE.md`, the record, `acceptance.yaml`, and the Defaults in `lab/handbook.md`.
+
+## 2. Get the calls
+
+- When the PI's message holds the answers, go on to step 3 at once. "Q2", "2" or "2." is the report's second decision. A letter picks that option. The words after it amend the option, as "but cap it at 2 GPU-hours" does.
+- When it holds no answers, as with "let's check in", present the report in a few lines: each decision numbered as in the report, with its options and your recommendation; each call you made; each question under "Waiting for the PI". Ask for an answer to each in a line, and stop until the answers come. When no report waits and a stretch is under way, write the report first, as step 4 of the stretch flow says.
+- An item the PI leaves unanswered stays open. Record what was answered and carry the rest.
+
+## 3. Record the calls
+
+1. **Acceptance terms.** Write each call that sets something a gate or a script reads into `acceptance.yaml`, in the template's form: a gate limit under `gates`, an accepted near miss under `near_misses`. Write numbers, never prose: "5%" is `0.05`. `decided:` is the record's date. A call that changes a term replaces it.
+2. **The question.** When a call changes the question, rewrite `QUESTION.md` to match.
+3. **The assignment.** When the check-in ends a stretch or the PI changes the work, write the next assignment in five lines. Start from the report's Next stretch. Apply every call that amends it. Fill a line nobody set from the handbook's Defaults. A one-question exchange mid-stretch leaves the assignment as it is.
+4. **The record.** Append the Check-in section after the Report, as in the template, and leave the Report as it was.
+   - Decisions: one line per call, in the PI's terms with every amendment, as `<Decision>: <the PI's call>.` A judgment call the PI accepts or overturns gets a line too.
+   - Assignment: the five lines, or `Unchanged.` when the assignment stays.
+5. **The front page.** Update `STATE.md`:
+   - Assignment: the five lines from item 3.
+   - Open threads: drop the thread that says a report is waiting. Work that rests on an accepted call is no longer provisional. Work that rests on an overturned call says what must be redone, and that thread's Next says how.
+   - Waiting for the PI: remove each question the PI answered. Each decision or question left unanswered stays or goes there, with your best reading.
+6. **The journal.** Append a check-in entry to today's journal file, as in the template.
+7. Commit all of it in one commit, as in `01-ion-acoustic: check-in, 4 December`.
+
+## 4. Close
+
+Tell the PI in a few lines what you recorded: the calls, the acceptance terms, and the assignment. Then name each item still open with your best reading, so the PI can answer it on the spot. The next stretch starts when the PI or a routine sends you.

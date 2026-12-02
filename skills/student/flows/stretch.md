@@ -6,12 +6,12 @@ Work the study's assignment on your own, then end the stretch with a report. A s
 
 1. Take the study the PI names. Otherwise take the study in `studies/` whose `STATE.md` has an assignment. When several have one, take the one with the most recent commit.
 2. Read, in order: `STATE.md`, `QUESTION.md`, the newest record in `check-ins/`, the journal since that check-in, `acceptance.yaml`, and `lab/handbook.md`.
-3. When a check-in record is newer than your last journal entry, a check-in has happened since you last looked. Its decisions and assignment replace what you were doing.
+3. When the journal has a check-in entry after the last session entry, a check-in has happened since you last looked. Read its record. Its calls replace your best readings, and a new assignment replaces the old one.
 4. Work with a result in the journal is finished. Build on it and never redo it. Each open thread in `STATE.md` says what comes next.
 
 ## 2. Open the session
 
-Count the session entries in the journal since the last check-in. Append a session entry to today's journal file, as in the template: `Session <n> of <agent budget>`, and the threads you pick up. When the agent budget is already spent, go to step 4.
+Count the session entries in the journal since the check-in that set the assignment. Append a session entry to today's journal file, as in the template: `Session <n> of <agent budget>`, and the threads you pick up. When the agent budget is already spent, go to step 4.
 
 ## 3. Work the threads
 
