@@ -132,7 +132,7 @@ The fluid ion-acoustic dispersion at T_e/T_i = 10 by two routes. The closed form
 
 - Options: (a) roots of the kinetic dispersion relation with the plasma dispersion function, on the laptop; (b) 1D1V Vlasov runs on the A100 that measure the decay, with (a) as the second route.
 - I recommend: (b), because the question is about the rate a simulation measures, and the turbulence runs use the same kind of solver.
-- Evidence: `lab/compute.md`; Chen section 7.5 for the linear rate.
+- Evidence: Chen section 7.5 for the linear rate. The velocity grid that keeps recurrence past the damping time, from `lab/gotchas.md`, makes each run about 6 hours on the laptop and 1 on the A100, so (b) goes on the A100 despite the laptop row in `lab/compute.md`.
 - Cost: (a) laptop, minutes; (b) about 3 GPU-hours on the A100, $3.90, and 3 sessions.
 
 #### 3. Should the kinetic step use T_e/T_i = 10 only, or scan it from 5 to 20?
