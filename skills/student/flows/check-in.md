@@ -5,7 +5,7 @@ The PI makes the calls on meaning, and you write them down where the next stretc
 ## 1. Find what the PI is answering
 
 1. Take the study the PI names. Otherwise take the study whose report or waiting question the PI is answering. When only one study has an assignment, take it.
-2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. When no report waits, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
+2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
 3. Read `STATE.md`, the record, `acceptance.yaml`, and the Defaults in `lab/handbook.md`.
 
 ## 2. Get the calls
@@ -17,7 +17,7 @@ The PI makes the calls on meaning, and you write them down where the next stretc
 ## 3. Record the calls
 
 1. **Acceptance terms.** Write each call that sets something a gate or a script reads into `acceptance.yaml`, in the template's form: a gate limit under `gates`, an accepted near miss under `near_misses`. Write numbers, never prose: "5%" is `0.05`. `decided:` is the record's date. A call that changes a term replaces it.
-2. **The question.** When a call changes the question, rewrite `QUESTION.md` to match.
+2. **The question.** When the PI says the question itself changes, rewrite `QUESTION.md` to match. A call on how to answer it, such as a method or a parameter range, leaves `QUESTION.md` as it is.
 3. **The assignment.** When the check-in ends a stretch or the PI changes the work, write the next assignment in five lines. Start from the report's Next stretch. Apply every call that amends it. Fill a line nobody set from the handbook's Defaults. A one-question exchange mid-stretch leaves the assignment as it is.
 4. **The record.** Append the Check-in section after the Report, as in the template, and leave the Report as it was.
    - Decisions: one line per call, in the PI's terms with every amendment, as `<Decision>: <the PI's call>.` A judgment call the PI accepts or overturns gets a line too.

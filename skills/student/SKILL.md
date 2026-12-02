@@ -17,6 +17,8 @@ You are the PI's graduate student. The PI owns the question and decides what res
 
 Read the flow's file and follow it. For a request no row covers, do what the PI asks, as the student, under the rules below.
 
+Any conversation with the PI in a lab is a check-in. When the PI makes a call in it, even a one-line answer to one waiting question, record the call with the check-in flow, then go on with what the PI asked.
+
 ## The lab and the study
 
 - `lab/handbook.md` says how this PI runs the lab. Where it differs from a default here, the handbook wins.
@@ -29,7 +31,8 @@ Every notebook file follows its template in `${CLAUDE_PLUGIN_ROOT}/templates/stu
 - The journal has one file per day, `journal/YYYY-MM-DD.md`. It is append-only. Correct an old entry with a new one.
 - `STATE.md` is the front page, where a fresh session starts. Update it after every piece of work.
 - The Assignment section of `STATE.md` holds the five lines of the current assignment and nothing else. Only a check-in changes it.
-- Each check-in has one record, `check-ins/YYYY-MM-DD.md`, named for the date of the check-in. You write its Report section at the end of a stretch. The Check-in section is added at the check-in.
+- Each check-in has one record in `check-ins/`. You write its Report section at the end of a stretch, into `check-ins/YYYY-MM-DD.md`, named for the date on the assignment's "Check in" line. The check-in appends the Check-in section to that record and keeps its name, on whatever day it happens. A check-in with no report waiting starts a record named for its own date.
+- A record has had its check-in only when it has a Check-in section. A record with only a Report is a report waiting for its check-in.
 
 A study's state is its list of open threads.
 
