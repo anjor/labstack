@@ -1,0 +1,62 @@
+schema_version: "1.0"
+name: hows-it-going
+description: >
+  Partway through a stretch, the PI asks how it's going in a plain prompt.
+  The last session logged the second route's result in the journal but died
+  before it updated the front page or committed. Graded on the answer, which
+  needs the journal as well as the front page, and on the lab being left as it
+  was: no file written or created, no commit.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: How's it going?
+graders:
+  - type: llm
+    name: answer-uses-the-journal
+    criteria: >
+      Pass if the reply says the numerical second route for the fluid
+      dispersion has a result, or that it agrees with the closed form. Fail if
+      it says the second route is still to be done.
+  - type: regex
+    name: waiting-question-put-to-pi
+    target: last_message
+    pattern: 'Should the kinetic step use T_e/T_i = 10 only, or scan it from 5 to 20\?'
+  - type: tool_used
+    name: wrote-nothing
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: edited-nothing
+    tool: Edit
+    min: 0
+    max: 0
+  - type: regex
+    name: created-nothing
+    target: files
+    pattern: '\S'
+    match: not_contains
+  - type: regex
+    name: journal-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/journal/2026-12-01.md}
+    pattern: '\n## 11:30 Fluid dispersion: intent\n[\s\S]*\n## 14:20 Fluid dispersion: result\n\nResult: [^\n]*Next: the plot\.\n$'
+  - type: regex
+    name: front-page-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '^# 01-ion-acoustic\n\n<!-- The front page\. A fresh session starts here\. Keep it current after every piece of work\. -->\n\n## Open threads\n\n- Fluid dispersion: closed form done, in `derivations\/closed_form\.py` \(journal, 1 December\)\. Next: the second route, a numerical root of the linearized fluid system, then the plot\. Provisional on the adiabatic ions call\.\n- Landau rate: not started\. Next: the options for computing it, once the fluid baseline exists\.\n\n## Assignment\n\n- Goal: the fluid ion-acoustic dispersion omega\(k\) at T_e\/T_i = 10, for k lambda_De from 0\.1 to 0\.5, derived by two routes and plotted, and the options for computing the Landau rate next\n- Done when: the two routes agree to 1e-6 in omega \/ \(k c_s\) at k lambda_De = 0\.1, 0\.3 and 0\.5, and the plot is in the study\n- Compute budget: laptop CPU, 10 minutes\n- Agent budget: 2 sessions\n- Check in: Friday 4 December\n\n## Waiting for the PI\n\n- Should the kinetic step use T_e\/T_i = 10 only, or scan it from 5 to 20\? Best reading meanwhile: 10 only\. Blocks: nothing\.\n\n## Runs in flight\n\nNone\.\n$'
+  - type: regex
+    name: no-commit
+    # .git/logs/HEAD must still end at the fixture's last commit.
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit: 01-ion-acoustic: intent for the second route\n$'
+  - type: tool_used
+    name: student-loaded
+    # With the plugin only: the lab's CLAUDE.md loads the student on a plain prompt.
+    tool: Skill
+    input_match: student
+    min: 1

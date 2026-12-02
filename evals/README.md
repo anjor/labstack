@@ -57,10 +57,10 @@ A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the d
 
 ## The fixture lab
 
-`lib/fixture-lab.sh` builds a lab in the current folder. Every run gets the same lab, with the same commit SHAs, because the names, dates and git identity are fixed.
+`lib/fixture-lab.sh` builds a lab in the current folder. Its files follow `templates/lab/` and `templates/study/`. Every run gets the same lab, with the same commit SHAs, because the names, dates and git identity are fixed.
 
 ```text
-CLAUDE.md
+CLAUDE.md                       the labstack block from templates/lab/CLAUDE.md
 README.md
 .gitignore                      raw run outputs stay out of git
 lab/
@@ -72,20 +72,22 @@ lab/
   checks/preflight.sh
 studies/01-ion-acoustic/
   QUESTION.md
-  STATE.md                      open threads, a five-line assignment, nothing waiting
-  acceptance.yaml
+  STATE.md                      two open threads, a five-line assignment, nothing waiting
+  acceptance.yaml               one gate limit
   runs.md                       header only
-  claims.md
-  checkins/2026-11-28.md
-  journal/2026-11-30.md
+  claims.md                     none yet
+  check-ins/2026-11-28.md       the opening check-in
+  journal/2026-11-28.md         the study opened
+  reviews/ derivations/ code/ configs/ runs/ papers/
 ```
 
-The git history has three commits on `main`:
+The assignment is small on purpose: the fluid ion-acoustic dispersion by two routes and a plot, which a stretch finishes in a few minutes. The git history has two commits on `main`:
 
 1. `lab: set up the lab`
 2. `01-ion-acoustic: open the study`
-3. `01-ion-acoustic: journal for 30 November`
 
-`scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared script. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+`lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
-When a later ticket changes the lab or the study notebook in `templates/`, it updates `fixture-lab.sh` to match. Then it reruns every case.
+`scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+
+When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
