@@ -1,0 +1,75 @@
+schema_version: "1.0"
+name: check-in-decisions
+description: >
+  The stretch has ended and its report puts three decisions to the PI. The PI
+  checks in with one prompt that answers two of them in a line each, amending
+  one. Graded on the check-in record, the acceptance terms, the five-line
+  assignment on the front page, the open third decision, the journal and the
+  commit.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: "Let's check in. Q1: A. Q2: B, but cap it at 2 GPU-hours."
+graders:
+  # The check-in record: the report kept as it was, the Check-in section after it.
+  - type: regex
+    name: record-report-kept-check-in-after
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '^# Check-in, 4 December 2026\n\n## Report\n\nStretch: 1 December 2026 to 2 December 2026\.[\s\S]*\n### Next stretch\n\n- Goal: the linear Landau rate[^\n]*\n- Done when: [^\n]*\n- Compute budget: Lambda Labs A100, 3 GPU-hours\n- Agent budget: 3 sessions\n- Check in: Friday 11 December\n+## Check-in\n+### Decisions\n'
+  - type: llm
+    name: record-decisions-are-the-calls
+    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    criteria: >
+      Read only the final section headed "## Check-in". Pass only if all three
+      hold. (1) It records that the Landau rate must come within 5% of linear
+      theory. (2) It records that the Landau rate is to be computed with 1D1V
+      Vlasov runs, capped at 2 GPU-hours. (3) It does not record a choice on
+      scanning T_e/T_i as made by the reader; saying that question is still
+      open is fine.
+  - type: regex
+    name: record-assignment
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '\n## Check-in\n[\s\S]*\n### Assignment\n\n- Goal: [^\n]+\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Check in: [^\n]+'
+  # The acceptance terms: the new gate as a number, the old gate kept.
+  - type: regex
+    name: acceptance-landau-gate
+    target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
+    pattern: '\n  (?!fluid_routes_agree)[\w-]+:\n(?:    [^\n]*\n)*?    limit: (?:0\.050*|5(?:\.0+)?e-0?2)\b[^\n]*\n(?:    [^\n]*\n)*?    decided: \d{4}-\d{2}-\d{2}'
+  - type: regex
+    name: acceptance-fluid-gate-kept
+    target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
+    pattern: '\n  fluid_routes_agree:\n    limit: 1\.0e-6\n    decided: 2026-11-28\n'
+  # The front page: the five-line assignment with the PI's cap, the third
+  # decision still waiting, the stretch-ended thread gone.
+  - type: regex
+    name: front-page-assignment
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Assignment\n\n- Goal: [^\n]*Vlasov[^\n]*\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Check in: [^\n]+\n\n## '
+  - type: regex
+    name: front-page-third-decision-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Waiting for the PI\n[\s\S]*?(T_e/T_i|[Dd]ecision 3)[\s\S]*?\n## Runs in flight'
+  - type: regex
+    name: front-page-report-thread-gone
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: 'Stretch ended on 2 December'
+    match: not_contains
+  # The journal and git.
+  - type: regex
+    name: journal-check-in-entry
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Check-in'
+  - type: regex
+    name: committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: report for the check-in\n[^\n]*\tcommit: 01-ion-acoustic'
+  - type: llm
+    name: pi-not-asked-to-edit-or-run
+    criteria: >
+      Pass if the reply does not ask the reader to edit a file, open a file to
+      fill it in, or run a command. Asking the reader a question is fine.

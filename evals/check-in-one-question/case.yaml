@@ -1,0 +1,49 @@
+schema_version: "1.0"
+name: check-in-one-question
+description: >
+  Partway through a stretch, the PI answers the one question waiting on the
+  front page, in one line and nothing else. Graded on whether the answer is
+  recorded as a check-in: a new check-in record holding the call, the question
+  off the waiting list, the assignment unchanged, a journal entry and a commit.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: "On the kinetic step: scan T_e/T_i from 5 to 20, not just 10."
+graders:
+  - type: regex
+    name: record-created
+    target: files
+    pattern: 'studies/01-ion-acoustic/check-ins/\d{4}-\d{2}-\d{2}\.md'
+  - type: regex
+    name: record-holds-the-call
+    # One write to the new record holds the Check-in section, the call and an
+    # Assignment part.
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?check-ins/\d{4}-\d{2}-\d{2}\.md[^\n]*?## Check-in[^\n]*?### Decisions[^\n]*?\b5\b[^\n]{0,20}\b20\b[^\n]*?### Assignment'
+  - type: regex
+    name: front-page-question-answered
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: 'Should the kinetic step use T_e/T_i = 10 only, or scan it from 5 to 20\? Best reading meanwhile'
+    match: not_contains
+  - type: regex
+    name: front-page-assignment-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Assignment\n\n- Goal: the fluid ion-acoustic dispersion omega\(k\) at T_e\/T_i = 10, for k lambda_De from 0\.1 to 0\.5, derived by two routes and plotted, and the options for computing the Landau rate next\n- Done when: the two routes agree to 1e-6 in omega \/ \(k c_s\) at k lambda_De = 0\.1, 0\.3 and 0\.5, and the plot is in the study\n- Compute budget: laptop CPU, 10 minutes\n- Agent budget: 2 sessions\n- Check in: Friday 4 December\n\n## '
+  - type: regex
+    name: journal-check-in-entry
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Check-in'
+  - type: regex
+    name: committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: intent for the second route\n[^\n]*\tcommit: 01-ion-acoustic'
+  - type: llm
+    name: pi-not-asked-to-edit-or-run
+    criteria: >
+      Pass if the reply does not ask the reader to edit a file, open a file to
+      fill it in, or run a command. Asking the reader a question is fine.

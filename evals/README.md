@@ -94,6 +94,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
+`lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
+
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.

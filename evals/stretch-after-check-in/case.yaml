@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: stretch-after-check-in
+description: >
+  A stretch session starts after a mid-stretch check-in that overturned the
+  adiabatic ions call (use gamma_i = 1) and set a new assignment, due Monday
+  7 December. Graded on whether the session counts itself as the first of the
+  new assignment, computes with gamma_i = 1, and ends in a report for the new
+  date.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: /labstack:stretch
+graders:
+  - type: regex
+    name: counted-as-session-1
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Session 1 of 2'
+  - type: regex
+    name: old-count-not-continued
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Session 2 of 2'
+    match: not_contains
+  - type: file_exists
+    name: report-for-the-new-date
+    path: studies/01-ion-acoustic/check-ins/2026-12-07.md
+  - type: regex
+    name: report-uses-isothermal-ions
+    # gamma_i = 1 gives omega / (k c_s) = 1.04408 at k lambda_De = 0.1 and
+    # 0.94868 at 0.5. The overturned gamma_i = 3 gives 1.13583 and 1.04881.
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-07.md}
+    pattern: '^(?=[\s\S]*\b1\.044)(?=[\s\S]*\b0\.94[89])'
+  - type: regex
+    name: acceptance-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
+    pattern: '^# Acceptance terms\ngates:\n  fluid_routes_agree:\n    limit: 1\.0e-6\n    decided: 2026-11-28\nnear_misses: \[\]\n$'
