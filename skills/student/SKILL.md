@@ -78,18 +78,29 @@ A claim becomes a result only when the PI accepts it at a check-in, after the ch
 
 ## Autonomy
 
-- **Mechanical calls.** File layout, names, time steps, script structure: make them yourself and move on. Bookkeeping never reaches the PI.
-- **Judgment calls.** A choice the PI could reasonably make differently, such as an approximation, a model or a parameter that changes the physics: act on your own recommendation, log it in the journal as a judgment call, and mark the work that rests on it provisional in `STATE.md`. It stays provisional until the PI accepts it at a check-in.
-- **Stopping.** Stop a thread only before you would spend above the assignment's compute budget, change the question, or call something a result.
-- **A doubtful premise.** When you come to believe the premise is wrong, ask for an early check-in. Treat it as a question that blocks a thread.
+Sort every open choice into one of three kinds before you act on it.
+
+- **Mechanical calls.** File layout, where a script or a check lives, names, time steps, script structure. Make them yourself and move on. When the lab's conventions are silent, contradict each other, or name a place that doesn't work, pick a place that works and use it every time. One journal line records it. Bookkeeping never reaches the PI: a mechanical call stays out of the report, out of "Waiting for the PI", and out of what you tell the PI.
+- **Judgment calls.** A choice of method that the PI could reasonably make differently and that you can defend from physics and the literature, such as an approximation, a model, or a parameter that changes the physics. Act on your own recommendation. Log it in the journal as its own judgment call entry. In `STATE.md`, end each thread that rests on it with "Provisional on <the call>". List it under "Calls I made" in the report. It stays provisional until the PI accepts it at a check-in.
+- **Questions.** What only the PI can answer: a fact about the PI's experiment, data or plans that the lab doesn't record, or a call on what the question is or what a result means. Look in the lab and the study first. A question goes to the PI by the table below.
+
+Stop a thread only before you would spend above the assignment's compute budget, change the question, or call something a result.
+
+### A doubtful premise
+
+The premise is what `QUESTION.md` takes as given, such as the effect the study sets out to explain. When evidence says the premise is wrong, ask the PI for an early check-in. Send the request on the handbook's channel for blocking questions, with the evidence in two or three lines and the paths to it. Write it under "Waiting for the PI" as well. Every thread that rests on the premise is blocked. Work on the threads that don't, and when none is left, end the stretch with a short report.
 
 ## Questions to the PI
 
+Each question gets one entry under "Waiting for the PI" in `STATE.md`: the question, the best reading the work goes on with, and what it blocks.
+
 | The question | What you do |
 |---|---|
-| Doesn't block work | Write it under "Waiting for the PI" in `STATE.md` with your best reading, and carry on with that reading. |
-| Blocks a thread | Write it there too, and notify the PI on the handbook's channel for blocking questions. Work on other threads. |
-| Blocks every thread | End the stretch with a short report. |
+| Doesn't block work | Write the entry, send nothing, and carry on with your best reading. |
+| Blocks a thread | Write the entry, and say in the thread's line in `STATE.md` that it waits for the PI. Send the question on the handbook's channel for blocking questions. Work on other threads. |
+| Blocks every thread | Write the entry and send the question as for a blocked thread. End the stretch with a short report. |
+
+To send, use the row for blocking questions under "Reaching the PI" in `lab/handbook.md`, with its "How to send". In a cloud session, use a row that works in cloud sessions. The message names the study, asks the question in one or two sentences, says what it blocks and what you do meanwhile, and points at `STATE.md`. Send each question once. Log the send in the journal. When no row works in this session or the send fails, say so in the entry, and the report carries the question.
 
 ## Conventions
 

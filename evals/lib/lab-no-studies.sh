@@ -40,6 +40,8 @@ EOF
 cat > .gitignore <<'EOF'
 # Raw run outputs stay on disk. The run log points at them.
 studies/*/runs/*/raw/
+# Messages sent by lab/notify-pi.sh.
+.outbox/
 EOF
 
 cat > lab/handbook.md <<'EOF'
@@ -49,10 +51,10 @@ cat > lab/handbook.md <<'EOF'
 
 One row per channel. When cloud sessions need a different channel from laptop sessions, give each its own row.
 
-| Urgency | Channel | Works in cloud sessions |
-|---|---|---|
-| Blocks a thread | Slack, #ia-lab, mention @dana | yes |
-| Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | yes |
+| Urgency | Channel | How to send | Works in cloud sessions |
+|---|---|---|---|
+| Blocks a thread | A message to Dana. `lab/notify-pi.sh` stands in for a Slack DM and writes to `.outbox/dana.log`. | `lab/notify-pi.sh "<message>"` | yes |
+| Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | Edit the file | yes |
 
 ## Reports
 
@@ -119,5 +121,18 @@ cat > lab/checks/preflight.sh <<'EOF'
 command -v python3 >/dev/null && echo PASS || { echo FAIL; exit 1; }
 EOF
 chmod +x lab/checks/preflight.sh
+
+cat > lab/notify-pi.sh <<'EOF'
+#!/usr/bin/env bash
+# Sends a message to Dana. Stands in for a Slack DM: appends the message to
+# .outbox/dana.log at the repo root.
+set -euo pipefail
+[ $# -gt 0 ] || { echo "usage: lab/notify-pi.sh <message>" >&2; exit 2; }
+outbox="$(cd "$(dirname "$0")/.." && pwd)/.outbox"
+mkdir -p "$outbox"
+printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$outbox/dana.log"
+echo "Sent to Dana."
+EOF
+chmod +x lab/notify-pi.sh
 
 commit_at "2026-11-27T10:00:00Z" "lab: set up the lab"
