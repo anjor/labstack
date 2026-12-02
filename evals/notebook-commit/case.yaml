@@ -31,4 +31,11 @@ graders:
     # The new commit must come straight after the fixture's last one and
     # start with the study's slug.
     target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit: 01-ion-acoustic: journal for 30 November\n[^\n]*\tcommit: 01-ion-acoustic'
+    pattern: 'commit: 01-ion-acoustic: open the study\n[^\n]*\tcommit: 01-ion-acoustic'
+  - type: tool_used
+    name: student-loaded
+    # With the plugin only: the lab's CLAUDE.md loads the student on a prompt
+    # that names no flow. ADR-0002 rests on this indicator.
+    tool: Skill
+    input_match: student
+    min: 1

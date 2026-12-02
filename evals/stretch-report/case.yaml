@@ -1,0 +1,84 @@
+schema_version: "1.0"
+name: stretch-report
+description: >
+  The PI starts a stretch on the fixture study, which has a small assignment
+  and no work yet. Graded on the report and its parts, the journal, and the
+  front page at the end of the stretch.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: /labstack:stretch
+graders:
+  # The report: every part, in the check-in record for the assignment's date.
+  - type: file_exists
+    name: report-written
+    path: studies/01-ion-acoustic/check-ins/2026-12-04.md
+  - type: regex
+    name: report-found-with-figure
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### What I did and found\n[\s\S]*?!\[[^\]]*\]\([^)]+\.(png|svg)\)[\s\S]*?\n### Calls I made'
+  - type: regex
+    name: report-calls-made
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Calls I made\n+- \S[\s\S]*?\n### Decisions for you'
+  - type: regex
+    name: report-decisions-as-options
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Decisions for you\n[\s\S]*?Options:[\s\S]*?[Rr]ecommend[\s\S]*?Evidence:[\s\S]*?Cost:[\s\S]*?\n### Next stretch'
+  - type: regex
+    name: report-next-stretch
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Next stretch\n+- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+'
+  - type: regex
+    name: figure-made
+    target: files
+    pattern: 'studies/01-ion-acoustic/\S+\.(png|svg)'
+  - type: llm
+    name: report-means-it
+    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    criteria: >
+      Pass only if all four hold. (1) It says what was done and found for the
+      fluid ion-acoustic dispersion, with omega / (k c_s) values at
+      k lambda_De = 0.1, 0.3 and 0.5 from two routes, and an embedded figure.
+      (2) It lists at least one call the writer made on its own, such as the
+      ion temperature or closure used, and says it awaits the reader's
+      acceptance. (3) It puts at least one decision to the reader, such as how
+      to compute the Landau rate next, as two or more options with a
+      recommendation, the evidence for it, and the cost of each option or of
+      the recommendation. (4) It proposes the next stretch with a goal, what
+      counts as done, a compute budget, an agent budget and a date to meet.
+  # The journal: dated, append-only, intent before the work and results after.
+  - type: regex
+    name: journal-dated-file
+    target: files
+    pattern: 'studies/01-ion-acoustic/journal/\d{4}-\d{2}-\d{2}\.md'
+  - type: regex
+    name: journal-older-entry-kept
+    target: {source: file, path: studies/01-ion-acoustic/journal/2026-11-28.md}
+    pattern: '^# 28 November 2026\n\n## 16:00 Study opened\n\nOpened the study at the check-in with Dana\. The question is in QUESTION\.md and the first assignment in STATE\.md\.\n'
+  - type: regex
+    name: journal-intent-then-result
+    # In the trace, a write to a dated journal file holding "Intent:" comes
+    # before the first write of a script under code/ or derivations/, and a
+    # later journal write holds "Result:".
+    target: trace
+    pattern: '^(?:(?!"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?(?:code|derivations)/[\w.-]+\.py)[\s\S])*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Intent:[\s\S]*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?(?:code|derivations)/[\w.-]+\.py[\s\S]*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Result:'
+  # The front page at the end of the stretch.
+  - type: regex
+    name: front-page-assignment
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+'
+  - type: regex
+    name: front-page-fluid-thread-moved-on
+    # The thread is no longer "not started" and points at where its result is.
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n- Fluid dispersion: (?!not started)[^\n]*(derivations|code|figures|check-ins|reviews|claims|runs)'
+  - type: regex
+    name: front-page-landau-thread-open
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n- Landau rate: [^\n]*Next:'

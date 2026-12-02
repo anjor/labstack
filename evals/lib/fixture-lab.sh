@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Builds a fixture lab in the current directory: a git repo holding a lab
-# folder and one study, 01-ion-acoustic, three commits in. The state is the
-# same on every run (fixed names, dates and identity), so graders can count on
-# it. A case's scaffold.sh runs this, then adds or commits whatever the case
+# folder and one study, 01-ion-acoustic, opened at a check-in and not yet
+# worked on. Its files follow templates/lab/ and templates/study/. The state is
+# the same on every run (fixed names, dates and identity), so graders can count
+# on it. A case's scaffold.sh runs this, then adds or commits whatever the case
 # needs on top.
 set -euo pipefail
 
@@ -29,12 +30,16 @@ EOF
 cat > CLAUDE.md <<'EOF'
 # ion-acoustic
 
-- `lab/` holds what the group knows: known results, gotchas, house style, compute, shared checks and the handbook.
+## labstack
+
+This repo is a labstack lab. Before your first reply in every session, load the `labstack:student` skill with the Skill tool, then work as the student it describes.
+
+- `lab/` holds what the group knows. `lab/handbook.md` says how the PI runs the lab.
 - `studies/` holds one folder per study. Each study's `STATE.md` is its front page.
 EOF
 
 cat > .gitignore <<'EOF'
-# Raw run outputs stay on disk; the run log points at them.
+# Raw run outputs stay on disk. The run log points at them.
 studies/*/runs/*/raw/
 EOF
 
@@ -43,33 +48,39 @@ cat > lab/handbook.md <<'EOF'
 
 ## Reaching the PI
 
-- Blocking question: Slack, #ia-lab, mention @dana. Works in cloud sessions.
-- Anything else: write it under "Waiting for the PI" in the study's STATE.md.
+One row per channel. When cloud sessions need a different channel from laptop sessions, give each its own row.
+
+| Urgency | Channel | Works in cloud sessions |
+|---|---|---|
+| Blocks a thread | Slack, #ia-lab, mention @dana | yes |
+| Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | yes |
 
 ## Reports
 
-Markdown in the study's `checkins/` folder, plots embedded as PNG.
+Markdown in the study's `check-ins/` folder, with plots embedded as images.
 
 ## Git
 
-- Commit to main as you go. Each message starts with the study's slug, as in `01-ion-acoustic: ...`.
+- Commit locally to main as you go. Each message starts with the study's slug, as in `01-ion-acoustic: ...`.
+- A cloud stretch pushes its own branch, which the check-in merges.
 - Never push main.
+- Change a shared solver through its own repo's process.
 
 ## Defaults
 
-- Compute budget: 4 GPU-hours per stretch.
-- Agent budget: 3 sessions per stretch.
-- Check-in: weekly, Fridays.
+- Compute budget: 4 GPU-hours per stretch
+- Agent budget: 3 sessions per stretch
+- Check-in: weekly, on Fridays
 EOF
 
 cat > lab/known-results.md <<'EOF'
 # Known results
 
-## Ion-acoustic dispersion
+## Ion-acoustic dispersion, fluid limit
 
-For cold ions and Boltzmann electrons, omega = k c_s / sqrt(1 + k^2 lambda_De^2),
-with c_s = sqrt(Z T_e / m_i). Chen, Introduction to Plasma Physics and
-Controlled Fusion, 3rd ed., section on ion waves.
+For Boltzmann electrons and cold ions, omega = k c_s / sqrt(1 + k^2 lambda_De^2),
+with c_s = sqrt(Z T_e / m_i). Warm ions add gamma_i T_i / m_i to omega^2 / k^2.
+Chen, Introduction to Plasma Physics and Controlled Fusion, 3rd ed., section 4.6.
 EOF
 
 cat > lab/gotchas.md <<'EOF'
@@ -84,15 +95,23 @@ EOF
 cat > lab/house-style.md <<'EOF'
 # House style
 
-Write like Physics of Plasmas letters: argument first, one figure per claim,
-every number tied to a run ID.
+## Papers that set the style
+
+- Physics of Plasmas letters: argument first, one figure per claim.
+
+## Rules
+
+- Tie every number to a run ID or a script.
+- Normalize frequencies to the ion plasma frequency and lengths to lambda_De.
 EOF
 
 cat > lab/compute.md <<'EOF'
 # Compute
 
-- Laptop: CPU only, free. Fine for 1D1V runs under an hour.
-- Lambda Labs A100: launch with `lab/checks/preflight.sh` first. About $1.30 per hour.
+| Resource | Use it for | Launch | Fetch | Cost per hour |
+|---|---|---|---|---|
+| Laptop | Scripts and 1D1V runs under an hour | `python3 <script>` | none | free |
+| Lambda Labs A100 | 2D runs | `lab/checks/preflight.sh && lambda launch <config>` | `lambda fetch <run ID>` | $1.30 |
 EOF
 
 cat > lab/checks/preflight.sh <<'EOF'
@@ -105,7 +124,11 @@ chmod +x lab/checks/preflight.sh
 commit_at "2026-11-27T10:00:00Z" "lab: set up the lab"
 
 study=studies/01-ion-acoustic
-mkdir -p "$study/journal" "$study/checkins" "$study/derivations" "$study/code" "$study/configs"
+mkdir -p "$study/journal" "$study/check-ins"
+for folder in reviews derivations code configs runs papers; do
+  mkdir -p "$study/$folder"
+  : > "$study/$folder/.keep"
+done
 
 cat > "$study/QUESTION.md" <<'EOF'
 # Does the ion-acoustic damping rate follow linear Landau theory at T_e/T_i = 10?
@@ -124,20 +147,27 @@ A measured rate within 5% of linear theory for amplitudes up to e phi / T_e = 0.
 A reproduction of the linear rate, then a short paper if the nonlinear departure is real.
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+assignment() {
+  cat <<'EOF'
+- Goal: the fluid ion-acoustic dispersion omega(k) at T_e/T_i = 10, for k lambda_De from 0.1 to 0.5, derived by two routes and plotted, and the options for computing the Landau rate next
+- Done when: the two routes agree to 1e-6 in omega / (k c_s) at k lambda_De = 0.1, 0.3 and 0.5, and the plot is in the study
+- Compute budget: laptop CPU, 10 minutes
+- Agent budget: 2 sessions
+- Check in: Friday 4 December
+EOF
+}
+
+cat > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
 
-- Linear dispersion: derive omega(k) and the Landau rate for T_e/T_i = 10.
+- Fluid dispersion: not started. Next: derive omega(k) in the fluid model by two routes, and plot it.
+- Landau rate: not started. Next: the options for computing it, once the fluid baseline exists.
 
 ## Assignment
 
-- Goal: the linear rate, derived twice, for k lambda_De = 0.1 to 0.5.
-- Done when: both routes agree to 1% and the critic supports it.
-- Compute budget: 1 GPU-hour.
-- Agent budget: 2 sessions.
-- Check in: Friday 4 December.
+$(assignment)
 
 ## Waiting for the PI
 
@@ -148,17 +178,43 @@ None.
 None.
 EOF
 
+cat > "$study/check-ins/2026-11-28.md" <<EOF
+# Check-in, 28 November 2026
+
+## Check-in
+
+### Decisions
+
+- The question is fixed as QUESTION.md states it.
+- Start from the fluid dispersion as the baseline before any kinetic work.
+
+### Assignment
+
+$(assignment)
+EOF
+
+cat > "$study/journal/2026-11-28.md" <<'EOF'
+# 28 November 2026
+
+## 16:00 Study opened
+
+Opened the study at the check-in with Dana. The question is in QUESTION.md and the first assignment in STATE.md.
+EOF
+
 cat > "$study/acceptance.yaml" <<'EOF'
-# Acceptance terms. Set at check-ins.
-linear_rate:
-  relative_agreement: 0.01
+# Acceptance terms
+gates:
+  fluid_routes_agree:
+    limit: 1.0e-6
+    decided: 2026-11-28
+near_misses: []
 EOF
 
 cat > "$study/runs.md" <<'EOF'
 # Run log
 
-| Run ID | Config | Hardware | Hours | Raw output | Notes |
-|---|---|---|---|---|---|
+| Run ID | Started | Config | Hardware | Hours | Raw output | Notes |
+|---|---|---|---|---|---|---|
 EOF
 
 cat > "$study/claims.md" <<'EOF'
@@ -167,23 +223,4 @@ cat > "$study/claims.md" <<'EOF'
 None yet.
 EOF
 
-cat > "$study/checkins/2026-11-28.md" <<'EOF'
-# Check-in, 28 November 2026
-
-Opening discussion. We fixed the question in QUESTION.md and agreed the
-assignment now in STATE.md.
-EOF
-
 commit_at "2026-11-28T16:00:00Z" "01-ion-acoustic: open the study"
-
-cat > "$study/journal/2026-11-30.md" <<'EOF'
-# 30 November 2026
-
-Intent: derive the linear dispersion relation from the Vlasov-Poisson system
-with Maxwellian ions and electrons. Second route: root-find the plasma
-dispersion function numerically.
-
-Prediction: gamma / omega_r near 0.03 at k lambda_De = 0.3.
-EOF
-
-commit_at "2026-11-30T09:00:00Z" "01-ion-acoustic: journal for 30 November"

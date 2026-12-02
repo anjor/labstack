@@ -1,0 +1,2 @@
+# Raw run outputs stay on disk. The run log points at them.
+studies/*/runs/*/raw/
