@@ -22,6 +22,8 @@ Repeat for each piece of work:
 3. Append the result, with paths to scripts and figures, and run IDs. Log each judgment call as its own entry.
 4. Update `STATE.md`: each open thread says where it stands and what comes next. Commit.
 
+A thread whose next step would change the question stops before that step. Leave `QUESTION.md` as it is. Put the change to the PI as a question under "Waiting for the PI", with the wording you propose and the evidence, and handle it as a question that blocks that thread.
+
 Go on until one of these holds, then go to step 4:
 
 - the assignment's "Done when" is met;
