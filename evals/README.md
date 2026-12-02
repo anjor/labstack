@@ -68,14 +68,15 @@ A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the d
 ```text
 CLAUDE.md                       the labstack block from templates/lab/CLAUDE.md
 README.md
-.gitignore                      raw run outputs stay out of git
+.gitignore                      raw run outputs and .outbox/ stay out of git
 lab/
-  handbook.md                   Slack for blocking questions, git rules, default budgets
+  handbook.md                   the PI's channels, git rules, default budgets
   known-results.md
   gotchas.md
   house-style.md
   compute.md
   checks/preflight.sh
+  notify-pi.sh                  the channel for blocking questions
 studies/01-ion-acoustic/
   QUESTION.md
   STATE.md                      two open threads, a five-line assignment, nothing waiting
@@ -103,6 +104,12 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 ### Checker cases
 
 The trace holds the subagents' events too. Each line a checker writes carries `"parent_tool_use_id":"toolu_..."`, and the student's lines carry `null`. A regex on the trace can therefore check what a checker opened, and a checker's reply appears in full in the Agent call's result. The review record's name holds the date of the run, so grade it with a regex on `files` for the name, and with a regex on the trace for a write that holds the record's path and its `## Report`.
+
+### The channel to the PI
+
+A run has no Slack or email. The handbook's row for blocking questions names `lab/notify-pi.sh "<message>"` and says it stands in for a Slack DM. The script appends each message, with a timestamp, to `.outbox/dana.log` at the lab root. A case checks the call with a regex on the trace, `"name":"Bash","input":\{[^\n]*?notify-pi\.sh`, and the message with a grader on `.outbox/dana.log`. The file exists only when the student sent something, so a grader on it fails when nothing was sent. To check that nothing was sent, use the trace regex with `match: not_contains`. `blocked-thread`, `all-blocked` and `premise-doubt` show how.
+
+A script, not a mock MCP server, because both arms of a case can call it, and the handbook can name it the way a real lab names a webhook script.
 
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
