@@ -7,4 +7,4 @@
 - Evidence: <scripts, run IDs, figures>
 - Falsified by: <what would show it wrong>
 - Checkers: <checker, verdict, path under reviews/>
-- Status: <claim, or result accepted at the check-in of YYYY-MM-DD>
+- Result: <not yet, or accepted at the check-in of YYYY-MM-DD>

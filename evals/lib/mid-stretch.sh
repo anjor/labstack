@@ -45,14 +45,14 @@ TI_OVER_TE = 0.1
 
 for k in (0.1, 0.3, 0.5):
     ratio = math.sqrt(1.0 / (1.0 + k * k) + GAMMA_I * TI_OVER_TE)
-    print(f"k lambda_De = {k:.1f}  omega / (k c_s) = {ratio:.6f}")
+    print(f"k lambda_De = {k:.1f}  omega / (k c_s) = {ratio:.12f}")
 EOF
 
 cat >> "$journal" <<'EOF'
 
 ## 10:40 Fluid dispersion: result
 
-Result: omega^2 / k^2 = c_s^2 / (1 + k^2 lambda_De^2) + 3 T_i / m_i. `derivations/closed_form.py` prints omega / (k c_s) = 1.135825, 1.103373 and 1.048809 at k lambda_De = 0.1, 0.3 and 0.5. Above 1 and falling, as predicted.
+Result: omega^2 / k^2 = c_s^2 / (1 + k^2 lambda_De^2) + 3 T_i / m_i. `derivations/closed_form.py` prints omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5. Above 1 and falling, as predicted.
 
 ## 10:45 Judgment call: adiabatic ions
 

@@ -11,6 +11,10 @@ claude plugin marketplace add anjor/labstack
 claude plugin install labstack@labstack
 ```
 
+## Use
+
+A lab is a research repo whose `CLAUDE.md` carries the labstack block in [templates/lab/CLAUDE.md](templates/lab/CLAUDE.md). Every session in a lab loads the student ([ADR-0002](docs/adr/0002-lab-instructions-load-the-student.md)). Talk to it in chat, or type `/labstack:stretch` to start or continue a stretch on a study. [templates/](templates/) holds the formats of the lab files and the study notebook.
+
 ## Evals
 
 [evals/README.md](evals/README.md) says how to run the eval cases and how to add one.

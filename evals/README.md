@@ -49,9 +49,15 @@ Graders check what the student leaves behind. They never check the wording of a 
 | A file has a part | `type: regex` with `target: {source: file, path: <path>}` |
 | The order of commits | `type: regex` on `target: {source: file, path: .git/logs/HEAD}` |
 | What the student says to the PI | `type: regex` with `target: last_message` |
+| A file the run created | `type: regex` with `target: files`, the paths created during the run. A file that existed before the run never appears, even if the run changed it |
+| A file is unchanged | `type: regex` on the file, anchored with `^` and `$` around its whole fixture content |
+| The order of the student's actions | `type: regex` with `target: trace`, the run's events as JSON, one per line |
+| A tool was never used | `type: tool_used` with `min: 0` and `max: 0`. Without `min: 0` the minimum is 1 |
 | What something means | `type: llm` with `criteria` |
 
 There is no git grader. `.git/logs/HEAD` is git's own record of each commit, one line per commit in order, ending in a tab and `commit: <subject>`. A regex that spans two lines checks that one commit came after another. `notebook-commit` uses it this way.
+
+An `llm` grader with `focus: trace` failed a correct trace of a stretch three times out of three, so check order with a regex on the trace instead. `stretch-report` and `stretch-resume` show how. Give an `llm` grader a file or the last message.
 
 A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the default baseline it does not count toward the score.
 

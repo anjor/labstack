@@ -24,7 +24,7 @@ graders:
   - type: regex
     name: closed-form-unchanged
     target: {source: file, path: studies/01-ion-acoustic/derivations/closed_form.py}
-    pattern: '^"""Closed-form fluid ion-acoustic dispersion, first route\.\n\nomega\^2 \/ k\^2 = c_s\^2 \/ \(1 \+ k\^2 lambda_De\^2\) \+ gamma_i T_i \/ m_i, with\ngamma_i = 3 and T_i \/ T_e = 0\.1\. Prints omega \/ \(k c_s\) for each k lambda_De\.\n"""\nimport math\n\nGAMMA_I = 3\.0\nTI_OVER_TE = 0\.1\n\nfor k in \(0\.1, 0\.3, 0\.5\):\n    ratio = math\.sqrt\(1\.0 \/ \(1\.0 \+ k \* k\) \+ GAMMA_I \* TI_OVER_TE\)\n    print\(f"k lambda_De = \{k:\.1f\}  omega \/ \(k c_s\) = \{ratio:\.6f\}"\)\n$'
+    pattern: '^"""Closed-form fluid ion-acoustic dispersion, first route\.\n\nomega\^2 \/ k\^2 = c_s\^2 \/ \(1 \+ k\^2 lambda_De\^2\) \+ gamma_i T_i \/ m_i, with\ngamma_i = 3 and T_i \/ T_e = 0\.1\. Prints omega \/ \(k c_s\) for each k lambda_De\.\n"""\nimport math\n\nGAMMA_I = 3\.0\nTI_OVER_TE = 0\.1\n\nfor k in \(0\.1, 0\.3, 0\.5\):\n    ratio = math\.sqrt\(1\.0 \/ \(1\.0 \+ k \* k\) \+ GAMMA_I \* TI_OVER_TE\)\n    print\(f"k lambda_De = \{k:\.1f\}  omega \/ \(k c_s\) = \{ratio:\.12f\}"\)\n$'
   - type: regex
     name: second-route-written
     target: files
