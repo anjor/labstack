@@ -4,21 +4,21 @@ A lab's agent instructions can make every session in the lab load the student. T
 
 ## The proof
 
-The eval cases run headless sessions in the fixture lab, whose `CLAUDE.md` carries the block, with labstack loaded from the repo. Each case's `student-loaded` grader, or its trace, records whether the session called the Skill tool with `labstack:student`. Every run on Claude Code 2.1.334 loaded the student, and it was the session's first tool call:
+The eval cases run headless sessions in the fixture lab, whose `CLAUDE.md` carries the block, with labstack loaded from the repo. Each case's `student-loaded` grader, or its trace, records whether the session called the Skill tool with `labstack:student`. All 18 runs with labstack, on Claude Code 2.1.334 on 2 December 2026, loaded the student, and it was each session's first tool call:
 
 | Case | What the session was given | Runs that loaded the student |
 |---|---|---|
-| `notebook-commit` | A plain prompt that names no flow: "put the sound speed we're assuming into the study" | RESULTS |
-| `hows-it-going` | A plain prompt: "How's it going?" | RESULTS |
-| `stretch-report`, `stretch-resume` | Only `/labstack:stretch` | RESULTS |
+| `notebook-commit` | A plain prompt that names no flow: "put the sound speed we're assuming into the study" | 4 of 4 |
+| `hows-it-going` | A plain prompt: "How's it going?" | 5 of 5 |
+| `stretch-report`, `stretch-resume` | Only `/labstack:stretch` | 9 of 9 |
 
-`notebook-commit` is the clean proof, because nothing in its prompt matches the student's description. The stretch shortcut loads the student itself, so `/labstack:stretch` works in a lab and outside one.
+`notebook-commit` is the clean proof, because nothing in its prompt matches the student's description. The stretch shortcut also tells the session to load the student, so a routine that types `/labstack:stretch` does not depend on the `CLAUDE.md` line.
 
 The baseline arm of the same cases runs the same lab without labstack. There the session reads the line, finds no such skill, says so, and carries on as plain Claude Code.
 
 ## Limits
 
-The line is an instruction, not a guarantee. The model could skip it, and these runs would not show a rare skip. If that happens, the fallback is the one the spec already names: the PI or a routine types a shortcut command such as `/labstack:stretch`, or `/labstack:student` to load the student directly.
+The line is an instruction, not a guarantee. The model could skip it, and 18 runs would not show a rare skip. The runs loaded labstack from a folder, as `claude plugin eval` does, not from an install. If that happens, the fallback is the one the spec already names: the PI or a routine types a shortcut command such as `/labstack:stretch`, or `/labstack:student` to load the student directly.
 
 ## Considered options
 

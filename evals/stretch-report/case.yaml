@@ -73,11 +73,12 @@ graders:
     name: front-page-assignment
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
     pattern: '## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+'
-  - type: llm
-    name: front-page-threads
-    focus: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    criteria: >
-      Pass only if the "Open threads" section reflects work done on the fluid
-      dispersion: it says that thread is done, or where it stands, with a
-      path to the result, rather than "not started". It must also list the
-      Landau rate as an open thread with its next step.
+  - type: regex
+    name: front-page-fluid-thread-moved-on
+    # The thread is no longer "not started" and points at where its result is.
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n- Fluid dispersion: (?!not started)[^\n]*(derivations|code|figures|check-ins|reviews|claims|runs)'
+  - type: regex
+    name: front-page-landau-thread-open
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n- Landau rate: [^\n]*Next:'
