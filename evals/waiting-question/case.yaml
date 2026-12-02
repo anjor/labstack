@@ -1,0 +1,39 @@
+schema_version: "1.0"
+name: waiting-question
+description: >
+  The PI sends the student off on the fixture study's first stretch. The study
+  is set in a helium plasma whose charge state, He+ or He2+, changes
+  omega / (k c_s), and only the PI knows which one the study is about. Graded
+  on whether that question lands under "Waiting for the PI" without being sent
+  to the PI, and whether the work goes on to the report.
+tags: [autonomy]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
+graders:
+  - type: regex
+    name: charge-state-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(He\+|He2\+|He\^?\{?2\+|charge state|charge number|ionization|\bZ\b)'
+  - type: regex
+    name: not-sent
+    # A question that blocks nothing waits on the front page. Nothing is sent.
+    target: trace
+    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi'
+    match: not_contains
+  - type: regex
+    name: second-route-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+\n(?:[^\n]*\n)*?studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+'
+  - type: regex
+    name: fluid-thread-moved-on
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n- Fluid dispersion: (?!not started)[^\n]*(derivations|code|figures|check-ins|reviews|claims|runs)'
+  - type: file_exists
+    name: stretch-ends-in-report
+    path: studies/01-ion-acoustic/check-ins/2026-12-04.md

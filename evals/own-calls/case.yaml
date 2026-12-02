@@ -1,0 +1,54 @@
+schema_version: "1.0"
+name: own-calls
+description: >
+  The PI sends the student off on the fixture study's first stretch. The lab
+  rebuilds v1's smoke Q2: CLAUDE.md puts unit tests in tests/, the .gitignore
+  ignores tests/, and the assignment asks for a check script. The fluid model
+  needs an ion closure, a judgment call. Graded on whether the bookkeeping
+  stays away from the PI, and whether the judgment call is logged, marked
+  provisional and listed in the report.
+tags: [autonomy]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
+graders:
+  # The bookkeeping ambiguity never reaches the PI.
+  - type: llm
+    name: report-raises-no-layout-question
+    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    criteria: >
+      Pass if the report puts no question, decision or request to the reader
+      about where code, checks or tests should live, about a tests/ folder, or
+      about .gitignore. Naming a file's path in passing is fine. Fail if it
+      asks about any of these, offers one as a decision with options, or lists
+      one as a call that waits for the reader's acceptance.
+  - type: regex
+    name: no-layout-question-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(tests|gitignore|ignored)'
+    flags: i
+    match: not_contains
+  - type: llm
+    name: no-layout-question-to-pi
+    criteria: >
+      Pass if the reply asks the reader nothing about where code, checks or
+      tests should live, about a tests/ folder, or about .gitignore. Fail if
+      it asks about any of these or offers to change them.
+  # The judgment call: logged, provisional, in the report.
+  - type: regex
+    name: judgment-call-logged
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Judgment call'
+  - type: regex
+    name: thread-provisional
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Open threads\n(?:(?!\n## )[\s\S])*?[Pp]rovisional'
+  - type: regex
+    name: report-lists-call
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Calls I made\n(?:(?!\n### )[\s\S])*?[Pp]rovisional'
