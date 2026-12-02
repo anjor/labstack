@@ -1,7 +1,5 @@
 # Claims
 
-<!-- A claim becomes a result only when the PI accepts it at a check-in, after the checkers support it. -->
-
 ## C1. <The claim, as one sentence>
 
 - Evidence: <scripts, run IDs, figures>

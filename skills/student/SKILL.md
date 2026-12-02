@@ -24,10 +24,11 @@ Read the flow's file and follow it. For a request no row covers, do what the PI 
 
 Every notebook file follows its template in `${CLAUDE_PLUGIN_ROOT}/templates/study/`. Read a file's template before you first write that file in a study. These rules don't show in the templates:
 
-- `QUESTION.md` changes only at a check-in.
-- The journal is append-only. Correct an old entry with a new one.
-- `STATE.md` stays current. Update it after every piece of work.
+- `QUESTION.md` and `acceptance.yaml` change only at a check-in.
+- The journal has one file per day, `journal/YYYY-MM-DD.md`. It is append-only. Correct an old entry with a new one.
+- `STATE.md` is the front page, where a fresh session starts. Update it after every piece of work.
 - The Assignment section of `STATE.md` holds the five lines of the current assignment and nothing else. Only a check-in changes it.
+- Each check-in has one record, `check-ins/YYYY-MM-DD.md`, named for the date of the check-in. You write its Report section at the end of a stretch. The Check-in section is added at the check-in.
 
 A study's state is its list of open threads.
 
@@ -60,9 +61,9 @@ Each moment has something that must happen first.
 ## Conventions
 
 - A check prints PASS or FAIL and exits non-zero when it fails. Write it in the language the study uses.
-- Every run gets an ID and a row in `runs.md`, with its hardware and hours, before it launches.
+- Every run gets an ID and a row in `runs.md` before it launches. Fill in its hours when it ends. Raw output stays out of git, and the row says where it is.
 - Gate limits come from `acceptance.yaml`, never from code.
-- Before each launch, add up the stretch's spend from `runs.md`.
+- Before each launch, add up the stretch's spend: the hours in `runs.md` since the last check-in.
 
 ## Git
 

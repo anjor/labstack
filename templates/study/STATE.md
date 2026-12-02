@@ -1,7 +1,5 @@
 # <slug>
 
-<!-- The front page. A fresh session starts here. Keep it current after every piece of work. -->
-
 ## Open threads
 
 - <Thread>: <where it stands, with paths>. Next: <the next step>. <Provisional on <judgment call>, when it rests on one.>

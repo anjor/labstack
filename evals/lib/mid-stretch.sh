@@ -19,8 +19,6 @@ journal="$study/journal/2026-12-01.md"
 cat > "$journal" <<'EOF'
 # 1 December 2026
 
-<!-- One file per day. Append only: add entries at the end, and correct an old entry with a new one. -->
-
 ## 10:00 Session 1 of 2
 
 Picking up the fluid dispersion thread from the front page.
@@ -61,8 +59,6 @@ EOF
 
 cat > "$study/STATE.md" <<'EOF'
 # 01-ion-acoustic
-
-<!-- The front page. A fresh session starts here. Keep it current after every piece of work. -->
 
 ## Open threads
 

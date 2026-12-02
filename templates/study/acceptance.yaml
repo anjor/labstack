@@ -1,5 +1,4 @@
-# Acceptance terms: the PI's decisions, in a form code reads.
-# Changed only at a check-in. Gate limits come from here, never from code.
+# Acceptance terms
 gates: {}
 #   <gate>:
 #     limit: <number>

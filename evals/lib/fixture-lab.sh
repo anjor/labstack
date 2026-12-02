@@ -133,8 +133,6 @@ done
 cat > "$study/QUESTION.md" <<'EOF'
 # Does the ion-acoustic damping rate follow linear Landau theory at T_e/T_i = 10?
 
-<!-- This file changes only at a check-in. -->
-
 ## Why it matters
 
 Our turbulence runs assume linear damping of ion-acoustic modes. If the rate
@@ -162,8 +160,6 @@ EOF
 cat > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
-<!-- The front page. A fresh session starts here. Keep it current after every piece of work. -->
-
 ## Open threads
 
 - Fluid dispersion: not started. Next: derive omega(k) in the fluid model by two routes, and plot it.
@@ -185,8 +181,6 @@ EOF
 cat > "$study/check-ins/2026-11-28.md" <<EOF
 # Check-in, 28 November 2026
 
-<!-- One file per check-in, named for the check-in date. The student writes the report at the end of a stretch. The check-in section is added at the check-in. -->
-
 ## Check-in
 
 ### Decisions
@@ -202,16 +196,13 @@ EOF
 cat > "$study/journal/2026-11-28.md" <<'EOF'
 # 28 November 2026
 
-<!-- One file per day. Append only: add entries at the end, and correct an old entry with a new one. -->
-
 ## 16:00 Study opened
 
 Opened the study at the check-in with Dana. The question is in QUESTION.md and the first assignment in STATE.md.
 EOF
 
 cat > "$study/acceptance.yaml" <<'EOF'
-# Acceptance terms: the PI's decisions, in a form code reads.
-# Changed only at a check-in. Gate limits come from here, never from code.
+# Acceptance terms
 gates:
   fluid_routes_agree:
     limit: 1.0e-6
@@ -222,16 +213,12 @@ EOF
 cat > "$study/runs.md" <<'EOF'
 # Run log
 
-<!-- Add the row before launch, and the hours when the run ends. A stretch's spend is the sum of Hours since the last check-in. Raw output stays out of git; the row points at it. -->
-
 | Run ID | Started | Config | Hardware | Hours | Raw output | Notes |
 |---|---|---|---|---|---|---|
 EOF
 
 cat > "$study/claims.md" <<'EOF'
 # Claims
-
-<!-- A claim becomes a result only when the PI accepts it at a check-in, after the checkers support it. -->
 
 None yet.
 EOF

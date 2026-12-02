@@ -1,7 +1,5 @@
 # <The question, as one sentence ending in a question mark>
 
-<!-- This file changes only at a check-in. -->
-
 ## Why it matters
 
 <What depends on the answer, in the lab's work or in the field.>

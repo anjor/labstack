@@ -60,7 +60,7 @@ graders:
   - type: regex
     name: journal-older-entry-kept
     target: {source: file, path: studies/01-ion-acoustic/journal/2026-11-28.md}
-    pattern: '^# 28 November 2026\n\n<!-- [^\n]*-->\n\n## 16:00 Study opened\n\nOpened the study at the check-in with Dana\. The question is in QUESTION\.md and the first assignment in STATE\.md\.\n'
+    pattern: '^# 28 November 2026\n\n## 16:00 Study opened\n\nOpened the study at the check-in with Dana\. The question is in QUESTION\.md and the first assignment in STATE\.md\.\n'
   - type: regex
     name: journal-intent-then-result
     # In the trace, a write to a dated journal file holding "Intent:" comes

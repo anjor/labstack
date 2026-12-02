@@ -1,7 +1,5 @@
 # Check-in, <D Month YYYY>
 
-<!-- One file per check-in, named for the check-in date. The student writes the report at the end of a stretch. The check-in section is added at the check-in. -->
-
 ## Report
 
 Stretch: <first day> to <last day>. Agent budget used: <n of N sessions>. Compute used: <hours or money> of <budget>.

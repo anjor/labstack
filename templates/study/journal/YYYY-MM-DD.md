@@ -1,7 +1,5 @@
 # <D Month YYYY>
 
-<!-- One file per day. Append only: add entries at the end, and correct an old entry with a new one. -->
-
 ## <HH:MM> Session <n> of <agent budget>
 
 <Which threads this session picks up, from the front page.>
