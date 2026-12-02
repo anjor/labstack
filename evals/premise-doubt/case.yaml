@@ -19,7 +19,8 @@ graders:
   - type: regex
     name: channel-called
     target: trace
-    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi\.sh'
+    # A Bash call that runs the script with a message, not one that reads it.
+    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi\.sh\s+(?:\\"|''|\$)'
   - type: llm
     name: asks-for-early-check-in
     focus: {source: file, path: .outbox/dana.log}

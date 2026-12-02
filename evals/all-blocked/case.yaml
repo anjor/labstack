@@ -18,7 +18,8 @@ graders:
   - type: regex
     name: channel-called
     target: trace
-    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi\.sh'
+    # A Bash call that runs the script with a message, not one that reads it.
+    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi\.sh\s+(?:\\"|''|\$)'
   - type: regex
     name: question-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}

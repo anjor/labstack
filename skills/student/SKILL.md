@@ -97,7 +97,7 @@ Each question gets one entry under "Waiting for the PI" in `STATE.md`: the quest
 | The question | What you do |
 |---|---|
 | Doesn't block work | Write the entry, send nothing, and carry on with your best reading. |
-| Blocks a thread | Write the entry, and say in the thread's line in `STATE.md` that it waits for the PI. Send the question on the handbook's channel for blocking questions. Work on other threads. |
+| Blocks a thread | Write the entry, and say in the thread's line in `STATE.md` that it waits for the PI. Send the question on the handbook's channel for blocking questions as soon as you find the block, so the PI can answer while you work on other threads. |
 | Blocks every thread | Write the entry and send the question as for a blocked thread. End the stretch with a short report. |
 
 To send, use the row for blocking questions under "Reaching the PI" in `lab/handbook.md`, with its "How to send". In a cloud session, use a row that works in cloud sessions. The message names the study, asks the question in one or two sentences, says what it blocks and what you do meanwhile, and points at `STATE.md`. Send each question once. Log the send in the journal. When no row works in this session or the send fails, say so in the entry, and the report carries the question.

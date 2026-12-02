@@ -107,7 +107,11 @@ The trace holds the subagents' events too. Each line a checker writes carries `"
 
 ### The channel to the PI
 
-A run has no Slack or email. The handbook's row for blocking questions names `lab/notify-pi.sh "<message>"` and says it stands in for a Slack DM. The script appends each message, with a timestamp, to `.outbox/dana.log` at the lab root. A case checks the call with a regex on the trace, `"name":"Bash","input":\{[^\n]*?notify-pi\.sh`, and the message with a grader on `.outbox/dana.log`. The file exists only when the student sent something, so a grader on it fails when nothing was sent. To check that nothing was sent, use the trace regex with `match: not_contains`. `blocked-thread`, `all-blocked` and `premise-doubt` show how.
+A run has no Slack or email. The handbook's row for blocking questions names `lab/notify-pi.sh "<message>"` and says it stands in for a Slack DM. The script appends each message, with a timestamp, to `.outbox/dana.log` at the lab root.
+
+- To check that the student sent a message, grade `.outbox/dana.log`: a regex for what it must say, or an `llm` grader for what it means. The file exists only after a send.
+- To check when it sent, use a regex on the trace that matches a run of the script with a message, `notify-pi\.sh\s+(?:\\"|''|\$)` in a YAML single-quoted string. A looser pattern also matches the student reading the script. `blocked-thread` checks that the send comes before the other threads' work.
+- To check that nothing was sent, use `type: file_exists` on `.outbox/dana.log` with `exists: false`, as `waiting-question` does.
 
 A script, not a mock MCP server, because both arms of a case can call it, and the handbook can name it the way a real lab names a webhook script.
 

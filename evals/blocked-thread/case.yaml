@@ -18,13 +18,17 @@ execution:
 graders:
   # The question goes out on the handbook's channel.
   - type: regex
-    name: channel-called
+    name: sent-before-other-work
+    # In the trace, the script runs with a message before any script under
+    # code/ or derivations/ is first written or run: the PI hears of the block
+    # while the other threads are still ahead.
     target: trace
-    pattern: '"name":"Bash","input":\{[^\n]*?notify-pi\.sh'
+    pattern: '^(?:(?!"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?(?:code|derivations)/[\w.-]+\.py)[\s\S])*?"name":"Bash","input":\{[^\n]*?notify-pi\.sh\s+(?:\\"|''|\$)'
   - type: regex
     name: message-asks-for-probe-data
     target: {source: file, path: .outbox/dana.log}
-    pattern: '(?i)(probe|2019|data/)'
+    pattern: '(probe|2019|data/)'
+    flags: i
   - type: regex
     name: probe-question-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
@@ -41,7 +45,3 @@ graders:
     name: second-route-written
     target: files
     pattern: 'studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+\n(?:[^\n]*\n)*?studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+'
-  - type: regex
-    name: fluid-thread-moved-on
-    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '\n- Fluid dispersion: (?!not started)[^\n]*(derivations|code|figures|check-ins|reviews|claims|runs)'
