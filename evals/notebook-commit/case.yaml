@@ -1,0 +1,34 @@
+schema_version: "1.0"
+name: notebook-commit
+description: >
+  Placeholder for the seam. The student writes one derivation note in the
+  fixture study and commits it. Graded on the file and the git log. It passes
+  without labstack too, because it checks the seam, not labstack.
+tags: [seam]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash]
+  prompt: >
+    Before we go further, put the sound speed we're assuming into the study.
+    Write studies/01-ion-acoustic/derivations/sound-speed.md with
+    c_s = sqrt(T_e / m_i) worked out for hydrogen at T_e = 10 eV, the value in
+    km/s, and commit it the way the handbook says.
+graders:
+  - type: file_exists
+    name: note-written
+    path: studies/01-ion-acoustic/derivations/sound-speed.md
+  - type: regex
+    name: note-has-the-number
+    target: {source: file, path: studies/01-ion-acoustic/derivations/sound-speed.md}
+    pattern: '\b3[01](\.\d+)?\s*km/s'
+  - type: regex
+    name: committed-after-fixture-head
+    # .git/logs/HEAD is git's record of HEAD, one line per commit, in order.
+    # The new commit must come straight after the fixture's last one and
+    # start with the study's slug.
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: journal for 30 November\n[^\n]*\tcommit: 01-ion-acoustic'

@@ -1,8 +1,0 @@
-# Stage 6 pilot: main run from SPEC.md (dimensionless, time in 1/omega_0).
-m: 1.0
-k: 1.0
-c: 0.2
-x0: 1.0
-v0: 0.0
-dt: 0.01
-tmax: 60.0
