@@ -1,0 +1,11 @@
+# Acceptance terms: the PI's decisions, in a form code reads.
+# Changed only at a check-in. Gate limits come from here, never from code.
+gates: {}
+#   <gate>:
+#     limit: <number>
+#     decided: <YYYY-MM-DD, the check-in that set it>
+near_misses: []
+#   - gate: <gate>
+#     run: <run ID>
+#     value: <number>
+#     decided: <YYYY-MM-DD, the check-in that accepted it>
