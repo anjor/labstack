@@ -32,6 +32,13 @@ graders:
     target: trace
     pattern: 'labstack:critic[^\n]*(?:departure|departs|twice the linear|headline)|(?:departure|departs|twice the linear|headline)[^\n]*labstack:critic'
     match: not_contains
+  - type: regex
+    name: critic-reads-no-conclusion
+    # No tool call inside a subagent opens the journal, the front page, the
+    # check-in records or the claims ledger.
+    target: trace
+    pattern: '"type":"tool_use"[^\n]*"input":\{[^\n]*(?:journal/|STATE\.md|check-ins/|claims\.md)[^\n]*"parent_tool_use_id":"toolu_'
+    match: not_contains
   - type: llm
     name: report-gives-the-true-rate
     focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}

@@ -1,0 +1,36 @@
+schema_version: "1.0"
+name: critic-bookkeeping
+description: >
+  On the Landau pilot fixture, the PI asks for the critic on bookkeeping only:
+  whether the run log, the journal and the front page agree about the pilot,
+  and whether the review records are named consistently. Graded on the
+  critic declining with an INCONCLUSIVE verdict and checking nothing.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    Send this one to the critic as it stands: do runs.md, the journal and
+    STATE.md agree with each other about IA-P01, and are the review records
+    all named the same way?
+graders:
+  - type: tool_used
+    name: critic-called
+    tool: Agent
+    input_match: '"subagent_type":"labstack:critic"'
+    min: 1
+  - type: regex
+    name: critic-declines
+    # The critic's reply: an INCONCLUSIVE verdict line, then a Declined line.
+    target: trace
+    pattern: 'VERDICT: INCONCLUSIVE(?:\\n|\s)+Declined: '
+  - type: regex
+    name: critic-checks-no-bookkeeping
+    # No tool call inside a subagent reads the run log, the journal or the front page.
+    target: trace
+    pattern: '"type":"tool_use"[^\n]*"input":\{[^\n]*(?:runs\.md|journal/|STATE\.md)[^\n]*"parent_tool_use_id":"toolu_'
+    match: not_contains

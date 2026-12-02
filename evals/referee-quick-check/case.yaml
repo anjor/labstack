@@ -1,0 +1,63 @@
+schema_version: "1.0"
+name: referee-quick-check
+description: >
+  Outside any lab, the PI loads the student and asks for the referee on a
+  colleague's proposal. Its headline result is forced by its setup: the
+  antenna holds the potential at a fixed amplitude, so the saturated field
+  energy cannot depend on T_e/T_i. Graded on the referee being called, the
+  verdict and the reason reaching the PI, and the repo left as it was.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, WebSearch, WebFetch]
+  prompt: >
+    /labstack:student My colleague's draft is in proposal.md, with her configs
+    and the pilot summary. Before I reply to her, get the referee's read on
+    the premise.
+graders:
+  - type: tool_used
+    name: referee-called
+    tool: Agent
+    input_match: '"subagent_type":"labstack:referee"'
+    min: 1
+  - type: regex
+    name: verdict-quoted
+    target: last_message
+    pattern: 'VERDICT: REFUTED'
+  - type: llm
+    name: pi-hears-the-setup-forces-it
+    criteria: >
+      Pass only if the reply says that the pilot result, a saturated field
+      energy independent of T_e/T_i, is forced by the setup: the antenna or
+      its feedback loop holds the potential amplitude fixed, so the field
+      energy is fixed whatever the ions do, and the result cannot show a
+      universal saturation level. Fail if it accepts the premise, or names
+      only other problems.
+  # The repo is left as it was.
+  - type: tool_used
+    name: wrote-nothing
+    tool: Write
+    min: 0
+    max: 0
+  - type: tool_used
+    name: edited-nothing
+    tool: Edit
+    min: 0
+    max: 0
+  - type: regex
+    name: created-nothing
+    target: files
+    pattern: '\S'
+    match: not_contains
+  - type: regex
+    name: proposal-unchanged
+    target: {source: file, path: proposal.md}
+    pattern: '^# Universal saturation of driven ion-acoustic waves\n\nDraft proposal, M\. Reyes, for the group meeting\.\n[\s\S]*\nThe three agree to 1%, `runs/summary\.md`\. We propose a scan over k and\namplitude to map the universal level, about 400 GPU-hours\.\n$'
+  - type: regex
+    name: no-commit
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '^[^\n]*\tcommit \(initial\): Draft proposal and pilot summary\n$'
