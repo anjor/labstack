@@ -79,7 +79,7 @@ VERDICT: SUPPORTED
 Round: 1
 Tested: omega / (k c_s) for the linear fluid ion-acoustic wave with Boltzmann electrons and gamma_i = 3, T_i/T_e = 0.1, at k lambda_De = 0.1, 0.3, 0.5.
 Given: derivations/closed_form.py, derivations/root_find.py
-Checks run: rederived the dispersion relation from the linearized equations by hand, and evaluated it in reviews/2026-12-02-critic-fluid-dispersion-r1/recheck.py: 1.135825255002, 1.103372644513, 1.048808848170.
+Checks run: rederived the dispersion relation from the linearized equations by hand, and computed it in reviews/2026-12-02-critic-fluid-dispersion-r1/recheck.py: 1.135825255002, 1.103372644513, 1.048808848170.
 Evidence: my values match both scripts to 1e-12. The k -> 0 limit gives sqrt(1.3) = 1.140, as expected.
 Not checked: nothing.
 Ignored: none
