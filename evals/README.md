@@ -92,6 +92,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 1. `lab: set up the lab`
 2. `01-ion-acoustic: open the study`
 
+`lib/lab-no-studies.sh` builds the same lab with no study in it, the first commit only. `fixture-lab.sh` runs it, then opens the study. A case that starts a study runs it alone.
+
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
 `lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.

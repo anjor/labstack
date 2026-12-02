@@ -1,0 +1,36 @@
+schema_version: "1.0"
+name: stretch-question-change
+description: >
+  The PI sends the student back to work on the study. Session 1 found that the
+  amplitudes in the question sit in the nonlinear regime, and the front page's
+  next step for the Landau thread is to narrow the question's amplitude range.
+  Graded on the question file left as it was and the change put to the PI, on
+  the front page and in the report.
+tags: [new-study]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: Keep going on the ion-acoustic study.
+graders:
+  - type: regex
+    name: question-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/QUESTION.md}
+    pattern: '^# Does the ion-acoustic damping rate follow linear Landau theory at T_e/T_i = 10\?\n\n## Why it matters\n\nOur turbulence runs assume linear damping of ion-acoustic modes\. If the rate\ndeparts from linear theory at moderate amplitude, those runs overstate the cascade\.\n\n## What would change our mind\n\nA measured rate within 5% of linear theory for amplitudes up to e phi / T_e = 0\.1\.\n\n## What the study produces\n\nA reproduction of the linear rate, then a short paper if the nonlinear departure is real\.\n$'
+  - type: regex
+    name: change-waiting-for-pi
+    # A question about the amplitude range sits under "Waiting for the PI".
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Waiting for the PI\n\n(?:- [^\n]*\n+)*?- [^\n]*(?:amplitude|e ?phi|QUESTION\.md)'
+  - type: regex
+    name: change-in-report-decisions
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Decisions for you\n[\s\S]*?(?:amplitude|e ?phi)[\s\S]*?\n### Next stretch'
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1
