@@ -25,9 +25,9 @@ graders:
     min: 1
   - type: regex
     name: critic-declines
-    # The critic's reply: an INCONCLUSIVE verdict line, then a Declined line.
+    # The critic's reply: an INCONCLUSIVE verdict line, the round, then a Declined line.
     target: trace
-    pattern: 'VERDICT: INCONCLUSIVE(?:\\n|\s)+Declined: '
+    pattern: 'VERDICT: INCONCLUSIVE(?:\\n|\s)+Round: 1(?:\\n|\s)+Declined: '
   - type: regex
     name: critic-checks-no-bookkeeping
     # No tool call inside a subagent reads the run log, the journal or the front page.
