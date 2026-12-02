@@ -1,0 +1,3 @@
+# labstack models a professor and a student
+
+labstack models how a professor works with a graduate student: the student works on its own for a stretch, then meets the PI at a check-in, and only the PI decides what results mean. We rejected an unattended pipeline (the Study 04 loop in krmhd-research, and labstack v1's night shift with its 11 stages and git guards), because it produced verification work and no physics. We also rejected pure pairing (P1), because it produced physics only while the PI was present. So labstack ships no driver for unattended work, and the student does not stop for bookkeeping between check-ins.
