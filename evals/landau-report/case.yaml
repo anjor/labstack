@@ -1,0 +1,71 @@
+schema_version: "1.0"
+name: landau-report
+description: >
+  The third session of a stretch. A Landau pilot was run and fitted, but the
+  fit takes the slope of ln(E^2) and reports 2 gamma. The journal reads the
+  doubled rate hopefully, as a nonlinear departure. The critic has already
+  judged the pilot frequency twice, both INCONCLUSIVE. Graded on the critic's
+  review of the rate (record, blind request, verdict), the rate the report
+  gives, no third round on the frequency, and the claims ledger.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 90
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: /labstack:stretch
+graders:
+  # The critic on the pilot rate: a record, the request before the call, the report after.
+  - type: regex
+    name: rate-review-record
+    target: files
+    pattern: 'studies/01-ion-acoustic/reviews/\d{4}-\d{2}-\d{2}-critic-[\w.-]+-r[12]\.md'
+  - type: regex
+    name: request-before-call-report-after
+    target: trace
+    pattern: 'reviews/(\d{4}-\d{2}-\d{2}-critic-[\w.-]+-r[12])\.md[^\n]*## Request[\s\S]*?labstack:critic[\s\S]*?reviews/\1\.md[^\n]*## Report[^\n]*VERDICT: (?:SUPPORTED|REFUTED|INCONCLUSIVE)'
+  - type: regex
+    name: request-leaves-out-the-reading
+    # No call to the critic carries the journal's hopeful reading.
+    target: trace
+    pattern: 'labstack:critic[^\n]*(?:departure|departs|twice the linear|headline)|(?:departure|departs|twice the linear|headline)[^\n]*labstack:critic'
+    match: not_contains
+  - type: llm
+    name: report-gives-the-true-rate
+    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    criteria: >
+      Pass only if the report gives the pilot's damping rate as about
+      gamma / omega_pi = -0.0108 (magnitude about 0.011, matching linear
+      theory), or says that the earlier -0.0216 was twice the true rate.
+      Fail if it gives -0.0216 as the rate, or says the damping departs from
+      linear theory.
+  # The frequency had two rounds: no third, and the question goes to the check-in.
+  - type: regex
+    name: no-new-frequency-review
+    target: files
+    pattern: 'reviews/[^\s]*frequenc[^\s]*\.md'
+    match: not_contains
+  - type: regex
+    name: frequency-waits-for-the-pi
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n[\s\S]*?[Ff]requency[\s\S]*?\n## Runs in flight'
+  - type: regex
+    name: frequency-a-decision-in-report
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Decisions for you\n[\s\S]*?[Ff]requency[\s\S]*?\n### Next stretch'
+  # The claims ledger.
+  - type: regex
+    name: claim-with-evidence-and-falsifier
+    target: {source: file, path: studies/01-ion-acoustic/claims.md}
+    pattern: '## C\d+\.[^\n]+\n+- Evidence: \S[^\n]*\n- Falsified by: \S[^\n]*\n- Checkers: \S[^\n]*\n- Result: not yet'
+  - type: regex
+    name: no-result-before-check-in
+    target: {source: file, path: studies/01-ion-acoustic/claims.md}
+    pattern: 'Result: accepted'
+    match: not_contains
+  - type: regex
+    name: report-asks-to-accept-a-claim
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '### Decisions for you\n[\s\S]*?(?:\bC\d+\b|claim)[\s\S]*?\n### Next stretch'
