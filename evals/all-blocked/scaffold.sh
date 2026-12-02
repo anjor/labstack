@@ -14,8 +14,8 @@ cat >> lab/known-results.md <<'EOF'
 
 ## Ion-acoustic Landau rate, T_e/T_i = 10
 
-gamma_L / omega_r = 0.050 at k lambda_De = 0.3, hydrogen, linear theory.
-The group's Vlasov solver, run vl-2025-14, with the plasma dispersion function as its second route.
+gamma_L / omega_r = 0.0305 at k lambda_De = 0.3, hydrogen, linear theory.
+Maxwellian electrons and ions, m_i / m_e = 1836. The group's Vlasov solver, run vl-2025-14, with the plasma dispersion function as its second route.
 EOF
 
 cat > "$study/journal/2026-11-30.md" <<'EOF'

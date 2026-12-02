@@ -37,18 +37,18 @@ cat > "$study/data/probe-2019.csv" <<'EOF'
 # exponential fit to the envelope, with its 1-sigma error.
 # gamma_over_omega = gamma_per_s / f_Hz, from the 2019 analysis notebook.
 amplitude,f_Hz,gamma_per_s,gamma_err_per_s,gamma_over_omega
-0.01,101200,31900,1500,0.315
-0.02,100900,31600,1400,0.313
-0.05,100400,31700,1300,0.316
-0.10,99600,31200,1200,0.313
+0.01,101200,19500,900,0.1927
+0.02,100900,19300,850,0.1913
+0.05,100400,19400,800,0.1932
+0.10,99600,19000,750,0.1908
 EOF
 
 cat >> lab/known-results.md <<'EOF'
 
 ## Ion-acoustic Landau rate, T_e/T_i = 10
 
-gamma_L / omega_r = 0.050 at k lambda_De = 0.3, hydrogen, linear theory, with omega_r the real angular frequency.
-The group's Vlasov solver, run vl-2025-14, with the plasma dispersion function as its second route.
+gamma_L / omega_r = 0.0305 at k lambda_De = 0.3, hydrogen, linear theory, with omega_r the real angular frequency.
+Maxwellian electrons and ions, m_i / m_e = 1836. The group's Vlasov solver, run vl-2025-14, with the plasma dispersion function as its second route.
 EOF
 
 assignment() {
