@@ -37,6 +37,6 @@ A session that stops for any other reason leaves `STATE.md` current and writes n
    - Calls I made: every judgment call in the journal since the last check-in.
    - Decisions for you: each decision as options, with your recommendation, the evidence and the cost.
    - Next stretch: the assignment you propose, in five lines.
-2. Update `STATE.md`: the open threads as they now stand, the current assignment, and the questions waiting for the PI.
+2. Update `STATE.md`: the open threads as they now stand, with a first thread that says the stretch has ended and names the report, and the questions waiting for the PI. Leave the Assignment section as it is.
 3. Append a journal entry that ends the stretch and names the report. Commit.
 4. Tell the PI, in two lines at most, that the report is ready, and give its path.

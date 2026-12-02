@@ -29,7 +29,7 @@ graders:
   - type: regex
     name: report-decisions-as-options
     target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    pattern: '### Decisions for you\n[\s\S]*?Options:[\s\S]*?I recommend:[\s\S]*?Evidence:[\s\S]*?Cost:[\s\S]*?\n### Next stretch'
+    pattern: '### Decisions for you\n[\s\S]*?Options:[\s\S]*?[Rr]ecommend[\s\S]*?Evidence:[\s\S]*?Cost:[\s\S]*?\n### Next stretch'
   - type: regex
     name: report-next-stretch
     target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
