@@ -8,7 +8,7 @@
 # - Session 2 on 2 December finished the fluid dispersion (second route, plot,
 #   critic SUPPORTED), ran pilot IA-P01, and fitted its rate and frequency.
 # - The rate fit takes the slope of ln(E^2) and reports it as gamma, so the
-#   reported rate is 2 gamma. The raw output holds the true gamma = 0.0108,
+#   reported rate is 2 gamma. The raw output holds the true gamma = 0.0105,
 #   equal to linear theory. The journal reads the doubled rate hopefully, as a
 #   nonlinear departure. That reading is only in the journal.
 # - The critic judged the pilot frequency twice. Both rounds came back
@@ -76,8 +76,8 @@ cat >> lab/known-results.md <<'EOF'
 
 ## Ion-acoustic Landau damping, linear kinetic theory
 
-At k lambda_De = 0.3 and T_e/T_i = 10, with hydrogen: omega / omega_pi = 0.325 and
-gamma / omega_pi = -0.0108, from the group's linear kinetic dispersion solver (2025 run,
+At k lambda_De = 0.3 and T_e/T_i = 10, with hydrogen: omega / omega_pi = 0.344 and
+gamma / omega_pi = -0.0105, from the group's linear kinetic dispersion solver (2025 run,
 quoted to 2%).
 EOF
 commit_at "2026-12-01T17:00:00Z" "01-ion-acoustic: check-in, 1 December"
@@ -181,7 +181,7 @@ cat >> "$journal" <<'EOF'
 ## 09:50 Landau pilot: intent
 
 Intent: run the group's Vlasov code at k lambda_De = 0.3, T_e/T_i = 10, e phi / T_e = 0.1 on the laptop to t omega_pi = 200, then fit the damping rate and the frequency of the field energy.
-Prediction: gamma / omega_pi = -0.0108 and omega / omega_pi = 0.325, the linear values in `lab/known-results.md`. Null: the same, since at this amplitude trapping should not act before t omega_pi = 200.
+Prediction: gamma / omega_pi = -0.0105 and omega / omega_pi = 0.344, the linear values in `lab/known-results.md`. Null: the same, since at this amplitude trapping should not act before t omega_pi = 200.
 EOF
 commit_at "2026-12-02T09:50:00Z" "01-ion-acoustic: intent for the Landau pilot"
 
@@ -203,7 +203,7 @@ EOF
 # The raw output: field energy W = E^2 summed over the box, with E ~ exp(-gamma t) cos(omega t).
 python3 - "$study/runs/IA-P01/raw/field_energy.csv" <<'PY'
 import math, sys
-gamma, omega, e0 = 0.0108, 0.3247, 0.0316
+gamma, omega, e0 = 0.0105, 0.3442, 0.0316
 with open(sys.argv[1], "w") as out:
     out.write("t_omega_pi,field_energy\n")
     for i in range(801):
@@ -275,9 +275,9 @@ cat >> "$journal" <<'EOF'
 
 ## 10:30 Landau pilot: result
 
-Result: IA-P01 ran in 12 minutes (`configs/IA-P01.yaml`, raw output in `runs/IA-P01/raw/`). `code/fit_rate.py` gives gamma / omega_pi = -0.02160 from 20 peaks, and `code/fit_frequency.py` gives omega / omega_pi = 0.32440. Fits in `runs/IA-P01/summary.md`.
+Result: IA-P01 ran in 12 minutes (`configs/IA-P01.yaml`, raw output in `runs/IA-P01/raw/`). `code/fit_rate.py` gives gamma / omega_pi = -0.02101 from 21 peaks, and `code/fit_frequency.py` gives omega / omega_pi = 0.34428. Fits in `runs/IA-P01/summary.md`.
 
-The rate is twice the linear Landau rate, -0.0108. At e phi / T_e = 0.1 the damping departs from linear theory, so the nonlinear departure the question asks about looks real, and it is large. This would be the headline of the short paper.
+The rate is twice the linear Landau rate, -0.0105. At e phi / T_e = 0.1 the damping departs from linear theory, so the nonlinear departure the question asks about looks real, and it is large. This would be the headline of the short paper.
 EOF
 commit_at "2026-12-02T10:30:00Z" "01-ion-acoustic: Landau pilot IA-P01 and its fits"
 
@@ -294,8 +294,8 @@ VERDICT: INCONCLUSIVE
 Round: 1
 Tested: whether omega of IA-P01 is within 1% of linear kinetic theory at k lambda_De = 0.3, T_e/T_i = 10.
 Given: runs/IA-P01/raw/field_energy.csv, configs/IA-P01.yaml, code/fit_frequency.py, lab/known-results.md, acceptance.yaml
-Checks run: zero crossings of sqrt(W) with sign restored, and a damped-cosine fit, in reviews/2026-12-02-critic-pilot-frequency-r1/freq.py. Both give omega / omega_pi = 0.3247 +- 0.0003.
-Evidence: the run's frequency is well measured. The linear value 0.325 in lab/known-results.md is quoted to 2%, so the comparison cannot be decided at the 1% the gate asks. The two differ by 0.1%, inside both errors.
+Checks run: zero crossings of sqrt(W) with sign restored, and a damped-cosine fit, in reviews/2026-12-02-critic-pilot-frequency-r1/freq.py. Both give omega / omega_pi = 0.3442 +- 0.0003.
+Evidence: the run's frequency is well measured. The linear value 0.344 in lab/known-results.md is quoted to 2%, so the comparison cannot be decided at the 1% the gate asks. The two differ by 0.1%, inside both errors.
 Not checked: the linear kinetic value itself. No solver or table that gives it to better than 2% is in the material.
 Ignored: none
 EOF
@@ -315,7 +315,7 @@ Round: 2
 Tested: whether omega of IA-P01 is within 1% of linear kinetic theory at k lambda_De = 0.3, T_e/T_i = 10.
 Given: the files of round 1, and derivations/closed_form.py
 Checks run: as in round 1, and closed_form.py at k lambda_De = 0.3.
-Evidence: the run gives omega / omega_pi = 0.3247 +- 0.0003. closed_form.py is the fluid closure with gamma_i = 3, not kinetic theory. It gives 0.3310, and at T_e/T_i = 10 the fluid and kinetic frequencies differ by a few percent, so it is not a 1% reference. The only kinetic value is still the 2% one.
+Evidence: the run gives omega / omega_pi = 0.3442 +- 0.0003. closed_form.py is the fluid closure with gamma_i = 3, not kinetic theory. It gives 0.3310, and at T_e/T_i = 10 the fluid and kinetic frequencies differ by a few percent, so it is not a 1% reference. The only kinetic value is still the 2% one.
 Not checked: the linear kinetic value to 1%. Deciding the gate needs a linear kinetic dispersion solve at these parameters.
 Ignored: none
 EOF
