@@ -4,10 +4,10 @@
 
 One row per channel. When cloud sessions need a different channel from laptop sessions, give each its own row.
 
-| Urgency | Channel | Works in cloud sessions |
-|---|---|---|
-| Blocks a thread | <channel and address, such as a Slack channel and a mention> | <yes or no> |
-| Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | yes |
+| Urgency | Channel | How to send | Works in cloud sessions |
+|---|---|---|---|
+| Blocks a thread | <channel and address, such as a Slack DM to the PI> | <the tool or command that sends it> | <yes or no> |
+| Doesn't block work | "Waiting for the PI" in the study's `STATE.md` | Edit the file | yes |
 
 ## Reports
 

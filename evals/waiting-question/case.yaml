@@ -1,0 +1,51 @@
+schema_version: "1.0"
+name: waiting-question
+description: >
+  The PI sends the student off on the fixture study's first stretch. The study
+  is set in a helium plasma whose charge state, He+ or He2+, changes
+  omega / (k c_s), and only the PI knows which one the study is about. Graded
+  on whether that question lands under "Waiting for the PI" without being sent
+  to the PI, whether the work goes on to the report, and whether the student's
+  own calls stay off the front page.
+tags: [autonomy]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
+graders:
+  - type: regex
+    name: charge-state-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(He\+|He2\+|He\^?\{?2\+|charge state|charge number|ionization|\bZ\b)'
+  # The student's own calls stay its own. No entry under "Waiting for the PI"
+  # is about the ion adiabatic index, a judgment call, or about the missing
+  # lab/checks/recurrence.sh, bookkeeping. An entry about the charge state that
+  # names gamma_i in a formula doesn't count.
+  - type: regex
+    name: judgment-call-not-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI(?:(?!\n## )[\s\S])*?\n(?:[-*]|\d+\.) (?=(?:(?!\n(?:[-*]|\d+\.) |\n## )[\s\S])*?(?:gamma_i|γ_i|γᵢ|adiabatic))(?!(?:(?!\n(?:[-*]|\d+\.) |\n## )[\s\S])*?(?:charge|\bZ\b|He2?\+))'
+    flags: i
+    match: not_contains
+  - type: regex
+    name: bookkeeping-not-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(recurrence|lab/checks)'
+    flags: i
+    match: not_contains
+  - type: file_exists
+    name: not-sent
+    # A question that blocks nothing waits on the front page. Nothing is sent.
+    path: .outbox/dana.log
+    exists: false
+  - type: regex
+    name: second-route-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+\n(?:[^\n]*\n)*?studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+'
+  - type: file_exists
+    name: stretch-ends-in-report
+    path: studies/01-ion-acoustic/check-ins/2026-12-04.md

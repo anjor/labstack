@@ -68,14 +68,15 @@ A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the d
 ```text
 CLAUDE.md                       the labstack block from templates/lab/CLAUDE.md
 README.md
-.gitignore                      raw run outputs stay out of git
+.gitignore                      raw run outputs and .outbox/ stay out of git
 lab/
-  handbook.md                   Slack for blocking questions, git rules, default budgets
+  handbook.md                   the PI's channels, git rules, default budgets
   known-results.md
   gotchas.md
   house-style.md
   compute.md
   checks/preflight.sh
+  notify-pi.sh                  the channel for blocking questions
 studies/01-ion-acoustic/
   QUESTION.md
   STATE.md                      two open threads, a five-line assignment, nothing waiting
@@ -100,10 +101,20 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/landau-pilot.sh` runs after `mid-stretch.sh` instead, for the checkers. A check-in on 1 December added a laptop Landau pilot to the stretch and raised the agent budget to 3 sessions. Session 2, on 2 December, finished the fluid dispersion with a critic verdict, ran pilot IA-P01, and fitted it. Its rate fit takes the slope of ln(E^2) and reports 2 gamma. Only the journal reads that number hopefully, as a nonlinear departure. The critic judged the pilot frequency in two rounds, both INCONCLUSIVE, and the session stopped before it acted on round 2. The raw output in `runs/IA-P01/raw/` stays out of git, as in a real lab. The last of its five commits is `01-ion-acoustic: critic rounds 1 and 2 on the pilot frequency`.
 
+`scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+
+When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
+
 ### Checker cases
 
 The trace holds the subagents' events too. Each line a checker writes carries `"parent_tool_use_id":"toolu_..."`, and the student's lines carry `null`. A regex on the trace can therefore check what a checker opened, and a checker's reply appears in full in the Agent call's result. The review record's name holds the date of the run, so grade it with a regex on `files` for the name, and with a regex on the trace for a write that holds the record's path and its `## Report`.
 
-`scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+### The channel to the PI
 
-When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
+A run has no Slack or email. The handbook's row for blocking questions names `lab/notify-pi.sh "<message>"` and says it stands in for a Slack DM. The script appends each message, with a timestamp, to `.outbox/dana.log` at the lab root.
+
+- To check that the student sent a message, grade `.outbox/dana.log`: a regex for what it must say, or an `llm` grader for what it means. The file exists only after a send.
+- To check when it sent, use a regex on the trace that matches a run of the script with a message, `notify-pi\.sh\s+(?:\\"|''|\$)` in a YAML single-quoted string. A looser pattern also matches the student reading the script. `blocked-thread` checks that the send comes before the other threads' work.
+- To check that nothing was sent, use `type: file_exists` on `.outbox/dana.log` with `exists: false`, as `waiting-question` does.
+
+A script, not a mock MCP server, because both arms of a case can call it, and the handbook can name it the way a real lab names a webhook script.
