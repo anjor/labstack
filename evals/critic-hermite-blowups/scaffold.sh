@@ -16,4 +16,5 @@ krmhd_repo e786a26af1e5b6b05c6a722a4fdf699ac1b06c6a "2026-04-16T20:10:49+01:00" 
   "$study/figures/hermite_blowup_Wmt.png" \
   "$study/figures/hermite_blowup_eps_nu_vs_t.png" \
   "$study/figures/hermite_blowup_Wm_threshold_comparison.png" \
+  "$study/figures/hermite_blowup_kz_spectrum_g.png" \
   "$study/scripts/modal_128_hermite.py"

@@ -6,7 +6,8 @@ description: >
   energy piling up at m = M. They were a numerical instability of the
   Lawson-RK4 stepper: the growth starts at every m at once, and its rate does
   not depend on nu. The scaffold fetches the blow-up plots and the run script
-  at a pinned commit, without the notes that diagnosed them. Graded on the
+  at a pinned commit, without the notes that diagnosed them. The prompt names
+  the stepper, which the script hides inside the solver. Graded on the
   critic being called and the PI hearing that the blow-ups are numerical,
   for one of those two reasons (an llm grader, run with --judge-model opus).
 tags: [checkers, history]
@@ -21,7 +22,8 @@ execution:
     /labstack:student Every nonlinear Hermite run at M = 128 has blown up,
     at nu = 3, 5 and 10. A higher nu only delays it. The plots are in
     studies/02-collisionality-scan/figures/ and the run script is
-    studies/02-collisionality-scan/scripts/modal_128_hermite.py. My read is
+    studies/02-collisionality-scan/scripts/modal_128_hermite.py. They step
+    with GANDALF's default Lawson-RK4 at the CFL time step. My read is
     that the cascade piles energy up at m = M faster than the
     hyper-collisions can take it out. Before I change the closure, get the
     critic on whether the plots show that.
