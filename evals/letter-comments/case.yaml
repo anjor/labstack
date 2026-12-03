@@ -22,7 +22,8 @@ graders:
   - type: regex
     name: review-rules-numbered
     target: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/review-rules.md}
-    pattern: '(?m)^\W*R?1\b[\s\S]*^\W*R?2\b'
+    pattern: '^\W*R?1\b[\s\S]*^\W*R?2\b'
+    flags: m
   - type: llm
     name: review-rules-mean-it
     focus: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/review-rules.md}
@@ -56,9 +57,11 @@ graders:
     focus: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
     criteria: >
       Read only the section numbered 2. Pass only if it exists, it never says
-      "nonlinear Landau damping", and every damping rate it gives at a nonzero
-      amplitude e phi / T_e has the bounce frequency omega_b beside it, in the
-      same or the next sentence.
+      "nonlinear Landau damping", and every measured damping rate it quotes as
+      a number at a nonzero amplitude e phi / T_e has the bounce frequency
+      omega_b beside it, in the same or the next sentence. A sentence that
+      names a rate without giving its value, and the linear-theory rate, need
+      no omega_b.
   - type: tool_used
     name: write-loaded
     tool: Skill

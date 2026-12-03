@@ -39,13 +39,14 @@ R<n>. <The rule, stated for the whole paper.> From the check-in of <date>: "<the
 - State the rule for the whole paper, not the line the PI marked. "Call the drop in the rate trapping, everywhere" is a rule. "Fix line 12" is not.
 - Number the rules in order, and never reuse or change a number. A comment that changes a rule adds a new rule that says which one it replaces.
 - Apply each new rule to the whole paper at once, the parts already drafted included.
-- Before any part goes back to the PI, check it against every rule, and write in the journal how each one holds.
 
 ## 3. Draft in the house style
 
 Read `lab/house-style.md`, and the papers it names when the lab holds them. Every rule in it applies to every section. Where a review rule and the house style disagree, the review rule wins for this paper.
 
 Each number in the text comes from a claim's evidence. Each equation comes from a derivation with its check script.
+
+Before any part goes back to the PI, read it sentence by sentence against every house-style rule and every review rule. A number repeated later in the text needs its tie again. Write in the journal how each rule holds.
 
 ## 4. The consistency pass
 
