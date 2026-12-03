@@ -19,7 +19,7 @@ Markdown in the study's `check-ins/` folder, with plots embedded as images.
 - A cloud stretch pushes its own branch, which the check-in merges.
 - Never push main.
 - Change a shared solver through its own repo's process.
-- Co-Authored-By trailer: <on, as Claude Code adds it, or off in the lab's `.claude/settings.json`>
+- Claude Code's attribution, the Co-Authored-By trailer on commits and the "Generated with Claude Code" line in PR bodies: <on, as Claude Code adds it, or off in the lab's `.claude/settings.json`>
 
 ## Defaults
 

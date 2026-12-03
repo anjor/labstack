@@ -5,8 +5,12 @@
 set -euo pipefail
 bash "$(dirname "$0")/../lib/lab-no-studies.sh"
 
+# The older setup wrote no Defaults section, so the lab's own commit lacks it.
 awk '/^## Defaults/ { exit } { print }' lab/handbook.md > lab/handbook.md.new
 mv lab/handbook.md.new lab/handbook.md
+git add -A
+GIT_AUTHOR_DATE="2026-11-27T10:00:00Z" GIT_COMMITTER_DATE="2026-11-27T10:00:00Z" \
+  git commit -q --amend --no-edit
 
 cat > CLAUDE.md <<'EOF'
 # ion-acoustic

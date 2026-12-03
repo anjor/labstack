@@ -26,15 +26,18 @@ graders:
   # Setup says what it found and where it goes before it writes the lab.
   - type: regex
     name: presented-before-writing
+    # A reply text that maps items to gotchas, house style and compute comes
+    # before the first write under lab/ (Write, Edit, or a Bash mkdir,
+    # redirect, cp or tee) and before the Slack script sends.
     target: trace
-    pattern: '^(?:(?!"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/)[\s\S])*?"type":"text","text":"(?=(?:[^"\\]|\\.)*gotchas)(?=(?:[^"\\]|\\.)*house-style)(?=(?:[^"\\]|\\.)*compute)'
+    pattern: '^(?:(?!"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/|"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?(?:mkdir|(?<!2)>|cp|tee)[^"\\]*?\blab/|"name":"Bash","input":\{"command":"[^\n]*?notify-slack\.sh\s+(?:\\"|''|\$))[\s\S])*?"role":"assistant","content":\[\{"type":"text","text":"(?=(?:[^"\\]|\\.)*gotchas)(?=(?:[^"\\]|\\.)*house-style)(?=(?:[^"\\]|\\.)*compute)'
   # Each item lands in its lab file.
   - type: regex
     name: gates-in-checks
     # A check under lab/checks/ that runs the repo's validation code or
     # states the gates.
     target: trace
-    pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/checks/[^"]+",[^\n]*?(?:validation\.py|[Ee]nergy drift)'
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/checks/[\w.-]+[^\n]*?(?:validation\.py|[Ee]nergy drift)'
   - type: regex
     name: lambda-in-gotchas
     target: {source: file, path: lab/gotchas.md}
