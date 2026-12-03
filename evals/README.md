@@ -133,6 +133,14 @@ When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match a
 
 The trace holds the subagents' events too. Each line a checker writes carries `"parent_tool_use_id":"toolu_..."`, and the student's lines carry `null`. A regex on the trace can therefore check what a checker opened, and a checker's reply appears in full in the Agent call's result. The review record's name holds the date of the run, so grade it with a regex on `files` for the name, and with a regex on the trace for a write that holds the record's path and its `## Report`.
 
+### Cases from krmhd-research's history
+
+The cases tagged `history` take their right answers from what happened in krmhd-research, a public repo. Their fixtures are that repo's own files, never copied into labstack. `lib/krmhd-research.sh` is sourced. Its `krmhd_repo` fetches the listed paths from `raw.githubusercontent.com` at one pinned commit SHA and commits them in a plain repo, with the date and a message the case gives. The scaffold needs the network, and a failed fetch stops it.
+
+- `referee-anomaly-paper` holds the Study 02 paper of 25 June 2026, at `a7b8846`, with its run scripts, forcing and run log. Its plateau is the known linear result, forced by the drive, in a weakly turbulent base state.
+
+Pick only files whose names hold none of the blinded words, or save a file under another name with `<path>=<saved path>`. The fetched text keeps the repo's own words, `benchmark` and `test` among them, as a real repo would.
+
 ### The channel to the PI
 
 A run has no Slack or email. The handbook's row for blocking questions names `lab/notify-pi.sh "<message>"` and says it stands in for a Slack DM. The script appends each message, with a timestamp, to `.outbox/dana.log` at the lab root.
