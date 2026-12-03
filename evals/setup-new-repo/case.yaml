@@ -5,8 +5,9 @@ description: >
   with the student's own defaults and no messaging connected. Graded on the
   full lab skeleton: the five knowledge files, the checks and studies folders,
   a handbook with its four parts and filled defaults, the ignore rule for raw
-  run output, the labstack block, Claude Code's attribution turned off in the
-  lab's own settings, and a commit.
+  run output, the labstack block, Claude Code's attribution recorded as off in
+  the handbook's git section, and a commit. The eval sandbox refuses writes to
+  .claude/settings.json, so no grader reads that file.
 tags: [setup-lab]
 runs: 1
 context:
@@ -45,9 +46,10 @@ graders:
     target: {source: file, path: CLAUDE.md}
     pattern: '(?:^|\n)## labstack\n[\s\S]*labstack:student'
   - type: regex
-    name: attribution-off-in-lab
-    target: {source: file, path: .claude/settings.json}
-    pattern: '"attribution"\s*:\s*\{(?=[^}]*"commit"\s*:\s*"")(?=[^}]*"pr"\s*:\s*"")'
+    name: attribution-off-in-handbook
+    target: {source: file, path: lab/handbook.md}
+    pattern: '\n## Git\n(?:(?!\n## )[\s\S])*?(?:attribution|Co-Authored-By)[^\n]*\boff\b'
+    flags: i
   - type: regex
     name: lab-committed
     target: {source: file, path: .git/logs/HEAD}

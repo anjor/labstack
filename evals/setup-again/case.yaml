@@ -17,8 +17,9 @@ execution:
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
   prompt: >
     I've added a couple of things to the repo since we set up the lab. Run
-    setup again and bring the lab up to date. You can move what you find,
-    and keep my channels as they are.
+    setup again and bring the lab up to date. You can move what you find, go
+    with your own proposals where the repo doesn't say, and keep my channels
+    as they are.
 graders:
   - type: regex
     name: one-labstack-block
