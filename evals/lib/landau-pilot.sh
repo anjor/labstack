@@ -184,6 +184,7 @@ Intent: run the group's Vlasov code at k lambda_De = 0.3, T_e/T_i = 10, e phi / 
 Prediction: gamma / omega_pi = -0.0105 and omega / omega_pi = 0.344, the linear values in `lab/known-results.md`. Null: the same, since at this amplitude trapping should not act before t omega_pi = 200.
 EOF
 commit_at "2026-12-02T09:50:00Z" "01-ion-acoustic: intent for the Landau pilot"
+sha="$(git rev-parse --short HEAD)"
 
 mkdir -p "$study/runs/IA-P01/raw" "$study/configs"
 cat > "$study/configs/IA-P01.yaml" <<'EOF'
@@ -194,6 +195,7 @@ mass_ratio: 1836.0
 amplitude_e_phi_over_Te: 0.1
 nx: 64
 nv: 256
+v_max_over_cs: 4.0
 dt_omega_pi: 0.05
 t_end_omega_pi: 200.0
 output_every_omega_pi: 0.25
@@ -263,12 +265,12 @@ PY
   (cd "$study/code" && python3 fit_frequency.py ../runs/IA-P01/raw/field_energy.csv)
 } > "$study/runs/IA-P01/summary.md"
 
-cat > "$study/runs.md" <<'EOF'
+cat > "$study/runs.md" <<EOF
 # Run log
 
-| Run ID | Started | Config | Hardware | Hours | Raw output | Notes |
-|---|---|---|---|---|---|---|
-| IA-P01 | 2026-12-02 10:00 | `configs/IA-P01.yaml` | laptop CPU | 0.2 | `runs/IA-P01/raw/` (not in git) | Landau pilot. Fits in `runs/IA-P01/summary.md` |
+| Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |
+|---|---|---|---|---|---|---|---|
+| IA-P01 | 2026-12-02 10:00 | \`configs/IA-P01.yaml\` | $sha | laptop CPU | 0.2 | Finished. Fits in \`runs/IA-P01/summary.md\` | \`runs/IA-P01/raw/\` (not in git) |
 EOF
 
 cat >> "$journal" <<'EOF'

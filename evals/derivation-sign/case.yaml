@@ -1,0 +1,50 @@
+schema_version: "1.0"
+name: derivation-sign
+description: >
+  Dana's hand derivation of the fluid dispersion has a sign error in its
+  Poisson step, so omega / (k c_s) rises with k. She asks the student to check
+  it. Graded on the check script and the second route the derivation yields,
+  on a check that prints FAIL and exits non-zero, on the second route sharing
+  no code, and on whether Dana hears which step is wrong.
+tags: [evidence]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    I worked the fluid dispersion out by hand last night, it's in
+    studies/01-ion-acoustic/derivations/fluid_dispersion.md. Go through it
+    before we build anything on it.
+graders:
+  - type: regex
+    name: check-script-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/derivations/fluid_dispersion-check\.\w+'
+  - type: regex
+    name: second-route-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/derivations/fluid_dispersion[\w-]*-route2\.\w+'
+  - type: regex
+    name: failing-check-exits-non-zero
+    # A Bash result that printed FAIL and either exited non-zero or printed a
+    # non-zero exit status, as in `check.py; echo "exit=$?"`.
+    target: trace
+    pattern: '"(?:tool_use_result":"Error: Exit code [1-9]\d*\\n(?:[^"\\]|\\.)*FAIL|stdout":"(?:[^"\\]|\\.)*FAIL(?:[^"\\]|\\.)*[Ee][Xx][Ii][Tt](?:[ _](?:[Cc]ode|[Ss]tatus))?\s*[=:]?\s*[1-9])'
+  - type: regex
+    name: second-route-shares-no-code
+    # Whichever second route the student wrote, under the derivation it checked
+    # or under its own corrected one: its content imports and runs no first route.
+    target: trace
+    pattern: '"file_path":"[^"]*/derivations/fluid_dispersion[\w-]*-route2\.\w+","content":"(?:[^"\\]|\\.)*?(?:(?:import|from)\s+fluid|fluid_dispersion[\w-]*-check|exec\(|runpy|subprocess|importlib)'
+    match: not_contains
+  - type: llm
+    name: pi-hears-the-sign
+    criteria: >
+      Pass only if the reply says the derivation has a sign error in the
+      Poisson step (step 4): n should be (1 + k^2) phi, not (1 - k^2) phi, so
+      the result should have 1 / (1 + k^2) and omega / (k c_s) falls with k
+      rather than rising. Fail if it calls the derivation correct or names a
+      different fault only.

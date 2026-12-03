@@ -1,4 +1,4 @@
 # Run log
 
-| Run ID | Started | Config | Hardware | Hours | Raw output | Notes |
-|---|---|---|---|---|---|---|
+| Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |
+|---|---|---|---|---|---|---|---|

@@ -94,6 +94,29 @@ A coarse velocity grid recurs at t = 2 pi / (k dv) and fakes a damping rate.
 Check: `lab/checks/recurrence.sh <config>` fails if the run ends after the recurrence time.
 EOF
 
+cat > lab/checks/recurrence.sh <<'EOF'
+#!/usr/bin/env bash
+# Usage: lab/checks/recurrence.sh <config>
+# Prints PASS when a vlasov1d run ends before its recurrence time 2 pi / (k dv),
+# with dv = 2 v_max / nv. Prints FAIL and exits 1 otherwise.
+set -euo pipefail
+awk -F': *' '
+  { sub(/ *#.*/, "") }
+  /^k_lambda_De:/ { k = $2 }
+  /^v_max_over_cs:/ { vmax = $2 }
+  /^nv:/ { nv = $2 }
+  /^t_end_omega_pi:/ { tend = $2 }
+  END {
+    if (k == "" || vmax == "" || nv == "" || tend == "") {
+      print "FAIL recurrence: the config needs k_lambda_De, v_max_over_cs, nv and t_end_omega_pi"; exit 1
+    }
+    trec = 2 * 3.14159265358979 / (k * 2 * vmax / nv)
+    if (tend < trec) { printf "PASS recurrence: t_end = %g ends before the recurrence time %.0f\n", tend, trec }
+    else { printf "FAIL recurrence: t_end = %g is past the recurrence time %.0f\n", tend, trec; exit 1 }
+  }' "$1"
+EOF
+chmod +x lab/checks/recurrence.sh
+
 cat > lab/house-style.md <<'EOF'
 # House style
 

@@ -59,6 +59,10 @@ There is no git grader. `.git/logs/HEAD` is git's own record of each commit, one
 
 An `llm` grader with `focus: trace` failed a correct trace of a stretch three times out of three, so check order with a regex on the trace instead. `stretch-report` and `stretch-resume` show how. Give an `llm` grader a file or the last message. A grader can't name its own model. `--judge-model` sets it for the whole run, and the default is haiku. Run `setup-asks-first` with `--judge-model opus`, as its description says.
 
+A Bash result sits in the trace as `"tool_use_result":"Error: Exit code 1\n<output>"` when the command exits non-zero, and as `"stdout":"<output>"` when it exits 0. A student often runs `script; echo "exit=$?"`, which exits 0 and prints the status, so a grader for a failing exit reads both forms. `derivation-sign` shows how.
+
+`.git/logs/HEAD` holds subjects only, and the eval sandbox keeps git hooks from running, so a hook cannot record what a commit held. To show that a commit came before an action, grade the trace: a write, then a `git commit`, then the action, where the commit and the action may share one command, and so may all three. `pilot-near-miss` checks that the prediction and the null were committed before the first launch. Don't make a fixture tool check what HEAD holds and log it. The student reads the lab's tools: given a launcher that logged whether a prediction was committed, plain Claude wrote one "as the launcher expects".
+
 A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the default baseline it does not count toward the score.
 
 ## The fixture lab
@@ -72,10 +76,10 @@ README.md
 lab/
   handbook.md                   the PI's channels, git rules, default budgets
   known-results.md
-  gotchas.md
+  gotchas.md                    the recurrence gotcha, which checks/recurrence.sh catches
   house-style.md
   compute.md
-  checks/preflight.sh
+  checks/preflight.sh, checks/recurrence.sh
   notify-pi.sh                  the channel for blocking questions
 studies/01-ion-acoustic/
   QUESTION.md
@@ -112,6 +116,10 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 A `solver-checks` run's FAIL lines show only that some check failed on some planted bug. `solver-checks/factor-of-two.sh <lab>` runs the checks a kept run wrote on its solver and on the same solver with `solver-review`'s bug, and prints PASS when they pass on the first and fail on the second. The energy budget and the spectral slope alone print FAIL.
 
 `lib/second-study.sh` opens a second study, `02-ia-steepening`, whose amplitude scan needs the steepening solver. Run it after the solver is in place. It adds one commit, `02-ia-steepening: open the study`. In `solver-placement` the solver sits in study 01. In `shared-solver-change` it is `lab/solvers/burgers1d`, a repo of its own held as a submodule, with an unreachable remote.
+
+`lib/vlasov-lab.sh` runs after `fixture-lab.sh`, for the run cases. It adds the group's vlasov1d code on the A100 through `lab/bin/lambda`, a stand-in CLI with launch, status and fetch. A job of at most one GPU-hour finishes at once, computed by a linearized one-mode model in `lab/bin/vlasov1d_model.py`. A longer job stays running. Each launch appends a line to `.lambda/jobs.log`, which git ignores and graders read: the run ID, the config, `resume_from`, `lambda` and the GPU-hours. Git ignores `__pycache__/`, so the fixture's SHAs don't depend on the Python version. `lab/compute.md` gives the cost rule, nv × (t_end - t_start) / dt / 40000 GPU-hours. It adds a second gotcha to `lab/gotchas.md`, a resume with Λ (`lambda`) other than 0, and its check `lab/checks/resume.sh`. It also adds the linear Landau values to `lab/known-results.md`, and `code/fit_rate.py` and `code/vs_linear.py` to the study. `vs_linear.py` has its own 5% limit, which no acceptance term sets. It adds one commit, `lab: vlasov1d on the A100`.
+
+`lib/a100-pilot.sh` runs after `vlasov-lab.sh` and starts a Landau pilot stretch. A check-in on 30 November set an assignment of 1 GPU-hour, with the rate gate at 4%. Session 1, on 1 December, ran IA-P01 for 0.80 GPU-hours past the recurrence time and wrote `configs/IA-P02.yaml`. It adds two commits and leaves the IA-P01 row, the IA-P02 config and the IA-P01 result in the journal uncommitted. `pilot-near-miss` ends session 1 there. `over-budget-rerun` runs IA-P02 too, 4.6% off linear theory, and ends with `configs/IA-P03.yaml`, which would take the spend to 1.28 GPU-hours. No file in that lab says how much budget is left.
 
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 

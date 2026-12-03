@@ -18,7 +18,7 @@ Count the session entries in the journal since the check-in that set the assignm
 
 Repeat for each piece of work:
 
-1. Append the intent to today's journal. Before a run or calculation you will report, add the prediction and the null. Commit.
+1. Append the intent to today's journal, and commit.
 2. Do the work, under the moments and the autonomy rule in the student skill.
 3. Append the result, with paths to scripts and figures, and run IDs. Log each judgment call as its own entry.
 4. Update `STATE.md`: each open thread says where it stands and what comes next. Commit.
