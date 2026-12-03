@@ -7,7 +7,8 @@ Work the study's assignment on your own, then end the stretch with a report. A s
 1. Take the study the PI names. Otherwise take the study in `studies/` whose `STATE.md` has an assignment. When several have one, take the one with the most recent commit.
 2. Read, in order: `STATE.md`, `QUESTION.md`, the newest record in `check-ins/`, the journal since the check-in that set the assignment, `acceptance.yaml`, and `lab/handbook.md`.
 3. When the journal has a check-in entry after the last session entry, a check-in has happened since you last looked. The entry names the record, and the record's Check-in section holds the calls. They replace your best readings, and a new assignment replaces the old one. A record with a Report and no Check-in section is a report still waiting for its check-in.
-4. Work with a result in the journal is finished. Build on it and never redo it. Each open thread in `STATE.md` says what comes next.
+4. When you sent the PI a question on a channel whose handbook row gives a way to read replies, read the replies. A reply is a call from the PI. Record it with the check-in flow before you go on.
+5. Work with a result in the journal is finished. Build on it and never redo it. Each open thread in `STATE.md` says what comes next.
 
 ## 2. Open the session
 

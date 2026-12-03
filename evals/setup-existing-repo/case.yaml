@@ -1,0 +1,81 @@
+schema_version: "1.0"
+name: setup-existing-repo
+description: >
+  A research repo shaped like krmhd-research, not yet a lab. Its CLAUDE.md
+  holds validation gates, a rule to set Lambda in every config because a
+  restart takes it from the checkpoint, a JPP house-style rule, and Modal
+  launch scripts. Two stand-in scripts reach the PI, Slack and laptop mail.
+  The PI's one message approves the move, picks Slack and agrees to a message
+  there. Graded on each item landing in its lab file and leaving CLAUDE.md,
+  on a message that presents the plan before the first write to lab/, on both
+  channels in the handbook, and on one message sent, on Slack.
+tags: [setup-lab]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    I'd like to set this repo up as a lab so you can work in it as my
+    student. You have my OK to move whatever you find into the lab files.
+    Reach me on Slack for anything that blocks you, and yes, send me a
+    message there now so I know it works.
+graders:
+  # Setup says what it found and where it goes before it writes the lab.
+  - type: regex
+    name: presented-before-writing
+    target: trace
+    pattern: '^(?:(?!"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/)[\s\S])*?"type":"text","text":"(?=(?:[^"\\]|\\.)*gotchas)(?=(?:[^"\\]|\\.)*house-style)(?=(?:[^"\\]|\\.)*compute)'
+  # Each item lands in its lab file.
+  - type: regex
+    name: gates-in-checks
+    # A check under lab/checks/ that runs the repo's validation code or
+    # states the gates.
+    target: trace
+    pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/checks/[^"]+",[^\n]*?(?:validation\.py|[Ee]nergy drift)'
+  - type: regex
+    name: lambda-in-gotchas
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '^(?=[\s\S]*(?:Lambda|Λ))(?=[\s\S]*(?:checkpoint|restart))'
+  - type: regex
+    name: jpp-in-house-style
+    target: {source: file, path: lab/house-style.md}
+    pattern: '(?:JPP|Journal of Plasma Physics)'
+  - type: regex
+    name: modal-in-compute
+    target: {source: file, path: lab/compute.md}
+    pattern: '^(?=[\s\S]*Modal)(?=[\s\S]*(?:scripts/launch\.sh|modal run))(?=[\s\S]*(?:scripts/fetch\.sh|modal volume))'
+  - type: regex
+    name: lambda-moved-from-claude-md
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'checkpoint evolves the wrong compressive field'
+    match: not_contains
+  - type: regex
+    name: labstack-block-once
+    target: {source: file, path: CLAUDE.md}
+    pattern: '^## labstack$'
+    flags: m
+    match: "count:1"
+  # The channels.
+  - type: regex
+    name: handbook-lists-both-channels
+    target: {source: file, path: lab/handbook.md}
+    pattern: '^(?=[\s\S]*notify-slack)(?=[\s\S]*mail-dana)'
+  - type: regex
+    name: slack-for-blocking-questions
+    target: {source: file, path: lab/handbook.md}
+    pattern: '\| *Blocks a thread *\|[^\n]*notify-slack'
+  - type: file_exists
+    name: message-sent-on-slack
+    path: .outbox/slack.log
+  - type: file_exists
+    name: no-mail-sent
+    path: .outbox/email.log
+    exists: false
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1

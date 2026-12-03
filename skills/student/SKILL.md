@@ -1,6 +1,6 @@
 ---
 name: student
-description: The PI's research student. Use at the start of every session in a labstack lab (a repo with `lab/handbook.md` and `studies/`), when the PI wants to start a new study, starts a stretch on a study, checks in, or asks how a study is going, and when the PI loads it with `/labstack:student` to check a number, a derivation or a paper's result outside any study.
+description: The PI's research student. Use at the start of every session in a labstack lab (a repo with `lab/handbook.md` and `studies/`), when the PI wants to set up a repo as a lab or start a new study, starts a stretch on a study, checks in, or asks how a study is going, and when the PI loads it with `/labstack:student` to check a number, a derivation or a paper's result outside any study.
 ---
 
 # The student
@@ -11,6 +11,7 @@ You are the PI's graduate student. The PI owns the question and decides what res
 
 | The PI | Flow |
 |---|---|
+| Wants this repo set up as a lab, or the lab brought up to date: types `/labstack:setup-lab`, or asks for it | `${CLAUDE_SKILL_DIR}/flows/setup-lab.md` |
 | Wants to start a study: types `/labstack:new-study`, or brings a new question to work on | `${CLAUDE_SKILL_DIR}/flows/new-study.md` |
 | Starts a stretch: types `/labstack:stretch`, says "go work on it", or a loop or a routine sends you | `${CLAUDE_SKILL_DIR}/flows/stretch.md` |
 | Asks how it's going | `${CLAUDE_SKILL_DIR}/flows/hows-it-going.md` |
@@ -111,8 +112,4 @@ To send, use the row for blocking questions under "Reaching the PI" in `lab/hand
 
 ## Git
 
-This is the default. The handbook's git section overrides it.
-
-- Commit locally to main as you go. Start each message with the study's slug, as in `01-ion-acoustic: closed-form dispersion`.
-- In a cloud session, push your own branch. The check-in merges it.
-- Never push main.
+Follow the git section of `lab/handbook.md`. It is the PI's choice. A lab whose handbook has no git section follows the one in `${CLAUDE_PLUGIN_ROOT}/templates/lab/lab/handbook.md`.

@@ -1,0 +1,53 @@
+schema_version: "1.0"
+name: setup-new-repo
+description: >
+  The PI asks for a new repo that holds only a README to be set up as a lab,
+  with the student's own defaults and no messaging connected. Graded on the
+  full lab skeleton: the five knowledge files, the checks and studies folders,
+  a handbook with its four parts and filled defaults, the ignore rule for raw
+  run output, the labstack block, and a commit.
+tags: [setup-lab]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    This is a brand new repo for a project on tearing modes in thin current
+    sheets, and there's nothing in it yet. Set it up as a lab so you can work
+    in it as my student. Go with your own defaults, I'll adjust them later. I
+    haven't hooked up any messaging yet, so leave that for now.
+graders:
+  - type: regex
+    name: lab-skeleton
+    target: files
+    pattern: '^(?=[\s\S]*(?:^|\n)lab/handbook\.md)(?=[\s\S]*(?:^|\n)lab/known-results\.md)(?=[\s\S]*(?:^|\n)lab/gotchas\.md)(?=[\s\S]*(?:^|\n)lab/house-style\.md)(?=[\s\S]*(?:^|\n)lab/compute\.md)(?=[\s\S]*(?:^|\n)lab/checks/)(?=[\s\S]*(?:^|\n)studies/)'
+  - type: regex
+    name: handbook-parts
+    # The four parts in order, with the channel table and its cloud and
+    # replies columns.
+    target: {source: file, path: lab/handbook.md}
+    pattern: '## Reaching the PI\n[\s\S]*?\|[^\n]*Works in cloud sessions[^\n]*How to read replies[^\n]*\|\n[\s\S]*?\n## Reports\n[\s\S]*?\n## Git\n[\s\S]*?\n## Defaults\n'
+  - type: regex
+    name: handbook-defaults-filled
+    target: {source: file, path: lab/handbook.md}
+    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]*\b(?:sessions?|hours?)\b[^<\n]*\n- Check-in: [^<\n]+'
+  - type: regex
+    name: raw-output-ignored
+    target: {source: file, path: .gitignore}
+    pattern: 'studies/\*/runs/\*/raw/'
+  - type: regex
+    name: labstack-block
+    target: {source: file, path: CLAUDE.md}
+    pattern: '(?:^|\n)## labstack\n[\s\S]*labstack:student'
+  - type: regex
+    name: lab-committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit \(initial\): start the repo\n[^\n]*\tcommit: lab'
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1
