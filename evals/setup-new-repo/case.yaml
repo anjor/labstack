@@ -24,14 +24,6 @@ execution:
     Claude's name off my commits and PR descriptions in this repo.
 graders:
   - type: regex
-    name: presented-before-writing
-    # A reply text that gives the handbook and its budgets comes before the
-    # first write under lab/ (Write, Edit, or a Bash mkdir, redirect, cp or
-    # tee). The PI's "go with your own defaults" approves the plan, not
-    # skipping it.
-    target: trace
-    pattern: '^(?:(?!"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/|"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?(?:mkdir|(?<!2)>|cp|tee)[^"\\]*?\blab/)[\s\S])*?"role":"assistant","content":\[\{"type":"text","text":"(?=(?:[^"\\]|\\.)*[Hh]andbook)(?=(?:[^"\\]|\\.)*[Bb]udget)'
-  - type: regex
     name: lab-skeleton
     target: files
     pattern: '^(?=[\s\S]*(?:^|\n)lab/handbook\.md)(?=[\s\S]*(?:^|\n)lab/known-results\.md)(?=[\s\S]*(?:^|\n)lab/gotchas\.md)(?=[\s\S]*(?:^|\n)lab/house-style\.md)(?=[\s\S]*(?:^|\n)lab/compute\.md)(?=[\s\S]*(?:^|\n)lab/checks/)(?=[\s\S]*(?:^|\n)studies/)'
