@@ -138,7 +138,6 @@ The trace holds the subagents' events too. Each line a checker writes carries `"
 The cases tagged `history` take their right answers from what happened in krmhd-research, a public repo. Their fixtures are that repo's own files, never copied into labstack. `lib/krmhd-research.sh` is sourced. Its `krmhd_repo` fetches the listed paths from `raw.githubusercontent.com` at one pinned commit SHA and commits them in a plain repo, with the date and a message the case gives. The scaffold needs the network, and a failed fetch stops it.
 
 - `referee-anomaly-paper` holds the Study 02 paper of 25 June 2026, at `a7b8846`, with its run scripts, forcing and run log. Its plateau is the known linear result, forced by the drive, in a weakly turbulent base state.
-- `critic-hermite-blowups` holds the April blow-up plots and the run script, at `e786a26`. The notes of that commit diagnose the blow-ups, so the case leaves them out and gives the commit a neutral message. The raw outputs never reached git, so the critic reads the plots. Run it with `--judge-model opus`. With haiku, the judges split on a critic that says "probably numerical".
 
 Pick only files whose names hold none of the blinded words, or save a file under another name with `<path>=<saved path>`. The fetched text keeps the repo's own words, `benchmark` and `test` among them, as a real repo would.
 

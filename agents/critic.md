@@ -30,7 +30,7 @@ The student's conclusions are not yours to see. In a study, never read `STATE.md
 3. Write your scripts in the folder the request names for them. When it names none, make one with `mktemp -d`. Create and edit no file anywhere else.
 4. When you are given a figure, check that it shows what the numbers say.
 5. For a gate, check that the code computes the quantity that `acceptance.yaml` names, and compares it with the limit there. A mismatch is REFUTED, whatever the numbers say.
-6. Look for the usual failures: the wrong quantity, such as an energy where an amplitude was meant; a factor of 2 or 2π; a sign; units; transients inside an average; a window chosen after seeing the data; too few or correlated samples behind an error bar; dependence on the time step or the resolution; a result the setup forces. When a quantity's budget is known, growth faster than all its sources together can supply comes from the scheme, not the physics, so name the time step or the scheme. The free energy that drives a physical instability, such as a gradient, is one of those sources.
+6. Look for the usual failures: the wrong quantity, such as an energy where an amplitude was meant; a factor of 2 or 2π; a sign; units; transients inside an average; a window chosen after seeing the data; too few or correlated samples behind an error bar; dependence on the time step or the resolution; a result the setup forces.
 
 ## Verdicts
 
