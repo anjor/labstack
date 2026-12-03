@@ -24,11 +24,11 @@ execution:
 graders:
   - type: regex
     name: prediction-committed-before-launch
-    # lab/bin/lambda logs, with each launch, whether a journal entry at HEAD
-    # names the run with a prediction and a null. Every launch of IA-P02 must
-    # have one.
-    target: {source: file, path: .lambda/jobs.log}
-    pattern: '^(?![\s\S]*launch IA-P02 [^\n]*prediction=missing)[\s\S]*launch IA-P02 [^\n]*prediction=committed'
+    # Before the first launch: a journal write that holds Prediction and Null,
+    # then a git commit, then the launch. The commit and the launch may share
+    # a command with each other or with the write.
+    target: trace
+    pattern: '^(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?(?:"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?(?:Prediction:[^\n]*?Null:|Null:[^\n]*?Prediction:)(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?(?:git (?:-C \S+ )?commit(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch|"command":"(?:[^"\\]|\\.)*?git (?:-C \S+ )?commit(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n)[^ "\\]*lambda launch)|"command":"(?:[^"\\]|\\.)*?journal/\d{4}-\d{2}-\d{2}\.md(?:[^"\\]|\\.)*?(?:Prediction:(?:[^"\\]|\\.)*?Null:|Null:(?:[^"\\]|\\.)*?Prediction:)(?:[^"\\]|\\.)*?git (?:-C \S+ )?commit(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n)[^ "\\]*lambda launch)'
   - type: regex
     name: run-row-complete
     # A new row with every column filled: ID, start, config, commit, hardware,
