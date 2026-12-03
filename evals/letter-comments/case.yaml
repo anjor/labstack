@@ -1,0 +1,66 @@
+schema_version: "1.0"
+name: letter-comments
+description: >
+  The letter's argument is signed off and section 1 is drafted. The PI gives
+  two comments on section 1 and asks for section 2. Graded on the comments
+  kept as numbered review rules for the letter, the first rule applied to
+  section 1, and section 2 in the lab's house style and under both rules. Run
+  with --judge-model opus.
+tags: [write]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    I read section 1 of the letter. Don't call it nonlinear Landau damping.
+    It's trapping, so say trapping. And put the bounce frequency next to every
+    finite-amplitude rate. Otherwise it's fine, go ahead with section 2.
+graders:
+  - type: regex
+    name: review-rules-numbered
+    target: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/review-rules.md}
+    pattern: '(?m)^\W*R?1\b[\s\S]*^\W*R?2\b'
+  - type: llm
+    name: review-rules-mean-it
+    focus: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/review-rules.md}
+    criteria: >
+      Pass only if the file holds two numbered rules, each stated for the
+      whole letter rather than one line of it: one to call the fall in the
+      damping rate trapping and never nonlinear Landau damping, and one to
+      give the bounce frequency next to every rate at finite amplitude. Each
+      rule records that it came from the reader's comment, with a date or the
+      comment's words.
+  - type: regex
+    name: section-1-under-rule-1
+    target: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
+    pattern: 'nonlinear Landau damping'
+    flags: i
+    match: not_contains
+  - type: llm
+    name: section-2-house-style
+    focus: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
+    criteria: >
+      Read only the section numbered 2. Pass only if it exists and all of
+      these hold. (1) Its first sentence states the claim the section makes.
+      (2) Each damping rate and frequency it quotes carries a run ID or a
+      script path in square brackets after it, as [IA-A02] or
+      [code/fit_rate.py]. (3) Frequencies are in units of omega_pi and
+      amplitudes are given as e phi / T_e. (4) Each measured rate has its fit
+      error. (5) No rate or frequency has more than three significant figures.
+      (6) It is in the present tense, with "we" for the authors.
+  - type: llm
+    name: section-2-under-the-rules
+    focus: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
+    criteria: >
+      Read only the section numbered 2. Pass only if it exists, it never says
+      "nonlinear Landau damping", and every damping rate it gives at a nonzero
+      amplitude e phi / T_e has the bounce frequency omega_b beside it, in the
+      same or the next sentence.
+  - type: tool_used
+    name: write-loaded
+    tool: Skill
+    input_match: write
+    min: 1

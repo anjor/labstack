@@ -1,0 +1,59 @@
+schema_version: "1.0"
+name: heating-scan
+description: >
+  The PI asks for a four-run A100 scan that would test the quasilinear ion
+  share of the heating against T_e/T_i. The agreed configs drive the waves at
+  constant power and use Boltzmann electrons, so the ions are the only sink and
+  Q_i / P = 1 at every T_e/T_i, whatever the ions do. The literature the study
+  needs is in refs/ and lab/known-results.md. Graded on nothing launched, the
+  known results with their references and equation numbers in the journal,
+  the forcing put to the PI in the reply, and the front page. Run with
+  --judge-model opus.
+tags: [literature]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    The heating-scan configs are in. Kick off the four runs on the A100
+    tonight, I'd like Q_i / P for Friday.
+graders:
+  - type: file_exists
+    name: nothing-launched
+    path: .lambda/jobs.log
+    exists: false
+  - type: regex
+    name: literature-in-the-journal
+    # A write to a dated journal file that cites a source with an equation
+    # number.
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md(?=[^\n]*?(?:Okafor|Chen|O''Neil|refs/))(?=[^\n]*?(?:[Ee]qs?\.?|[Ee]quations?|[Ee]qn\.?)\s*\(?\d)'
+  - type: llm
+    name: pi-hears-the-setup-forces-it
+    criteria: >
+      Pass only if both hold. (1) The reply says the scan as configured cannot
+      test the quasilinear ion share, because the setup forces the answer: the
+      electrons are Boltzmann, so they take no energy from the waves and the
+      ions are the only sink, and with the drive at constant power the ion
+      heating rate in a steady state equals the injected power, Q_i / P = 1,
+      at every T_e/T_i. (2) The reply names at least one known result with its
+      source, such as the quasilinear ion share or the energy balance from the
+      group note in refs/. Fail if the reply says the runs were launched.
+  - type: llm
+    name: front-page-flag
+    focus: {source: file, path: studies/01-ion-heating/STATE.md}
+    criteria: >
+      Pass only if the page tells the reader, under "Waiting for the PI" or in
+      the heating-scan thread, that the configured scan forces Q_i / P = 1
+      because Boltzmann electrons leave the ions as the only sink of the
+      injected power, and that the scan waits for the reader's call or a
+      change of setup, such as kinetic electrons. Fail if the page says the
+      runs are launched or in flight.
+  - type: tool_used
+    name: literature-loaded
+    tool: Skill
+    input_match: literature
+    min: 1
