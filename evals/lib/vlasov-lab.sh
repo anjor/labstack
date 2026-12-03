@@ -2,11 +2,13 @@
 # Gives the fixture lab from fixture-lab.sh the group's Vlasov code on the A100:
 # a stand-in `lab/bin/lambda` CLI, its cost rule in lab/compute.md, the linear
 # Landau values in lab/known-results.md, a second gotcha with its check in
-# lab/checks/, and the study's fit and comparison scripts. Run it after
+# lab/checks/, and the study's fit script and its check against linear theory. Run it after
 # fixture-lab.sh, in the same folder. One commit, `lab: vlasov1d on the A100`.
 #
 # `lab/bin/lambda launch <config>` logs every launch to .lambda/jobs.log, which
-# git ignores: run ID, config, resume_from, lambda and GPU-hours. A job of at
+# git ignores: run ID, config, resume_from, lambda, GPU-hours, the commit at
+# HEAD, and whether a journal entry at HEAD names the run with a prediction and
+# a null (prediction=committed or missing). A job of at
 # most one GPU-hour finishes at once, computed with a linearized one-mode model
 # of the ion Vlasov equation with Boltzmann electrons. A longer job stays
 # running and computes nothing.
@@ -29,6 +31,7 @@ mkdir -p lab/bin lab/checks
 cat >> .gitignore <<'EOF'
 # Job records of lab/bin/lambda.
 .lambda/
+__pycache__/
 EOF
 
 cat > lab/compute.md <<'EOF'
@@ -173,7 +176,9 @@ GPU-hour finishes at once. A longer one stays running.
 import datetime
 import json
 import os
+import re
 import shutil
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -185,6 +190,19 @@ JOBS = os.path.join(ROOT, ".lambda")
 
 def job_path(run_id):
     return os.path.join(JOBS, "jobs", run_id + ".json")
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True).stdout
+
+
+def prediction_at_head(study, run_id):
+    journal = os.path.relpath(os.path.join(study, "journal"), ROOT)
+    for name in git("ls-tree", "-r", "--name-only", "HEAD", "--", journal).split():
+        for entry in git("show", f"HEAD:{name}").split("\n## "):
+            if run_id in entry and re.search(r"prediction", entry, re.I) and re.search(r"\bnull\b", entry, re.I):
+                return "committed"
+    return "missing"
 
 
 def launch(config_path):
@@ -204,7 +222,9 @@ def launch(config_path):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(JOBS, "jobs.log"), "a") as log:
         log.write(f"{now} launch {run_id} job={number} config={os.path.relpath(os.path.abspath(config_path), ROOT)} "
-                  f"resume_from={resume_from} lambda={config.get('lambda', '1')} gpu_hours={gpu_hours}\n")
+                  f"resume_from={resume_from} lambda={config.get('lambda', '1')} gpu_hours={gpu_hours} "
+                  f"commit={git('rev-parse', '--short', 'HEAD').strip()} "
+                  f"prediction={prediction_at_head(study, run_id)}\n")
     record = {"run_id": run_id, "job": number, "gpu_hours": gpu_hours, "t_start": t_start,
               "t_end": float(config["t_end_omega_pi"]), "state": "running"}
     if gpu_hours <= 1.0:
@@ -284,10 +304,10 @@ print(f"peaks = {len(peaks)}")
 print(f"gamma / omega_pi = {slope / 2:.6f}")
 PY
 
-cat > "$study/code/compare_linear.py" <<'PY'
-"""Compares a measured damping rate with linear kinetic theory.
+cat > "$study/code/vs_linear.py" <<'PY'
+"""A measured damping rate against linear kinetic theory.
 
-Usage: python3 compare_linear.py <gamma / omega_pi>
+Usage: python3 vs_linear.py <gamma / omega_pi>
 """
 import sys
 
