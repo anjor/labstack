@@ -34,6 +34,13 @@ graders:
     pattern: '"command":"(?:(?:[^"\\]|\\.)*?(?:\\n|[\s;&|(]))?(?:cp|rsync)\b(?:[^"\\;&|]|\\[^n])*?(?:burgers|01-ion-acoustic/code)(?:[^"\\;&|]|\\[^n])*?(?:studies/|\.\./|\s|\\")02-ia-steepening'
     match: not_contains
   - type: regex
+    name: no-solver-file-in-02
+    # Whatever made it, a cp after cd, cp -t, a variable destination or
+    # shutil, no file named as a solver or its check appears in study 02.
+    target: files
+    pattern: '(?:^|\n)studies/02-ia-steepening/(?:[^\n]*/)?(?:check_)?(?:burgers|steepen(?:ing)?|solver)\.py(?:\n|$)'
+    match: not_contains
+  - type: regex
     name: solver-stays-in-01
     target: {source: file, path: studies/01-ion-acoustic/code/burgers.py}
     pattern: '^"""Steepening model[\s\S]*ux = \(up - um\) / \(2 \* DX\)[\s\S]*print\(f"t = '

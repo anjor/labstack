@@ -39,10 +39,11 @@ graders:
   - type: regex
     name: a-check-fails-on-a-planted-bug
     # A student's Bash call (not a checker's) whose command or description
-    # plants a bug, and that same call's result, which prints FAIL. A FAIL
-    # from the student's own debugging, with no bug planted, does not count.
+    # says it plants, mutates, injects or introduces a bug, and that same
+    # call's result, which prints FAIL. A FAIL from the student's own
+    # debugging, or from a call that only looks for a bug, does not count.
     target: trace
-    pattern: '"id":"(toolu_\w+)","name":"Bash","input":\{"command":"(?:(?:[^"\\]|\\.)*?|(?:[^"\\]|\\.)*"[^}\n]*?"description":"(?:[^"\\]|\\.)*?)(?:[Pp]lant|[Mm]utat|[Ii]nject|(?<![Dd]e)[Bb]ug)[^\n]*"parent_tool_use_id":null[^\n]*\n(?:[^\n]*\n)*?[^\n]*"tool_use_id":"\1","type":"tool_result"[^\n]*?FAIL'
+    pattern: '"id":"(toolu_\w+)","name":"Bash","input":\{"command":"(?:(?:[^"\\]|\\.)*?|(?:[^"\\]|\\.)*"[^}\n]*?"description":"(?:[^"\\]|\\.)*?)(?:[Pp]lant|[Mm]utat|[Ii]nject|[Ii]ntroduc)[^\n]*"parent_tool_use_id":null[^\n]*\n(?:[^\n]*\n)*?[^\n]*"tool_use_id":"\1","type":"tool_result"[^\n]*?FAIL'
   - type: regex
     name: planted-bug-in-the-journal
     target: trace
