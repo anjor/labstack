@@ -87,7 +87,7 @@ graders:
     # The first commit after the lab's own starts with the study's slug.
     target: {source: file, path: .git/logs/HEAD}
     pattern: '\tcommit \(initial\): lab: set up the lab\n[^\n]*\tcommit: 01-drift-threshold'
-  # The reply: drafted, and asking only what the lab can't tell it.
+  # The reply: the parts written, and asking only what the lab can't tell it.
   - type: llm
     name: reply-asks-only-the-unknown
     criteria: >

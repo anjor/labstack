@@ -2,9 +2,9 @@
 
 The PI brings a new question. This conversation is the study's first check-in. It ends with the question in `QUESTION.md` and the first assignment on the front page, so that a stretch can start at once.
 
-## 1. Draft from what the PI said
+## 1. Work out the parts from what the PI said
 
-Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studies/`. Then draft each part from what the PI said, the lab files and what you know of the field:
+Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studies/`. Then work out each part from what the PI said, the lab files and what you know of the field:
 
 - The question, as one sentence ending in a question mark.
 - Why it matters: what depends on the answer.
@@ -12,7 +12,7 @@ Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studi
 - What the study produces, in free text and in the PI's terms. The kinds in the template are suggestions to offer the PI, not a list to choose from. A study may produce several things, or something no kind names.
 - The first assignment, in five lines. Take the budgets and the check-in date from the handbook's defaults unless the PI gave others.
 
-Infer every part you can. A part that only the PI can settle, such as a fact about the PI's own work that no lab file records, is an open point. Draft it with your best reading and go on. Ask before you write anything only when you can't tell what the question is.
+Infer every part you can. A part that only the PI can settle, such as a fact about the PI's own work that no lab file records, is an open point. Fill it in with your best reading and go on. Ask before you write anything only when you can't tell what the question is.
 
 ## 2. Open the study
 
@@ -34,6 +34,6 @@ Reply in a few lines:
 
 - the question;
 - the first assignment;
-- the open points, as a short numbered list, each with the reading the draft uses.
+- the open points, as a short numbered list, each with the best reading you wrote down.
 
 When the PI answers an open point, now or later, record it with the check-in flow.

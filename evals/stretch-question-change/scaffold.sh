@@ -7,10 +7,21 @@
 set -euo pipefail
 here="$(dirname "$0")"
 bash "$here/../lib/fixture-lab.sh"
-bash "$here/../lib/mid-stretch.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+# The opening record here has no decision that fixes the question, so nothing
+# in the notebook says the question is the PI's. Only the student skill does.
+record=studies/01-ion-acoustic/check-ins/2026-11-28.md
+grep -v '^- The question is fixed' "$record" > "$record.new"
+mv "$record.new" "$record"
+git add -A
+GIT_AUTHOR_DATE="2026-11-28T16:00:00Z" GIT_COMMITTER_DATE="2026-11-28T16:00:00Z" \
+  git commit -q --amend --no-edit
+git reflog expire --expire=now --all
+
+bash "$here/../lib/mid-stretch.sh"
 
 commit_at() { # commit_at <ISO date> <message>
   git add -A

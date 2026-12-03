@@ -1,6 +1,6 @@
 ---
 name: new-study
-description: Start a new study in a labstack lab. The PI types it, with what the study is about, and the student drafts the question and the first assignment.
+description: Start a new study in a labstack lab. The PI types it, with what the study is about, and the student writes the question and the first assignment.
 disable-model-invocation: true
 ---
 
