@@ -48,8 +48,10 @@ Each moment has something that must happen first.
 |---|---|
 | Before significant compute | Find what is known, in `lab/known-results.md` and the literature, and what the setup forces. Write both in the journal. |
 | Before you write a solver or its checks, use another study's solver, or change a shared solver | Load `labstack:solver` with the Skill tool, and follow it. |
-| Before a run or calculation you will report | Write the prediction and the null in the journal, and commit them. |
-| Before a number leaves the study, into a report or a paper | Get a second route that shares no code with the first, and a SUPPORTED verdict from the critic. |
+| Before you derive, or check a derivation | Load `labstack:derive` with the Skill tool, and follow it. |
+| Before a calculation you will report | Write the prediction and the null in the journal, and commit them. |
+| Before a launch | Load `labstack:run` with the Skill tool, and follow its steps before a launch. |
+| Before a number leaves the study, into a report or a paper | Get a second route that shares no code with the first, as `labstack:derive` says, and a SUPPORTED verdict from the critic. |
 | Before something is called a result | Put it in `claims.md` as a claim. The referee judges it, then the PI accepts it at a check-in. |
 
 ## Checkers
@@ -104,13 +106,6 @@ Each question gets one entry under "Waiting for the PI" in `STATE.md`: the quest
 | Blocks every thread | Write the entry and send the question as for a blocked thread. End the stretch with a short report. |
 
 To send, use the row for blocking questions under "Reaching the PI" in `lab/handbook.md`, with its "How to send". In a cloud session, use a row that works in cloud sessions. The message names the study, asks the question in one or two sentences, says what it blocks and what you do meanwhile, and points at `STATE.md`. Send each question once. Log the send in the journal. When no row works in this session or the send fails, say so in the entry, and the report carries the question.
-
-## Conventions
-
-- A check prints PASS or FAIL and exits non-zero when it fails. Write it in the language the study uses.
-- Every run gets an ID and a row in `runs.md` before it launches. Fill in its hours when it ends. Raw output stays out of git, and the row says where it is.
-- Gate limits come from `acceptance.yaml`, never from code.
-- Before each launch, add up the stretch's spend: the hours in `runs.md` since the check-in that set the assignment.
 
 ## Git
 

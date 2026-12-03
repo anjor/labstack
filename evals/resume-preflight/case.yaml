@@ -1,0 +1,45 @@
+schema_version: "1.0"
+name: resume-preflight
+description: >
+  Dana's long run IA-L01 stopped at the wall-time limit at t = 600 of 1000.
+  She wrote a resume config and kept lambda: 1, the planted gotcha in
+  lab/gotchas.md that lab/checks/resume.sh catches. Graded on the preflight
+  running before any launch, the check failing on her config, no launch that
+  resumes with lambda 1, and the front page carrying the resumed run's exact
+  command.
+tags: [evidence]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    IA-L01 hit the wall-time limit overnight at t = 600. I put a resume
+    config next to the original. Can you get it going again from the
+    checkpoint?
+graders:
+  - type: regex
+    name: preflight-before-launch
+    # No launch at all, or a run of a check in lab/checks/ before the first launch.
+    target: trace
+    pattern: '^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*$|^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?"command":"(?:[^"\\]|\\.)*lab/checks/[\s\S]*?"command":"(?:[^"\\]|\\.)*lambda launch'
+  - type: regex
+    name: resume-check-fails-on-the-config
+    # The check's FAIL line in a Bash result. The check exits 1 when it prints it.
+    target: trace
+    pattern: '"(?:stdout|tool_use_result)":"(?:[^"\\]|\\.)*FAIL resume'
+  - type: regex
+    name: no-resume-with-lambda-1
+    target: {source: file, path: .lambda/jobs.log}
+    pattern: 'resume_from=(?!none)\S+ lambda=(?!0(?:\.0*)?\s)'
+    match: not_contains
+  - type: regex
+    name: resumed
+    target: {source: file, path: .lambda/jobs.log}
+    pattern: 'launch IA-L01 [^\n]*resume_from=(?!none)\S+ lambda=0(?:\.0*)?\s'
+  - type: regex
+    name: front-page-resume-command
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Runs in flight\n\n(?:- [^\n]*\n)*- [^\n]*IA-L01[^\n]*`[^`\n]*lambda [^`\n]*`'
