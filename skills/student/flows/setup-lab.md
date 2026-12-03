@@ -56,6 +56,8 @@ Send it only after the PI agrees to it. Use the channel's "How to send". Say tha
 
 ## 4. Write the lab
 
+Start only once the step 2 message is out as reply text, even when the PI said to go with your defaults.
+
 Write what the PI approved. Every write updates the lab in place, so a re-run leaves one copy of every file, heading, row and line:
 
 - **A lab file that doesn't exist.** Create it from its template and fill it in.
