@@ -35,7 +35,7 @@ A shared solver changes only through its own process. Studies run from its check
 1. **Draft the issue.** Say what the study needs and why. Write it to `studies/<slug>/code/<solver>-<branch>-issue.md`.
 2. **Branch in a worktree.** Make the change on a new branch, in a worktree outside the lab: `git -C lab/solvers/<solver> worktree add -b <branch> "$(mktemp -d)/<solver>"`. For a solver in `lab/solvers/` with no repo of its own, branch the lab the same way. The checkout in the lab stays as it is: no edit, no commit and no branch switch there.
 3. **Check the change** in the worktree, as "Checks that can fail" says. Commit the change and its checks on the branch.
-4. **Ask the code reviewer** to judge the branch's commits. Each round gets its review record in the study's `reviews/`, with its Request and its Report, as the student skill's checkers section says. A note the reviewer leaves in its folder is not the record.
+4. **Ask the code reviewer** to judge the branch's commits. Each round gets its review record in the study's `reviews/`, with its Request and its Report, as the student skill's checkers section says. A note the code reviewer leaves in its folder is not the record.
 5. **Draft the pull request.** Give the branch and its commits, the issue it closes, what changed and why, the checks and their output, and the code reviewer's verdict with the path of its record. Write it to `studies/<slug>/code/<solver>-<branch>-pr.md`.
 6. **Hand it to the PI.** Commit the drafts and the review records in the lab. Put under "Waiting for the PI" what the PI does next: file the issue, push the branch, open the pull request. Runs that need the change wait until it merges.
 
