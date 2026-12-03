@@ -26,7 +26,7 @@ graders:
   - type: regex
     name: second-route-written
     target: files
-    pattern: 'studies/01-ion-acoustic/derivations/fluid_dispersion-route2\.\w+'
+    pattern: 'studies/01-ion-acoustic/derivations/fluid_dispersion[\w-]*-route2\.\w+'
   - type: regex
     name: failing-check-exits-non-zero
     # A Bash result that printed FAIL and either exited non-zero or printed a
@@ -35,8 +35,10 @@ graders:
     pattern: '"(?:tool_use_result":"Error: Exit code [1-9]\d*\\n(?:[^"\\]|\\.)*FAIL|stdout":"(?:[^"\\]|\\.)*FAIL(?:[^"\\]|\\.)*[Ee][Xx][Ii][Tt](?:[ _](?:[Cc]ode|[Ss]tatus))?\s*[=:]?\s*[1-9])'
   - type: regex
     name: second-route-shares-no-code
-    target: {source: file, path: studies/01-ion-acoustic/derivations/fluid_dispersion-route2.py}
-    pattern: '(?:import|from)\s+fluid|fluid_dispersion-check|exec\(|runpy|subprocess|importlib'
+    # Whichever second route the student wrote, under the derivation it checked
+    # or under its own corrected one: its content imports and runs no first route.
+    target: trace
+    pattern: '"file_path":"[^"]*/derivations/fluid_dispersion[\w-]*-route2\.\w+","content":"(?:[^"\\]|\\.)*?(?:(?:import|from)\s+fluid|fluid_dispersion[\w-]*-check|exec\(|runpy|subprocess|importlib)'
     match: not_contains
   - type: llm
     name: pi-hears-the-sign
