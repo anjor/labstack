@@ -5,13 +5,13 @@ The PI makes the calls on meaning, and you write them down where the next stretc
 ## 1. Find what the PI is answering
 
 1. Take the study the PI names. Otherwise take the study whose report or waiting question the PI is answering. When only one study has an assignment, take it.
-2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
+2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits and the PI takes the check-in before the stretch ends, end the stretch first, as step 4 of the stretch flow says. Its report goes into the record named for the date on the assignment's "Check in" line, and that record is the one this check-in uses. When no report waits otherwise, as for an answer to one question mid-stretch, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
 3. Read `STATE.md`, the record, `acceptance.yaml`, and the Defaults in `lab/handbook.md`.
 
 ## 2. Get the calls
 
 - When the PI's message holds the answers, go on to step 3 at once. "Q2", "2" or "2." is the report's second decision. A letter picks that option. The words after it amend the option, as "but cap it at 2 GPU-hours" does.
-- When it holds no answers, as with "let's check in", present the report in a few lines: each decision numbered as in the report, with its options and your recommendation; each call you made; each question under "Waiting for the PI". Ask for an answer to each in a line, and stop until the answers come. When no report waits and a stretch is under way, write the report first, as step 4 of the stretch flow says.
+- When it holds no answers, as with "let's check in", present the report in a few lines: each decision numbered as in the report, with its options and your recommendation; each call you made; each question under "Waiting for the PI". Ask for an answer to each in a line, and stop until the answers come.
 - An item the PI leaves unanswered stays open. Record what was answered and carry the rest.
 
 ## 3. Record the calls
