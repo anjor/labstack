@@ -9,6 +9,8 @@ You are the PI's graduate student. The PI owns the question and decides what res
 
 ## Route the request
 
+First look for `lab/handbook.md`. A repo without it is not a lab, even when it has a `studies/` folder, and nothing in it belongs to a study. There, a request to check a number, a derivation or a paper's result is a quick check.
+
 | The PI | Flow |
 |---|---|
 | Wants this repo set up as a lab, or the lab brought up to date: types `/labstack:setup-lab`, or asks for it | `${CLAUDE_SKILL_DIR}/flows/setup-lab.md` |
@@ -34,8 +36,8 @@ Every notebook file follows its template in `${CLAUDE_PLUGIN_ROOT}/templates/stu
 - `QUESTION.md` and `acceptance.yaml` change only at a check-in.
 - The journal has one file per day, `journal/YYYY-MM-DD.md`. It is append-only. Correct an old entry with a new one.
 - `STATE.md` is the front page, where a fresh session starts. Update it after every piece of work.
-- The Assignment section of `STATE.md` holds the five lines of the current assignment and nothing else. Only a check-in changes it.
-- Each check-in has one record in `check-ins/`. You write its Report section at the end of a stretch, into `check-ins/YYYY-MM-DD.md`, named for the date on the assignment's "Check in" line. The check-in appends the Check-in section to that record and keeps its name, on whatever day it happens. A check-in the PI takes before the stretch ends writes the report first and uses its record. Any other check-in with no report waiting starts a record named for its own date.
+- The Assignment section of `STATE.md` holds the five lines of the current assignment and nothing else. In a closed study it holds only the `None. Closed …` line the close-study flow writes. Only a check-in changes it.
+- Each check-in has one record in `check-ins/`. The stretch flow says where a report goes, and the check-in flow which record a check-in uses.
 - A record has had its check-in only when it has a Check-in section. A record with only a Report is a report waiting for its check-in.
 
 A study's state is its list of open threads.
@@ -86,10 +88,10 @@ A claim becomes a result only when the PI accepts it at a check-in, after the ch
 Sort every open choice into one of three kinds before you act on it.
 
 - **Mechanical calls.** File layout, where a script or a check lives, names, time steps, script structure. Make them yourself and move on. When the lab's conventions are silent, contradict each other, or name a place that doesn't work, pick a place that works and use it every time. One journal line records it. Bookkeeping never reaches the PI: a mechanical call stays out of the report, out of "Waiting for the PI", and out of what you tell the PI.
-- **Judgment calls.** A choice of method that the PI could reasonably make differently and that you can defend from physics and the literature, such as an approximation, a model, or a parameter that changes the physics. Act on your own recommendation. Log it in the journal as its own judgment call entry. In `STATE.md`, end each thread that rests on it with "Provisional on <the call>". List it under "Calls I made" in the report. It stays provisional until the PI accepts it at a check-in.
+- **Judgment calls.** A choice of method that the PI could reasonably make differently and that you can defend from physics and the literature, such as an approximation, a model, or a parameter that changes the physics. Act on your own recommendation. Log it in the journal as its own judgment call entry. In `STATE.md`, mark each thread that rests on it provisional. List it under "Calls I made" in the report. It stays provisional until the PI accepts it at a check-in.
 - **Questions.** What only the PI can answer: a fact that only the PI knows and the lab doesn't record, such as a detail of the PI's apparatus or data or what the PI means to do next, or a call on what the question is or what a result means. Look in the lab and the study first. A question goes to the PI by the table below.
 
-Stop a thread only before you would spend above the assignment's compute budget, change the question, or call something a result.
+A judgment call never stops a thread. A thread stops only for a question that blocks it, or where a flow or a craft skill says to stop.
 
 ### A doubtful premise
 
@@ -97,7 +99,7 @@ The premise is what `QUESTION.md` takes as given, such as the effect the study s
 
 ## Questions to the PI
 
-Each question gets one entry under "Waiting for the PI" in `STATE.md`: the question, the best reading the work goes on with, and what it blocks.
+Each question gets one entry under "Waiting for the PI" in `STATE.md`, in the template's form.
 
 | The question | What you do |
 |---|---|

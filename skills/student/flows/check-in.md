@@ -2,10 +2,14 @@
 
 The PI makes the calls on meaning, and you write them down where the next stretch and the code read them. The PI answers in chat, often a line per decision, as in "Q1: A. Q2: B, but cap it at 2 GPU-hours." Every exchange in which the PI makes a call is a check-in, a one-line answer to one waiting question included. You do all the writing. The PI never edits a file or runs a command.
 
+When the PI says the study is done, or wants to close it, follow the close-study flow, `close-study.md` next to this file, instead.
+
 ## 1. Find what the PI is answering
 
 1. Take the study the PI names. Otherwise take the study whose report or waiting question the PI is answering. When only one study has an assignment, take it.
-2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits and the PI takes the check-in before the stretch ends, end the stretch first, as step 4 of the stretch flow says. Its report goes into the record named for the date on the assignment's "Check in" line, and that record is the one this check-in uses. When no report waits otherwise, as for an answer to one question mid-stretch, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
+2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits, the stretch is still going:
+   - When the PI asks for the check-in itself, as with "let's check in", or today is the date on the assignment's "Check in" line, end the stretch first, as step 4 of the stretch flow says. Its report goes into the record named for that date, and this check-in uses it.
+   - Otherwise, as for a one-line answer to one question, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
 3. Read `STATE.md`, the record, `acceptance.yaml`, and the Defaults in `lab/handbook.md`.
 
 ## 2. Get the calls

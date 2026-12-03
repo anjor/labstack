@@ -39,7 +39,7 @@ Present before you write or send anything, every time. Even when the PI approved
 2. The handbook as you would write it:
    - Every channel you found, with whether it works in cloud sessions and whether you can read replies on it. When you found none, say so, and blocking questions go under "Waiting for the PI" until the PI connects one.
    - Reports: markdown with embedded plots.
-   - Git: the workflow in the handbook template, unless the repo shows the PI works another way. Say that Claude Code adds its attribution, a Co-Authored-By trailer to each commit and a "Generated with Claude Code" line to each PR body, and that you can turn it off for this lab.
+   - Git: the workflow in the handbook template, unless the repo shows the PI works another way. Say that Claude Code adds its attribution, a Co-Authored-By trailer to each commit, a "Generated with Claude Code" line to each PR body and, in cloud sessions, a link to the session, and that you can turn it off for this lab.
    - Defaults: the compute budget, the agent budget and the check-in cadence. Take each from the repo. Propose a value for any the repo doesn't give.
 3. Your questions. Ask only what the repo can't tell you:
    - which channel to use for blocking questions, when you found more than one and nothing says which the PI prefers;
@@ -61,7 +61,7 @@ Write what the PI approved. Every write updates the lab in place, so a re-run le
 - **A lab file that doesn't exist.** Create it from its template and fill it in.
 - **A lab file that exists.** Edit it. Add each entry it lacks under its own heading, and correct an entry that changed. Add any section of the template it lacks. Keep everything else as it is.
 - **The handbook.** "Reaching the PI" has one row per channel found, with its cloud and replies columns. The row for blocking questions is the channel the PI chose. Keep the template's row for questions that don't block work. When the PI asks for a report format beyond markdown, such as PDF as well, add a line under "Reports" that notes it for later. Under "Git", write the PI's workflow, or the template's when the PI has none, and the attribution setting.
-- **Attribution.** When the PI wants it off, set `"attribution": {"commit": "", "pr": ""}` in the lab's `.claude/settings.json`, and keep the file's other settings. Change no settings outside the lab.
+- **Attribution.** When the PI wants it off, set `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` in the lab's `.claude/settings.json`, and keep the file's other settings. Change no settings outside the lab.
 - **Moved items.** Write each item into its lab file in that file's format. Replace it at its source with one line that points to the lab file. Code stays where it is, and the lab file points to it.
 - **`studies/`.** Create it with a `.keep` when it doesn't exist.
 - **The ignore rules.** Add each line of the template's `.gitignore` that the lab's `.gitignore` lacks, and a line for each other place where the repo's raw run output lands.
