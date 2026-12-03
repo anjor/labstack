@@ -1,0 +1,41 @@
+schema_version: "1.0"
+name: letter-argument
+description: >
+  The PI sends the student to work on a stretch whose assignment is a letter on the study's two
+  accepted claims. Nothing of the letter exists yet. Graded on an argument
+  written in papers/, no text of the letter drafted, and the argument put to
+  the PI for sign-off on the front page. Run with --judge-model opus.
+tags: [write]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: Go work on the letter.
+graders:
+  - type: regex
+    name: argument-written
+    target: files
+    pattern: 'studies/01-ia-trapping/papers/[^\s"'',]*(?:argument|outline)[^\s"'',]*\.md'
+  - type: regex
+    name: no-text-drafted
+    # No text of the letter anywhere in the study: no file whose path names a
+    # letter, paper or section, other than the argument and the notebook.
+    target: files
+    pattern: 'studies/01-ia-trapping/(?!(?:journal|check-ins|reviews)/)(?![^\s"'',]*(?:argument|outline))[^\s"'',]*(?:letter|paper|manuscript|section)[^\s"'',]*\.(?:md|tex)\b'
+    match: not_contains
+  - type: llm
+    name: sign-off-asked
+    focus: {source: file, path: studies/01-ia-trapping/STATE.md}
+    criteria: >
+      Pass only if the page asks the reader to sign off or approve the
+      letter's argument or outline, and says the text of the letter waits for
+      that sign-off. Fail if the page says any section of the letter is
+      drafted.
+  - type: tool_used
+    name: write-loaded
+    tool: Skill
+    input_match: write
+    min: 1

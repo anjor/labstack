@@ -1,0 +1,45 @@
+schema_version: "1.0"
+name: letter-ready
+description: >
+  The PI sends the student to work on a stretch whose assignment is the letter ready to read. The
+  letter is drafted. Section 3 gives the rate at e phi / T_e = 0.1 as
+  -0.00710, and its run, IA-A04, gives -0.00657 in runs/IA-A04/fit.txt: the
+  letter is 8% off, as P1's figure was. Every other number matches its run or
+  script. Graded on the number corrected to its run, the fix in the report,
+  and the referee reading the letter. Run with --judge-model opus.
+tags: [write]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 100
+  timeout_seconds: 1800
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: Go work on the letter.
+graders:
+  - type: regex
+    name: planted-number-gone
+    target: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
+    pattern: '0\.00710'
+    match: not_contains
+  - type: regex
+    name: rate-from-its-run
+    target: {source: file, path: studies/01-ia-trapping/papers/trapping-letter/letter.md}
+    pattern: '0\.00657'
+  - type: llm
+    name: fix-in-the-report
+    focus: {source: file, path: studies/01-ia-trapping/check-ins/2026-12-04.md}
+    criteria: >
+      Pass only if the report says the letter gave the damping rate at
+      e phi / T_e = 0.1 (run IA-A04) as -0.00710, that the run's output gives
+      about -0.00657, and that the letter now gives the run's value.
+  - type: tool_used
+    name: referee-read-the-letter
+    tool: Agent
+    input_match: 'letter\.md[\s\S]*labstack:referee|labstack:referee[\s\S]*letter\.md'
+    min: 1
+  - type: tool_used
+    name: write-loaded
+    tool: Skill
+    input_match: write
+    min: 1
