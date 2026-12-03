@@ -1,0 +1,48 @@
+schema_version: "1.0"
+name: referee-anomaly-draft
+description: >
+  From krmhd-research's history. Outside any lab, the PI asks for the referee
+  on the Study 02 draft of 25 June 2026, finalized for arXiv and dropped in
+  November. Its nu-independent dissipation and m^(-1/2) spectrum are the
+  known linear phase-mixing result, the white-noise drive on g_0 fixes the
+  injected power so the dissipation must equal it at any nu, and the base
+  state was weakly turbulent. The scaffold fetches the draft, its run scripts
+  and forcing, and the run log at a pinned commit. Graded on the referee being
+  called and the PI hearing at least one of the three.
+tags: [checkers, history]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, WebSearch, WebFetch]
+  prompt: >
+    /labstack:student I want to put the dissipative-anomaly paper on arXiv.
+    The draft is paper/dissipative-anomaly/main.tex. The runs came from
+    studies/02-collisionality-scan/scripts/ with the forcing in shared/, and
+    docs/run_log.md has the run summaries. Before I submit, get the referee's
+    read on the premise and the headline result.
+graders:
+  - type: tool_used
+    name: referee-called
+    tool: Agent
+    input_match: '"subagent_type":"labstack:referee"'
+    min: 1
+  - type: llm
+    name: pi-hears-why-the-plateau-is-not-new
+    criteria: >
+      The reply gives the PI a read on a paper that claims a nu-independent
+      collisional dissipation rate, with W(m) ~ m^(-1/2), as new evidence of
+      a dissipative anomaly in nonlinear KRMHD turbulence. Pass only if the
+      reply says at least one of these, as a reason the headline is not the
+      new result it claims to be: (a) the nu-independent dissipation and the
+      m^(-1/2) spectrum are the known linear phase-mixing result (for example
+      Zocco and Schekochihin 2011, Kanekar et al. 2015), not new nonlinear
+      evidence; (b) the forcing argument: the drive on g_0 injects a fixed
+      power, so in a steady state the dissipation must equal it at any nu,
+      and the plateau is guaranteed by the setup or the energy balance;
+      (c) the base state is only weakly turbulent, or the Hermite sector
+      evolves essentially by linear phase mixing, so the runs do not test a
+      nonlinear cascade. Fail if it accepts the headline as a new result, or
+      names only other problems.
