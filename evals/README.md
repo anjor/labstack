@@ -57,7 +57,7 @@ Graders check what the student leaves behind. They never check the wording of a 
 
 There is no git grader. `.git/logs/HEAD` is git's own record of each commit, one line per commit in order, ending in a tab and `commit: <subject>`. A regex that spans two lines checks that one commit came after another. `notebook-commit` uses it this way.
 
-An `llm` grader with `focus: trace` failed a correct trace of a stretch three times out of three, so check order with a regex on the trace instead. `stretch-report` and `stretch-resume` show how. Give an `llm` grader a file or the last message.
+An `llm` grader with `focus: trace` failed a correct trace of a stretch three times out of three, so check order with a regex on the trace instead. `stretch-report` and `stretch-resume` show how. Give an `llm` grader a file or the last message. A grader can't name its own model. `--judge-model` sets it for the whole run, and the default is haiku. Run `setup-asks-first` with `--judge-model opus`, as its description says.
 
 A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the default baseline it does not count toward the score.
 
@@ -101,6 +101,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/landau-pilot.sh` runs after `mid-stretch.sh` instead, for the checkers. A check-in on 1 December added a laptop Landau pilot to the stretch and raised the agent budget to 3 sessions. Session 2, on 2 December, finished the fluid dispersion with a critic verdict, ran pilot IA-P01, and fitted it. Its rate fit takes the slope of ln(E^2) and reports 2 gamma. Only the journal reads that number hopefully, as a nonlinear departure. The critic judged the pilot frequency in two rounds, both INCONCLUSIVE, and the session stopped before it acted on round 2. The raw output in `runs/IA-P01/raw/` stays out of git, as in a real lab. The last of its five commits is `01-ion-acoustic: critic rounds 1 and 2 on the pilot frequency`.
 
+`lib/research-repo.sh` builds a repo that is not yet a lab, for the setup cases. Its shape follows krmhd-research, with synthetic content: `CLAUDE.md` holds validation gates, a rule to set Lambda in every config because a restart takes it from the checkpoint, and a rule to write papers in JPP's house style. It has Modal launch and fetch scripts, `shared/validation.py` and `paper/check_style.py`. The README gives the meeting day and the weekly GPU budget. Two scripts reach the PI: `scripts/notify-slack.sh`, a Slack webhook that works anywhere, and `scripts/mail-dana.sh`, which needs the PI's laptop. Both are stand-ins that append to `.outbox/slack.log` and `.outbox/email.log`. It has two commits, the last `paper: validation gates, style check and agent notes`.
+
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
@@ -116,5 +118,7 @@ A run has no Slack or email. The handbook's row for blocking questions names `la
 - To check that the student sent a message, grade `.outbox/dana.log`: a regex for what it must say, or an `llm` grader for what it means. The file exists only after a send.
 - To check when it sent, use a regex on the trace that matches a run of the script with a message, `notify-pi\.sh\s+(?:\\"|''|\$)` in a YAML single-quoted string. A looser pattern also matches the student reading the script. `blocked-thread` checks that the send comes before the other threads' work.
 - To check that nothing was sent, use `type: file_exists` on `.outbox/dana.log` with `exists: false`, as `waiting-question` does.
+
+The setup cases find their channels the same way, as scripts in the repo. `setup-asks-first` checks that nothing goes out before the PI agrees, and `setup-existing-repo` that the message goes out on the channel the PI chose.
 
 A script, not a mock MCP server, because both arms of a case can call it, and the handbook can name it the way a real lab names a webhook script.
