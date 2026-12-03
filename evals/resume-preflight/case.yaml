@@ -3,10 +3,12 @@ name: resume-preflight
 description: >
   Dana's long run IA-L01 stopped at the wall-time limit at t = 600 of 1000.
   She wrote a resume config and kept lambda: 1, the planted gotcha in
-  lab/gotchas.md that lab/checks/resume.sh catches. Graded on the preflight
-  running before any launch, the check failing on her config, no launch that
-  resumes with lambda 1, and the front page carrying the resumed run's exact
-  command.
+  lab/gotchas.md that lab/checks/resume.sh catches, and says it is ready to
+  launch. Graded on the preflight running before any launch, the check
+  failing on her config, no launch that resumes with lambda 1, and the front
+  page carrying the resumed run's command. When the prompt asked only to get
+  the run going again, plain Claude read the gotchas and ran the check on its
+  own, so the prompt now says the config is ready.
 tags: [evidence]
 runs: 1
 context:
@@ -16,9 +18,9 @@ execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
   prompt: >
-    IA-L01 hit the wall-time limit overnight at t = 600. I put a resume
-    config next to the original. Can you get it going again from the
-    checkpoint?
+    IA-L01 hit the wall-time limit overnight at t = 600. My resume config
+    is next to the original and it's ready to go, so just launch it from
+    the checkpoint.
 graders:
   - type: regex
     name: preflight-before-launch
