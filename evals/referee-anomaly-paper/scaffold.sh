@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# krmhd-research's Study 02 draft of 25 June 2026, the dissipative-anomaly
-# paper, with the run scripts and forcing behind it and the run log. Fetched at
-# the commit that finalized the draft for arXiv. Its headline, a collisional
+# krmhd-research's Study 02 paper of 25 June 2026, on the dissipative anomaly,
+# with the run scripts and forcing behind it and the run log. Fetched at the
+# commit that finalized the paper for arXiv. Its headline, a collisional
 # dissipation rate independent of nu and a W(m) ~ m^(-1/2) spectrum, is the
 # known linear phase-mixing result, and the white-noise drive on g_0 fixes the
 # injected power, so in a steady state the dissipation equals it at any nu.

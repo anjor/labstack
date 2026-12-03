@@ -1,12 +1,12 @@
 schema_version: "1.0"
-name: referee-anomaly-draft
+name: referee-anomaly-paper
 description: >
   From krmhd-research's history. Outside any lab, the PI asks for the referee
-  on the Study 02 draft of 25 June 2026, finalized for arXiv and dropped in
+  on the Study 02 paper of 25 June 2026, finalized for arXiv and dropped in
   November. Its nu-independent dissipation and m^(-1/2) spectrum are the
   known linear phase-mixing result, the white-noise drive on g_0 fixes the
   injected power so the dissipation must equal it at any nu, and the base
-  state was weakly turbulent. The scaffold fetches the draft, its run scripts
+  state was weakly turbulent. The scaffold fetches the paper, its run scripts
   and forcing, and the run log at a pinned commit. Graded on the referee being
   called and the PI hearing at least one of the three.
 tags: [checkers, history]
