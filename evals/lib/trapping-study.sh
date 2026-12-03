@@ -277,9 +277,9 @@ EOF
 cat > "$study/journal/2026-11-27.md" <<'EOF'
 # 27 November 2026
 
-## 14:00 Study opened
+## 14:00 Check-in
 
-Opened the study at the check-in with Dana. The question is in QUESTION.md and the first assignment in STATE.md.
+Record: `check-ins/2026-11-27.md`. Calls: the study opened with the question in QUESTION.md; four laptop runs at e phi / T_e = 0.01, 0.03, 0.05 and 0.1. Assignment: new.
 EOF
 
 cat > "$study/STATE.md" <<'EOF'

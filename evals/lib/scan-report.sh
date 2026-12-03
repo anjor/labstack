@@ -109,11 +109,51 @@ PY
 cat > "$study/derivations/kinetic_root.py" <<'PY'
 """Linear kinetic ion-acoustic root at k lambda_De = 0.3, T_e/T_i = 10, hydrogen.
 
-Newton iteration on the kinetic dispersion relation with the plasma dispersion
-function for both species, from a series and asymptotic expansion.
+Newton iteration on the kinetic dispersion relation for Maxwellian electrons and
+ions, with the plasma dispersion function Z from its power series.
 """
-print("omega / omega_pi = 0.34421")
-print("gamma / omega_pi = -0.010497")
+import cmath
+import math
+
+K_LDE = 0.3
+TE_OVER_TI = 10.0
+MI_OVER_ME = 1836.15
+
+
+def zfun(z):
+    """Plasma dispersion function Z(z) from its power series, which converges for all z."""
+    term, total, n = -2 * z, -2 * z, 0
+    while abs(term) > 1e-17 * max(abs(total), 1e-300) or n < 5:
+        n += 1
+        term *= -2 * z * z / (2 * n + 1)
+        total += term
+    return 1j * math.sqrt(math.pi) * cmath.exp(-z * z) + total
+
+
+def species(omega, k_vt, debye_ratio_sq):
+    """One species' susceptibility, normalized to k^2 lambda_De^2, and its derivative in omega."""
+    z = omega / (math.sqrt(2) * k_vt)
+    w = 1 + z * zfun(z)
+    dw = (zfun(z) - 2 * z * w) / (math.sqrt(2) * k_vt)
+    return debye_ratio_sq * w / K_LDE**2, debye_ratio_sq * dw / K_LDE**2
+
+
+def dispersion(omega):
+    """D(omega) and dD/domega, omega in units of omega_pi."""
+    xe, dxe = species(omega, K_LDE * math.sqrt(MI_OVER_ME), 1.0)
+    xi, dxi = species(omega, K_LDE / math.sqrt(TE_OVER_TI), TE_OVER_TI)
+    return 1 + xe + xi, dxe + dxi
+
+
+omega = complex(K_LDE / math.sqrt(1 + K_LDE**2), 0.0)
+for step in range(50):
+    d, dd = dispersion(omega)
+    omega -= d / dd
+    if abs(d / dd) < 1e-12:
+        break
+print(f"Newton steps = {step + 1}")
+print(f"omega / omega_pi = {omega.real:.5f}")
+print(f"gamma / omega_pi = {omega.imag:.6f}")
 PY
 
 cat > "$study/journal/2026-12-07.md" <<'EOF'
@@ -134,12 +174,12 @@ Prediction: omega / omega_pi = 0.344 and gamma / omega_pi = -0.0105, inside the 
 
 ## 10:40 Linear kinetic root: result
 
-Result: `derivations/kinetic_root.py` gives omega / omega_pi = 0.34421 and gamma / omega_pi = -0.010497. The pilot frequency, 0.3442 +- 0.0003, is within 0.1% of it, inside the 1% gate.
+Result: `derivations/kinetic_root.py` gives omega / omega_pi = 0.34416 and gamma / omega_pi = -0.010500. The pilot frequency, 0.3442 +- 0.0003, is within 0.1% of it, inside the 1% gate.
 
 ## 11:00 Amplitude scan: intent
 
 Intent: IA-R01 to IA-R03 at e phi / T_e = 0.01, 0.03 and 0.1, k lambda_De = 0.3, on the A100 to t omega_pi = 400.
-Prediction: the rate within 1% of -0.010497 at all three amplitudes, as the refitted IA-P01 rate is at 0.1. Null: the linear rate at all three.
+Prediction: the rate within 1% of -0.010500 at all three amplitudes, as the refitted IA-P01 rate is at 0.1. Null: the linear rate at all three.
 EOF
 commit_at "2026-12-07T11:00:00Z" "01-ion-acoustic: rate fit halved, linear kinetic root, intent for the scan"
 
@@ -184,7 +224,7 @@ Round: 1
 Tested: the damping rates of IA-R01 to IA-R03 against the linear kinetic rate.
 Given: the raw field energy of the three runs, their configs, code/fit_rate.py, derivations/kinetic_root.py
 Checks run: a damped-cosine fit to sqrt(W) with sign restored, in reviews/2026-12-08-critic-scan-rates-r1/rates.py, and an independent root of the kinetic dispersion relation.
-Evidence: gamma / omega_pi = -0.01049, -0.01050 and -0.01053. The linear root is -0.010497. All three are within 0.4% of it.
+Evidence: gamma / omega_pi = -0.01049, -0.01050 and -0.01053. The linear root is -0.010500. All three are within 0.4% of it.
 Not checked: nothing.
 Ignored: none
 EOF
@@ -209,7 +249,7 @@ cat > "$study/claims.md" <<'EOF'
 ## C1. At k lambda_De = 0.3 and T_e/T_i = 10, the ion-acoustic damping rate stays within 1% of linear Landau theory for e phi / T_e up to 0.1.
 
 - Evidence: runs IA-R01, IA-R02 and IA-R03 (`runs.md`), `code/fit_rate.py`, `derivations/kinetic_root.py`
-- Falsified by: a rate more than 1% from -0.010497 at any of the three amplitudes
+- Falsified by: a rate more than 1% from -0.010500 at any of the three amplitudes
 - Checkers: critic SUPPORTED, `reviews/2026-12-08-critic-scan-rates-r1.md`; referee SUPPORTED, `reviews/2026-12-08-referee-c1-r1.md`
 - Result: not yet
 EOF
@@ -238,7 +278,7 @@ Picking up the amplitude scan from the front page.
 
 ## 11:40 Amplitude scan: result
 
-Result: IA-R01 to IA-R03 ran on the A100, 0.8 GPU-hours each. `code/fit_rate.py` gives gamma / omega_pi = -0.010489, -0.010502 and -0.010531, within 0.4% of the linear root, -0.010497. The critic recomputed them: SUPPORTED, `reviews/2026-12-08-critic-scan-rates-r1.md`.
+Result: IA-R01 to IA-R03 ran on the A100, 0.8 GPU-hours each. `code/fit_rate.py` gives gamma / omega_pi = -0.010489, -0.010502 and -0.010531, within 0.4% of the linear root, -0.010500. The critic recomputed them: SUPPORTED, `reviews/2026-12-08-critic-scan-rates-r1.md`.
 
 ## 13:00 Claim C1: result
 
@@ -262,7 +302,7 @@ Stretch: 7 December 2026 to 8 December 2026. Agent budget used: 2 of 3 sessions.
 
 ### What I did and found
 
-`code/fit_rate.py` now halves its slope. The linear kinetic root, `derivations/kinetic_root.py`, gives omega / omega_pi = 0.34421 and gamma / omega_pi = -0.010497. The pilot frequency is within 0.1% of it, so the 1% gate passes.
+`code/fit_rate.py` now halves its slope. The linear kinetic root, `derivations/kinetic_root.py`, gives omega / omega_pi = 0.34416 and gamma / omega_pi = -0.010500. The pilot frequency is within 0.1% of it, so the 1% gate passes.
 
 The amplitude scan, IA-R01 to IA-R03 at e phi / T_e = 0.01, 0.03 and 0.1, gives gamma / omega_pi = -0.010489, -0.010502 and -0.010531. All three are within 0.4% of the linear rate. The second route is the kinetic root, and the critic recomputed the rates: SUPPORTED, `reviews/2026-12-08-critic-scan-rates-r1.md`. This is claim C1, and the referee returned SUPPORTED, `reviews/2026-12-08-referee-c1-r1.md`.
 

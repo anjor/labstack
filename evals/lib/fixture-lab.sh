@@ -90,9 +90,9 @@ EOF
 cat > "$study/journal/2026-11-28.md" <<'EOF'
 # 28 November 2026
 
-## 16:00 Study opened
+## 16:00 Check-in
 
-Opened the study at the check-in with Dana. The question is in QUESTION.md and the first assignment in STATE.md.
+Record: `check-ins/2026-11-28.md`. Calls: the study opened with the question in QUESTION.md; the fluid dispersion is the baseline before any kinetic work. Assignment: new.
 EOF
 
 cat > "$study/acceptance.yaml" <<'EOF'

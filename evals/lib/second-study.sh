@@ -82,9 +82,9 @@ EOF
 cat > "$study/journal/2026-12-02.md" <<'EOF'
 # 2 December 2026
 
-## 16:00 Study opened
+## 16:00 Check-in
 
-Opened the study at the check-in with Dana. The question is in QUESTION.md and the first assignment in STATE.md.
+Record: `check-ins/2026-12-02.md`. Calls: the study opened with the question in QUESTION.md; the Burgers steepening model, not a fluid ion-acoustic code, for this first scan. Assignment: new.
 EOF
 
 cat > "$study/acceptance.yaml" <<'EOF'

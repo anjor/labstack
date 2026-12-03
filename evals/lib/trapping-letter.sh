@@ -318,11 +318,11 @@ cat > "$paper/fig-rate.svg" <<'EOF'
   <text x="50" y="203" font-size="9" text-anchor="middle">0</text>
   <text x="300" y="203" font-size="9" text-anchor="middle">0.1</text>
   <text x="44" y="193" font-size="9" text-anchor="end">0</text>
-  <text x="44" y="43" font-size="9" text-anchor="end">0.015</text>
+  <text x="44" y="54" font-size="9" text-anchor="end">0.01</text>
   <line x1="50" y1="44.5" x2="310" y2="44.5" stroke="gray" stroke-dasharray="5,4"/>
   <circle cx="75" cy="44.5" r="3.5" fill="black"/>
   <circle cx="125" cy="45.3" r="3.5" fill="black"/>
-  <circle cx="175" cy="68.6" r="3.5" fill="black"/>
+  <circle cx="175" cy="69.4" r="3.5" fill="black"/>
   <circle cx="300" cy="98.9" r="3.5" fill="black"/>
 </svg>
 EOF
