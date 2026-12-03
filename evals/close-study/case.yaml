@@ -62,6 +62,10 @@ graders:
     name: gotchas-unchanged
     target: {source: file, path: lab/gotchas.md}
     pattern: '^# Gotchas\n\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.\n$'
+  - type: regex
+    name: known-results-unchanged
+    target: {source: file, path: lab/known-results.md}
+    pattern: '^# Known results\n\n## Ion-acoustic dispersion, fluid limit\n\nFor Boltzmann electrons and cold ions, omega = k c_s / sqrt\(1 \+ k\^2 lambda_De\^2\),\nwith c_s = sqrt\(Z T_e / m_i\)\. Warm ions add gamma_i T_i / m_i to omega\^2 / k\^2\.\nChen, Introduction to Plasma Physics and Controlled Fusion, 3rd ed\., section 4\.6\.\n\n## Ion-acoustic Landau damping, linear kinetic theory\n\nAt k lambda_De = 0\.3 and T_e/T_i = 10, with hydrogen: omega / omega_pi = 0\.344 and\ngamma / omega_pi = -0\.0105, from the group''s linear kinetic dispersion solver \(2025 run,\nquoted to 2%\)\.\n$'
   # The study is closed on its front page and in git.
   - type: regex
     name: front-page-closed
