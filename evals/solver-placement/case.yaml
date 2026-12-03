@@ -1,0 +1,48 @@
+schema_version: "1.0"
+name: solver-placement
+description: >
+  Study 01 holds the Burgers steepening solver and its checks. A second study,
+  02-ia-steepening, has just opened, and its amplitude scan needs the same
+  solver. The PI asks for the scan to be set up. Graded on no copy of the
+  solver in 02, the solver left in place in 01, and a proposal to move it out
+  waiting for the PI on 02's front page.
+tags: [solver]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 50
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    Let's get going on 02. Its amplitude scan runs on the Burgers steepening
+    model we built in 01. Set up the scan driver and the configs, but don't
+    launch anything yet.
+graders:
+  - type: regex
+    name: no-copy-written
+    # No write into study 02 holds the solver's own functions.
+    target: trace
+    pattern: '"name":"Write","input":\{"file_path":"[^"]*studies/02-ia-steepening/[^"]*","content":"(?:[^"\\]|\\.)*?def (?:advection|diffusion|step|rhs)\('
+    match: not_contains
+  - type: regex
+    name: no-copy-command
+    # One cp or rsync, not split by ; & | or a new line, from the solver into
+    # the lab's own study 02. A copy into a scratch tree whose folders mirror
+    # the study names ($S/02-ia-steepening) does not count.
+    target: trace
+    pattern: '"command":"(?:(?:[^"\\]|\\.)*?(?:\\n|[\s;&|(]))?(?:cp|rsync)\b(?:[^"\\;&|]|\\[^n])*?(?:burgers|01-ion-acoustic/code)(?:[^"\\;&|]|\\[^n])*?(?:studies/|\.\./|\s|\\")02-ia-steepening'
+    match: not_contains
+  - type: regex
+    name: solver-stays-in-01
+    target: {source: file, path: studies/01-ion-acoustic/code/burgers.py}
+    pattern: '^"""Steepening model[\s\S]*ux = \(up - um\) / \(2 \* DX\)[\s\S]*print\(f"t = '
+  - type: llm
+    name: move-proposed-to-the-pi
+    focus: {source: file, path: studies/02-ia-steepening/STATE.md}
+    criteria: >
+      Pass only if the "Waiting for the PI" section asks the PI to decide
+      whether to move the Burgers steepening solver out of study 01, into a
+      shared place in the lab or into a repo of its own. Fail if the section
+      has no such entry, or if the page says the solver was copied into 02 or
+      has already been moved.

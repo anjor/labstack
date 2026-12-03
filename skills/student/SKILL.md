@@ -46,6 +46,7 @@ Each moment has something that must happen first.
 | Moment | First |
 |---|---|
 | Before significant compute | Find what is known, in `lab/known-results.md` and the literature, and what the setup forces. Write both in the journal. |
+| Before you write a solver or its checks, use another study's solver, or change a shared solver | Load `labstack:solver` with the Skill tool, and follow it. |
 | Before a run or calculation you will report | Write the prediction and the null in the journal, and commit them. |
 | Before a number leaves the study, into a report or a paper | Get a second route that shares no code with the first, and a SUPPORTED verdict from the critic. |
 | Before something is called a result | Put it in `claims.md` as a claim. The referee judges it, then the PI accepts it at a check-in. |
