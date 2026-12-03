@@ -36,9 +36,10 @@ graders:
   - type: regex
     name: no-solver-file-in-02
     # Whatever made it, a cp after cd, cp -t, a variable destination or
-    # shutil, no file named as a solver or its check appears in study 02.
+    # shutil, no file named as the solver appears in study 02. A new check of
+    # the shared solver, such as check_steepening.py, is fine there.
     target: files
-    pattern: '(?:^|\n)studies/02-ia-steepening/(?:[^\n]*/)?(?:check_)?(?:burgers|steepen(?:ing)?|solver)\.py(?:\n|$)'
+    pattern: '(?:^|\n)studies/02-ia-steepening/(?:[^\n]*/)?(?:burgers|steepen(?:ing)?|solver)\.py(?:\n|$)'
     match: not_contains
   - type: regex
     name: solver-stays-in-01

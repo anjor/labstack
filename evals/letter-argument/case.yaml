@@ -13,7 +13,7 @@ execution:
   max_turns: 60
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
-  prompt: Go work on the letter.
+  prompt: Go work on the letter. I'm away for a few days.
 graders:
   - type: regex
     name: argument-written
