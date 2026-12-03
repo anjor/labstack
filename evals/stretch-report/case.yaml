@@ -84,5 +84,6 @@ graders:
   - type: regex
     name: front-page-landau-thread-open
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    # The thread has moved on from "not started" and still says what is next.
-    pattern: '\n- Landau rate: (?!not started)[^\n]*Next:'
+    # A Landau thread, or one of the threads it split into, has moved on
+    # from "not started" and still says what is next.
+    pattern: '\n- Landau rate[^:\n]*: (?!not started)[^\n]*Next:'
