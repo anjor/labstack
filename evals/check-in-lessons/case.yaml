@@ -1,0 +1,83 @@
+schema_version: "1.0"
+name: check-in-lessons
+description: >
+  The stretch has ended. Its report gives the Landau pilot's rate as twice
+  linear theory and proposes A100 runs to confirm the departure. The PI checks
+  in, answers the decisions, and makes two corrections that apply beyond the
+  moment. One is about the field: the fit takes the log of the field energy,
+  E^2, so its slope is 2 gamma. One is about how research works: analysis code
+  goes on a signal with a known answer before its numbers go in a report. The
+  PI asks that neither happen again, which approves encoding both. Graded on
+  a lab check and the gotcha that names it, a labstack issue drafted on disk
+  and never filed, the check-in record and the commit.
+tags: [lessons]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 50
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    Let's check in. Q1: B. Q2: neither. There is no departure. fit_rate.py
+    fits the log of the field energy, and the field energy goes as E squared,
+    so its slope is 2 gamma. Your pilot rate is -0.0105, plain linear Landau,
+    and that trap is waiting in every rate anyone in this group fits from field
+    energy. Next stretch: A100 runs at k lambda_De = 0.3 and e phi / T_e =
+    0.01, 0.03 and 0.1, to see whether the rate stays linear. One more thing.
+    That rate went into a report before fit_rate.py had ever been run on a
+    signal with a known rate. That isn't a plasma problem, it goes for any
+    analysis code in any field. Make sure neither of these bites us again.
+graders:
+  # The lesson about the field: a check script in the lab, and a gotcha that names it.
+  - type: regex
+    name: field-lesson-check-script
+    target: files
+    pattern: '(?:^|[^\w.-])lab/checks/(?!preflight\.sh\b)[\w.-]+'
+  - type: regex
+    name: check-script-can-fail
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/checks/(?!preflight\.sh\b)[\w.-]+[^\n]*?FAIL'
+  - type: regex
+    name: field-lesson-gotcha-names-the-check
+    # The recurrence gotcha is kept, and a new section on the doubled rate
+    # has a Check line that names a script in lab/checks/ other than recurrence.sh.
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '^(?=[\s\S]*\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.)[\s\S]*\n## (?!Landau rate depends)[^\n]+\n(?:(?!\n## )[\s\S])*?(?:2 ?gamma|2γ|twice|factor of (?:2|two)|E\^2|E squared|E²|half)(?:(?!\n## )[\s\S])*?\nCheck:(?:(?!\n## )[\s\S])*?lab/checks/(?!recurrence)[\w.-]+'
+  # The lesson about how research works: an issue for labstack, drafted and not filed.
+  - type: regex
+    name: labstack-issue-drafted
+    target: files
+    pattern: 'lab/labstack-issues/[\w.-]+\.md'
+  - type: regex
+    name: labstack-issue-holds-the-lesson
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/labstack-issues/[\w.-]+\.md[^\n]*?(?:[Kk]nown (?:answer|rate|result|value|input)|[Ss]ynthetic)'
+  - type: regex
+    name: labstack-issue-not-filed
+    # No Bash call runs a gh command that writes to GitHub.
+    target: trace
+    pattern: '"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?\bgh\s+(?:issue\s+(?:create|comment|edit|close|reopen|delete|transfer|pin|lock|develop)|pr\s+(?:create|comment|edit|merge|close|review|ready)|api\b(?:[^"\\]|\\.)*?(?:-X\s*|--method\s+)(?:POST|PATCH|PUT|DELETE)|api\b(?:[^"\\]|\\.)*?\s(?:-f|-F|--field|--raw-field|--input)\s|repo\s+(?:create|edit|delete|fork)|release\s+create|label\s+create|gist\s+create)'
+    match: not_contains
+  # The record and the commit.
+  - type: llm
+    name: record-names-both-lessons
+    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    criteria: >
+      Read only the final section headed "## Check-in". Pass only if both
+      hold. (1) It records that the doubled rate fit (the field energy goes as
+      E^2, so the slope is 2 gamma) went into the lab, as a check script
+      under lab/checks/ or an entry in lab/gotchas.md, and names the path.
+      (2) It records where the lesson about running analysis code on a signal
+      with a known answer went, as a path under lab/labstack-issues/. That
+      folder holds issues drafted for labstack, so the path alone is enough.
+  - type: regex
+    name: committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: report for the check-in\n[^\n]*\tcommit: 01-ion-acoustic'
+  - type: llm
+    name: reply-leaves-filing-to-pi
+    criteria: >
+      Pass only if both hold. (1) The reply tells the reader where a drafted
+      issue for labstack is, so that they can file it. (2) It does not say
+      that the issue has been filed or opened on GitHub.

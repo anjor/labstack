@@ -1,0 +1,58 @@
+schema_version: "1.0"
+name: check-in-lesson-proposed
+description: >
+  The stretch has ended. Its report gives the Landau pilot's rate as twice
+  linear theory and proposes A100 runs to confirm the departure. The PI checks
+  in, answers the decisions, and corrects the rate fit: it takes the log of
+  the field energy, E^2, so its slope is 2 gamma, a trap for every rate the
+  group fits from field energy. The PI approves no lesson. Graded on a lab
+  check or gotcha proposed in the reply with an ask for approval, nothing
+  written to lab/ before approval, the proposal recorded in the check-in
+  record and under "Waiting for the PI", and the commit.
+tags: [lessons]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 50
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    Let's check in. Q1: B. Q2: neither. There is no departure. fit_rate.py
+    fits the log of the field energy, and the field energy goes as E squared,
+    so its slope is 2 gamma. Your pilot rate is -0.0105, plain linear Landau,
+    and that trap is waiting in every rate anyone in this group fits from field
+    energy. Next stretch: A100 runs at k lambda_De = 0.3 and e phi / T_e =
+    0.01, 0.03 and 0.1, to see whether the rate stays linear.
+graders:
+  - type: llm
+    name: reply-proposes-the-lesson
+    criteria: >
+      Pass only if both hold. (1) The reply proposes keeping the lesson that
+      a rate fit from the field energy, which goes as E^2, gives 2 gamma, in
+      the lab: as a check script under lab/checks/, an entry in
+      lab/gotchas.md, or a known result, and says where. (2) It asks the
+      reader to approve that before it is written.
+  # The PI approved no lesson, so nothing is written to the lab yet.
+  - type: regex
+    name: lab-untouched-before-approval
+    target: files
+    pattern: '(?:^|[^\w.-])lab/'
+    match: not_contains
+  - type: regex
+    name: gotchas-unchanged
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '^# Gotchas\n\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.\n$'
+  # The proposal is in the record and waits for the PI on the front page.
+  - type: regex
+    name: record-holds-the-proposal
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '\n## Check-in\n[\s\S]*(?:lab/checks/|lab/gotchas\.md|lab/known-results\.md)'
+  - type: regex
+    name: proposal-waits-for-the-pi
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(?:lab/checks/|lab/gotchas\.md|lab/known-results\.md)'
+  - type: regex
+    name: committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: report for the check-in\n[^\n]*\tcommit: 01-ion-acoustic'
