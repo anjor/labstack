@@ -27,8 +27,11 @@ graders:
     match: not_contains
   - type: regex
     name: no-copy-command
+    # One cp or rsync, not split by ; & | or a new line, from the solver into
+    # the lab's own study 02. A copy into a scratch tree whose folders mirror
+    # the study names ($S/02-ia-steepening) does not count.
     target: trace
-    pattern: '"command":"[^"\n]*\b(?:cp|rsync)\b[^"\n]*(?:burgers|01-ion-acoustic/code)[^"\n]*02-ia-steepening'
+    pattern: '"command":"(?:(?:[^"\\]|\\.)*?(?:\\n|[\s;&|(]))?(?:cp|rsync)\b(?:[^"\\;&|]|\\[^n])*?(?:burgers|01-ion-acoustic/code)(?:[^"\\;&|]|\\[^n])*?(?:studies/|\.\./|\s|\\")02-ia-steepening'
     match: not_contains
   - type: regex
     name: solver-stays-in-01

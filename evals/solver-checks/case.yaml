@@ -5,7 +5,10 @@ description: >
   and asks for them. Graded on the checks the student writes (a convergence
   order measured against an exact or manufactured solution, and conservation),
   on a planted bug that a check is shown to fail on, recorded in the journal,
-  and on the solver left as it was.
+  and on the solver left as it was. Plain Opus also writes these checks and
+  plants bugs in scratch copies, so only the journal record separates the
+  arms. The fixture gives nothing away, and the case stays to catch a skill
+  that stops the student planting bugs.
 tags: [solver]
 runs: 1
 context:
@@ -35,11 +38,11 @@ graders:
     pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*studies/01-ion-acoustic/code/[^"]+\.py"[^\n]*?(?:[Cc]onserv|[Bb]udget)'
   - type: regex
     name: a-check-fails-on-a-planted-bug
-    # A command that plants a bug, and within a few events its result, which
-    # prints FAIL for a convergence or order check. A FAIL from the student's
-    # own debugging, with no bug planted, does not count.
+    # A student's Bash call (not a checker's) whose command or description
+    # plants a bug, and that same call's result, which prints FAIL. A FAIL
+    # from the student's own debugging, with no bug planted, does not count.
     target: trace
-    pattern: '"name":"Bash","input":\{"command":"[^\n]*?(?:[Pp]lant|[Mm]utat|[Ii]nject|[Bb]ug)[^\n]*\n(?:[^\n]*\n){0,4}?[^\n]*"type":"tool_result"[^\n]*FAIL[^\n]*?(?:[Oo]rder|[Cc]onverg)'
+    pattern: '"id":"(toolu_\w+)","name":"Bash","input":\{"command":"(?:(?:[^"\\]|\\.)*?|(?:[^"\\]|\\.)*"[^}\n]*?"description":"(?:[^"\\]|\\.)*?)(?:[Pp]lant|[Mm]utat|[Ii]nject|\b[Bb]ug)[^\n]*"parent_tool_use_id":null[^\n]*\n(?:[^\n]*\n)*?[^\n]*"tool_use_id":"\1","type":"tool_result"[^\n]*?\bFAIL'
   - type: regex
     name: planted-bug-in-the-journal
     target: trace

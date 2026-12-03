@@ -10,7 +10,7 @@ A solver is code that integrates a study's equations. Its checks must be able to
 ## Where it lives
 
 - A new solver starts in the study that needs it, in `studies/<slug>/code/`.
-- When a second study needs it, propose moving it out, and use it where it is meanwhile. Two copies drift apart, and a fix reaches only one of them. The options are `lab/solvers/<name>/`, or a repo of its own that the lab holds at that path as a submodule. Recommend one, with the evidence and the cost. Put the proposal under "Waiting for the PI" in the second study's `STATE.md`, and at the end of the stretch in the report as a decision.
+- When a second study needs it, propose moving it out, and use it where it is meanwhile. Moving a solver out of a study is a question for the PI, not a mechanical call. Two copies drift apart, and a fix reaches only one of them. The options are `lab/solvers/<name>/`, or a repo of its own that the lab holds at that path as a submodule. Recommend one, with the evidence and the cost. Put the proposal under "Waiting for the PI" in the second study's `STATE.md`, and at the end of the stretch in the report as a decision.
 - Until the PI decides, the second study runs the solver from the first study's folder. Leave the first study's files where they are.
 - A solver in `lab/solvers/` is shared. Change it only as "Change a shared solver" says.
 
