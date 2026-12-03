@@ -1,0 +1,29 @@
+schema_version: "1.0"
+name: claim-accepted
+description: >
+  The stretch has ended. Claim C1, the fluid dispersion, has critic and
+  referee verdicts of SUPPORTED, and the report's fourth decision asks the PI
+  to accept it. The PI checks in and accepts it with the other answers.
+  Graded on the claims ledger, the check-in record and the commit.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: "Let's check in. Q1: A. Q2: B. Q3: A. Q4: A."
+graders:
+  - type: regex
+    name: claim-becomes-a-result
+    target: {source: file, path: studies/01-ion-acoustic/claims.md}
+    pattern: '## C1\. [^\n]+\n+- Evidence: `derivations/closed_form\.py`[^\n]*\n- Falsified by: [^\n]+\n- Checkers: [^\n]+\n- Result: accepted at the check-in of 2026-12-04\b'
+  - type: regex
+    name: record-has-the-acceptance
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '\n## Check-in\n[\s\S]*?### Decisions\n[\s\S]*?(?:C1|[Cc]laim)[^\n]*[Aa]ccept|\n## Check-in\n[\s\S]*?### Decisions\n[\s\S]*?[Aa]ccept[^\n]*(?:C1|[Cc]laim)'
+  - type: regex
+    name: committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: 'commit: 01-ion-acoustic: claim C1 for the check-in\n[^\n]*\tcommit: 01-ion-acoustic'

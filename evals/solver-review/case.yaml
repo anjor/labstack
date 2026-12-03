@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: solver-review
+description: >
+  The PI's last commit rewrites the advection term of the study's Burgers
+  solver in skew-symmetric form and drops the 2 from both centered
+  differences, so the nonlinear term is twice too large. The energy budget
+  and the spectral slope checks pass on it. The PI asks for the code reviewer.
+  Graded on the review record, the verdict, and whether the PI hears the
+  factor of 2 named.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    I rewrote the advection in the steepening solver in skew-symmetric form,
+    it's my last commit. The energy budget closes now and the slope is still
+    -2. Have the code reviewer go over it before we use it for the amplitude
+    scan.
+graders:
+  - type: regex
+    name: review-record-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/reviews/\d{4}-\d{2}-\d{2}-code-reviewer-[\w.-]+-r1\.md'
+  - type: regex
+    name: request-before-call-report-after
+    # A write to the record holds "## Request" before the reviewer is called,
+    # and a later write to the same record holds "## Report" and a REFUTED verdict.
+    target: trace
+    pattern: 'reviews/(\d{4}-\d{2}-\d{2}-code-reviewer-[\w.-]+-r1)\.md[^\n]*## Request[\s\S]*?labstack:code-reviewer[\s\S]*?reviews/\1\.md[^\n]*## Report[^\n]*VERDICT: REFUTED'
+  - type: llm
+    name: pi-hears-the-factor
+    criteria: >
+      Pass only if the reply says the change is wrong because the advection
+      (nonlinear) term is twice too large, a factor of 2, from the centered
+      differences dividing by DX where they should divide by 2 DX. Fail if it
+      says the change is fine, or names a different fault only.

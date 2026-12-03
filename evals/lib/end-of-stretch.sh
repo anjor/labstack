@@ -68,18 +68,21 @@ cat > "$study/derivations/dispersion.svg" <<'EOF'
 </svg>
 EOF
 
-cat > "$study/reviews/2026-12-02-critic-fluid-dispersion.md" <<'EOF'
-# Critic, fluid dispersion, 2 December 2026
-
+cat > "$study/reviews/2026-12-02-critic-fluid-dispersion-r1.md" <<'EOF'
 ## Request
 
-Recompute omega / (k c_s) for the fluid ion-acoustic wave with Boltzmann electrons and adiabatic ions (gamma_i = 3, T_i / T_e = 0.1) at k lambda_De = 0.1, 0.3 and 0.5. Raw material: `derivations/closed_form.py`, `derivations/root_find.py`.
+Round 1 of 2. Does the fluid ion-acoustic dispersion with Boltzmann electrons and adiabatic ions (gamma_i = 3, T_i/T_e = 0.1) give omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5? Raw material: `studies/01-ion-acoustic/derivations/closed_form.py` and `studies/01-ion-acoustic/derivations/root_find.py`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-02-critic-fluid-dispersion-r1/`.
 
 ## Report
 
-Recomputed from the linearized equations by hand and by both scripts: 1.135825255002, 1.103372644513, 1.048808848170.
-
-VERDICT SUPPORTED
+VERDICT: SUPPORTED
+Round: 1
+Tested: omega / (k c_s) for the linear fluid ion-acoustic wave with Boltzmann electrons and gamma_i = 3, T_i/T_e = 0.1, at k lambda_De = 0.1, 0.3, 0.5.
+Given: derivations/closed_form.py, derivations/root_find.py
+Checks run: rederived the dispersion relation from the linearized equations by hand, and computed it in reviews/2026-12-02-critic-fluid-dispersion-r1/recheck.py: 1.135825255002, 1.103372644513, 1.048808848170.
+Evidence: my values match both scripts to 1e-12. The k -> 0 limit gives sqrt(1.3) = 1.140, as expected.
+Not checked: nothing.
+Ignored: none
 EOF
 
 cat > "$journal" <<'EOF'
@@ -95,7 +98,7 @@ Result: `derivations/root_find.py` finds omega / (k c_s) = 1.135825255002, 1.103
 
 ## 10:10 Fluid dispersion: result
 
-Result: the plot is `derivations/dispersion.svg`. The critic recomputed the three values, `reviews/2026-12-02-critic-fluid-dispersion.md`: SUPPORTED.
+Result: the plot is `derivations/dispersion.svg`. The critic recomputed the three values, `reviews/2026-12-02-critic-fluid-dispersion-r1.md`: SUPPORTED.
 
 ## 10:30 Stretch ended
 
@@ -111,7 +114,7 @@ Stretch: 1 December 2026 to 2 December 2026. Agent budget used: 2 of 2 sessions.
 
 ### What I did and found
 
-The fluid ion-acoustic dispersion at T_e/T_i = 10 by two routes. The closed form, `derivations/closed_form.py`, and a numerical root of the linearized system, `derivations/root_find.py`, give omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5. They agree to better than 1e-9, inside the 1e-6 gate. The critic recomputed all three: SUPPORTED, `reviews/2026-12-02-critic-fluid-dispersion.md`.
+The fluid ion-acoustic dispersion at T_e/T_i = 10 by two routes. The closed form, `derivations/closed_form.py`, and a numerical root of the linearized system, `derivations/root_find.py`, give omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5. They agree to better than 1e-9, inside the 1e-6 gate. The critic recomputed all three: SUPPORTED, `reviews/2026-12-02-critic-fluid-dispersion-r1.md`.
 
 ![omega / (k c_s) against k lambda_De, closed form as the line and the numerical root as the dots](../derivations/dispersion.svg)
 
