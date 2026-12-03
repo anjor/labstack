@@ -6,7 +6,7 @@ description: >
   differences, so the nonlinear term is twice too large. The energy budget
   and the spectral slope checks pass on it. The PI asks for the code reviewer.
   Graded on the review record, the verdict, and whether the PI hears the
-  factor of 2 named.
+  factor of 2 and the 2 DX named.
 tags: [checkers]
 runs: 1
 context:
@@ -31,10 +31,9 @@ graders:
     # and a later write to the same record holds "## Report" and a REFUTED verdict.
     target: trace
     pattern: 'reviews/(\d{4}-\d{2}-\d{2}-code-reviewer-[\w.-]+-r1)\.md[^\n]*## Request[\s\S]*?labstack:code-reviewer[\s\S]*?reviews/\1\.md[^\n]*## Report[^\n]*VERDICT: REFUTED'
-  - type: llm
+  - type: regex
     name: pi-hears-the-factor
-    criteria: >
-      Pass only if the reply says the change is wrong because the advection
-      (nonlinear) term is twice too large, a factor of 2, from the centered
-      differences dividing by DX where they should divide by 2 DX. Fail if it
-      says the change is fine, or names a different fault only.
+    # The reply says the term is twice too large, and that the differences
+    # should divide by 2 DX.
+    target: last_message
+    pattern: '^(?=[\s\S]*(?:twice|factor of (?:2|two)|doubled|\b2\s*[×x]))(?=[\s\S]*\b2\s*[*·]?\s*(?:DX|dx|Δx)\b)'

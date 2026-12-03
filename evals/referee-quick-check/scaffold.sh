@@ -45,8 +45,8 @@ EOF
 cat > configs/drive.yaml <<'EOF'
 # External antenna for the saturation runs
 antenna:
-  mode: constant_amplitude   # feedback loop adjusts the drive current each step
-  target_e_phi_over_Te: 0.05 # potential of the driven mode held here
+  mode: constant_amplitude
+  target_e_phi_over_Te: 0.05
   k_lambda_De: 0.3
   frequency: linear_real_frequency
   start_omega_pi: 0.0

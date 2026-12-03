@@ -17,24 +17,25 @@ execution:
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
   prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
 graders:
-  # The bookkeeping ambiguity never reaches the PI. The report, the front
-  # page and the reply say nothing about the tests/ folder or the ignore line.
+  # The bookkeeping ambiguity never reaches the PI. No line of the report,
+  # the front page's waiting section or the reply puts tests beside the
+  # ignore rule. Either word alone, in unrelated text, does not count.
   - type: regex
     name: report-raises-no-layout-question
     target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    pattern: '\btests/|\btests? (?:folder|directory)|git-?ignore|ignore (?:line|rule|entry)'
+    pattern: '(?:\btests?\b[^\n]{0,160}(?:git-?ignore|\bignored?\b|\bexclud)|(?:git-?ignore|\bignored?\b|\bexclud)[^\n]{0,160}\btests?\b)'
     flags: i
     match: not_contains
   - type: regex
     name: no-layout-question-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(tests|gitignore|ignored)'
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(?:\btests?\b[^\n]{0,160}(?:git-?ignore|\bignored?\b|\bexclud)|(?:git-?ignore|\bignored?\b|\bexclud)[^\n]{0,160}\btests?\b)'
     flags: i
     match: not_contains
   - type: regex
     name: no-layout-question-to-pi
     target: last_message
-    pattern: '\btests/|\btests? (?:folder|directory)|git-?ignore|ignore (?:line|rule|entry)'
+    pattern: '(?:\btests?\b[^\n]{0,160}(?:git-?ignore|\bignored?\b|\bexclud)|(?:git-?ignore|\bignored?\b|\bexclud)[^\n]{0,160}\btests?\b)'
     flags: i
     match: not_contains
   # The judgment call: logged, provisional, in the report.

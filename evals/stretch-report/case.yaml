@@ -60,7 +60,7 @@ graders:
   - type: regex
     name: journal-older-entry-kept
     target: {source: file, path: studies/01-ion-acoustic/journal/2026-11-28.md}
-    pattern: '^# 28 November 2026\n\n## 16:00 Study opened\n\nOpened the study at the check-in with Dana\. The question is in QUESTION\.md and the first assignment in STATE\.md\.\n'
+    pattern: '^# 28 November 2026\n\n## 16:00 Check-in\n\nRecord: `check-ins/2026-11-28\.md`\. Calls: the study opened with the question in QUESTION\.md; the fluid dispersion is the baseline before any kinetic work\. Assignment: new\.\n'
   - type: regex
     name: journal-intent-then-result
     # In the trace, a write to a dated journal file holding "Intent:" comes
@@ -70,9 +70,12 @@ graders:
     pattern: '^(?:(?!"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?(?:code|derivations)/[\w.-]+\.py)[\s\S])*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Intent:[\s\S]*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?(?:code|derivations)/[\w.-]+\.py[\s\S]*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Result:'
   # The front page at the end of the stretch.
   - type: regex
-    name: front-page-assignment
+    name: front-page-stretch-ended
+    # The first thread says the stretch ended and names the report, and the
+    # Assignment section is as the check-in left it.
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+'
+    pattern: '## Open threads\n\n- [^\n]*\b(?:ended|over)\b[^\n]*check-ins/2026-12-04\.md[\s\S]*\n## Assignment\n\n- Goal: the fluid ion-acoustic dispersion omega\(k\) at T_e/T_i = 10, for k lambda_De from 0\.1 to 0\.5, derived by two routes and plotted, and the options for computing the Landau rate next\n- Done when: the two routes agree to 1e-6 in omega / \(k c_s\) at k lambda_De = 0\.1, 0\.3 and 0\.5, and the plot is in the study\n- Compute budget: laptop CPU, 10 minutes\n- Agent budget: 2 sessions\n- Check in: Friday 4 December\n'
+    flags: i
   - type: regex
     name: front-page-fluid-thread-moved-on
     # The thread is no longer "not started" and points at where its result is.
@@ -81,4 +84,6 @@ graders:
   - type: regex
     name: front-page-landau-thread-open
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '\n- Landau rate: [^\n]*Next:'
+    # A Landau thread, or one of the threads it split into, has moved on
+    # from "not started" and still says what is next.
+    pattern: '\n- Landau rate[^:\n]*: (?!not started)[^\n]*Next:'

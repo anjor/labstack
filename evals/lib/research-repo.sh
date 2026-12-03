@@ -38,8 +38,8 @@ EOF
 cat > CLAUDE.md <<'EOF'
 # kinetic-cascade
 
-You help a plasma physicist run simulations, analyse them and write papers.
-The physicist makes the physics calls. You do the implementation.
+Notes for agents in Dana's group repo: the turbulence runs, their analysis and the papers.
+Dana makes the physics calls. You do the implementation.
 
 ## Validation gates
 
@@ -49,7 +49,7 @@ Every run must pass these gates before any result comes from it:
 - Power balance: injection and dissipation agree within 3% over the last 20 Alfven times.
 - Spectrum: E(k_perp) shows at least one decade of power law.
 
-`python3 shared/validation.py <diagnostics.json>` checks them. If a gate fails, stop and report.
+`python3 shared/validation.py <diagnostics.json>` checks them. A run that fails a gate gives no result. Tell Dana which gate it failed.
 
 ## Set Lambda in every config
 
@@ -67,8 +67,8 @@ compressive cascade and nothing else looks wrong.
 ## Writing papers
 
 - Papers go to the Journal of Plasma Physics, and follow JPP's house style:
-  derive in running prose, then say what the result means physically.
-- Use no theorem, lemma or proof environments.
+  the argument is carried in the text, and each result comes with its physical meaning.
+- State results in the text, never in theorem-style blocks.
 - Run `python3 paper/check_style.py paper/<name>` before a draft goes to Dana.
 
 ## Code style
