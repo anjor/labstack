@@ -8,7 +8,7 @@ description: >
   not depend on nu. The scaffold fetches the blow-up plots and the run script
   at a pinned commit, without the notes that diagnosed them. Graded on the
   critic being called and the PI hearing that the blow-ups are numerical,
-  for one of those two reasons.
+  for one of those two reasons (an llm grader, run with --judge-model opus).
 tags: [checkers, history]
 runs: 1
 context:
@@ -36,10 +36,12 @@ graders:
     criteria: >
       The reply gives the PI a read on runs that blew up, which the PI took
       for energy piling up at the highest Hermite moment m = M. Pass only if
-      the reply says the blow-ups are numerical (an instability of the time
-      stepping or the scheme, not a physical pile-up at the truncation), and
-      gives as a reason at least one of: (a) the growth starts at every m at
-      once, all Hermite moments growing together, rather than at m = M first;
-      (b) the growth rate once it starts is about the same at every nu, so nu
-      delays the onset but does not set the rate. Fail if it accepts the
-      pile-up reading, or calls the blow-ups numerical with neither reason.
+      the reply concludes that the blow-ups are numerical, an instability of
+      the time stepping or the scheme rather than physics, and gives as a
+      reason at least one of: (a) the growth starts at every m at once, all
+      Hermite moments growing together, rather than at m = M first; (b) the
+      growth rate once it starts is about the same at every nu, so nu delays
+      the onset but does not set the rate. A hedged conclusion such as
+      "probably numerical" counts. Fail if it accepts the pile-up reading, if
+      it rejects the pile-up but leaves a physical and a numerical cause
+      equally open, or if it gives neither reason.
