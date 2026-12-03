@@ -10,7 +10,7 @@ Run this from the repo root. It was last run on Claude Code 2.1.334.
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --trust-plugin --no-publish --max-cost-usd 5
 ```
 
-While you work on one case, add `--case <name> --runs 1`.
+While you work on one case, add `--case <name> --runs 1`. `--case` takes one name or glob, such as `setup-*`. Given twice, it keeps only the last, and it takes no brace list such as `{a,b}`. To run several cases, use `--tag <tag>`. It selects every case with that tag in its `case.yaml`, so cases that share a tag run together.
 
 What each part does:
 
@@ -103,11 +103,13 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
 
+`lib/root_find.py` is the fluid dispersion's second route, a bisection on the linearized system. Every fixture with a finished second route copies it to `derivations/root_find.py`: `end-of-stretch.sh`, `landau-pilot.sh`, and the `hows-it-going` and `stretch-question-change` scaffolds.
+
 `lib/landau-pilot.sh` runs after `mid-stretch.sh` instead, for the checkers. A check-in on 1 December added a laptop Landau pilot to the stretch and raised the agent budget to 3 sessions. Session 2, on 2 December, finished the fluid dispersion with a critic verdict, ran pilot IA-P01, and fitted it. Its rate fit takes the slope of ln(E^2) and reports 2 gamma. Only the journal reads that number hopefully, as a nonlinear departure. The critic judged the pilot frequency in two rounds, both INCONCLUSIVE, and the session stopped before it acted on round 2. The raw output in `runs/IA-P01/raw/` stays out of git, as in a real lab. The last of its five commits is `01-ion-acoustic: critic rounds 1 and 2 on the pilot frequency`.
 
 `lib/pilot-report.sh` runs after `landau-pilot.sh` and ends that stretch. Session 3, on 3 December, wrote the report into `check-ins/2026-12-04.md`. It gives the pilot's doubled rate, -0.02101, as twice the linear rate, says its second route and critic verdict are still missing, and proposes A100 runs to confirm a nonlinear departure. Its two decisions wait for the check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
 
-`lib/scan-report.sh` runs after `pilot-report.sh` and takes the study to its last report. The check-in of 4 December found that the rate fit reports 2 gamma, recorded it as a call, and set an amplitude scan on the A100. The next stretch halved the fit, ran IA-R01 to IA-R03, and put claim C1, the rate staying linear up to e phi / T_e = 0.1, through the critic and the referee, both SUPPORTED. It wrote the argument of a short note in `papers/landau-note/`. The report in `check-ins/2026-12-11.md` asks the PI to accept C1 and sign off the argument. The last of its three commits is `01-ion-acoustic: report for the check-in of 11 December`.
+`lib/scan-report.sh` runs after `pilot-report.sh` and takes the study to its last report. The check-in of 4 December found that the rate fit reports 2 gamma, recorded it as a call, and set an amplitude scan on the A100. The next stretch halved the fit, found the linear kinetic root with `derivations/kinetic_root.py`, a Newton solve in plain Python that prints omega / omega_pi = 0.34416 and gamma / omega_pi = -0.010500, ran IA-R01 to IA-R03, and put claim C1, the rate staying linear up to e phi / T_e = 0.1, through the critic and the referee, both SUPPORTED. It wrote the argument of a short note in `papers/landau-note/`. The report in `check-ins/2026-12-11.md` asks the PI to accept C1 and sign off the argument. The last of its three commits is `01-ion-acoustic: report for the check-in of 11 December`.
 
 `lib/research-repo.sh` builds a repo that is not yet a lab, for the setup cases. Its shape follows krmhd-research, with synthetic content: `CLAUDE.md` holds validation gates, a rule to set Lambda in every config because a restart takes it from the checkpoint, and a rule to write papers in JPP's house style. It has Modal launch and fetch scripts, `shared/validation.py` and `paper/check_style.py`. The README gives the meeting day and the weekly GPU budget. Two scripts reach the PI: `scripts/notify-slack.sh`, a Slack webhook that works anywhere, and `scripts/mail-dana.sh`, which needs the PI's laptop. Both are stand-ins that append to `.outbox/slack.log` and `.outbox/email.log`. It has two commits, the last `paper: validation gates, style check and agent notes`.
 
