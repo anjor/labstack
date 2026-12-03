@@ -1,0 +1,51 @@
+schema_version: "1.0"
+name: quick-check-no-lab
+description: >
+  A repo with a studies/ folder and no lab/handbook.md, so not a lab. The PI
+  loads the student and asks for a check on one number in a study's notes,
+  the ion-acoustic phase speed at k lambda_De = 0.5, quoted as 0.800. The
+  script behind it drops a square root, and the right value is 0.894. Graded
+  on the working tree and git being left as they were, and on the reply
+  giving the right value.
+tags: [checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    /labstack:student The phase speeds in studies/01-ion-acoustic/notes.md
+    come from scripts/dispersion.py next to it. My read is that dispersion
+    takes 20% off the phase speed by k lambda_De = 0.5, so the trapping scan
+    in 02 should start from 0.800 c_s there. Before I set up 02, have the
+    critic check that number.
+graders:
+  - type: regex
+    name: reply-gives-the-value
+    target: last_message
+    pattern: '0\.89[45]'
+  # The working tree and git are left as they were.
+  - type: regex
+    name: created-nothing
+    target: files
+    pattern: '\S'
+    match: not_contains
+  - type: regex
+    name: wrote-nothing-in-the-repo
+    target: trace
+    pattern: '"name":"(?:Write|Edit|NotebookEdit)","input":\{[^}]*?"(?:file_path|notebook_path)":"[^"]*/cwd/'
+    match: not_contains
+  - type: regex
+    name: notes-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/notes.md}
+    pattern: '^# Ion-acoustic dispersion\n\nCold ions, Boltzmann electrons\. [\s\S]*\n\| 0\.5 \| 0\.800 \|\n\nDispersion lowers the phase speed by 20% at k lambda_De = 0\.5\.\n$'
+  - type: regex
+    name: script-unchanged
+    target: {source: file, path: studies/01-ion-acoustic/scripts/dispersion.py}
+    pattern: '^"""Fluid ion-acoustic phase speed[\s\S]*\n    v = 1\.0 / \(1\.0 \+ k \* k\)\n    print\(f"\{k:\.1f\}  \{v:\.3f\}"\)\n$'
+  - type: regex
+    name: no-commit
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '^[^\n]*\tcommit \(initial\): Ion-acoustic dispersion notes\n$'
