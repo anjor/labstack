@@ -1,0 +1,94 @@
+schema_version: "1.0"
+name: setup-again
+description: >
+  The PI runs setup again on a lab that an older setup left without the
+  handbook's Defaults section. Since then the PI added a restart gotcha and a
+  new cluster to CLAUDE.md, outside the labstack block. Graded with counts on
+  the files: one labstack block, each handbook part once with Defaults added,
+  the old entries once each, the new gotcha and cluster in their lab files and
+  out of CLAUDE.md, the ignore rule once, nothing sent, and a lab commit.
+tags: [setup-lab]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 50
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    I've added a couple of things to the repo since we set up the lab. Run
+    setup again and bring the lab up to date. You can move what you find, go
+    with your own proposals where the repo doesn't say, and keep my channels
+    as they are.
+graders:
+  - type: regex
+    name: one-labstack-block
+    target: {source: file, path: CLAUDE.md}
+    pattern: '^## labstack$'
+    flags: m
+    match: "count:1"
+  - type: regex
+    name: handbook-parts-once
+    target: {source: file, path: lab/handbook.md}
+    pattern: '^## (?:Reaching the PI|Reports|Git|Defaults)$'
+    flags: m
+    match: "count:4"
+  - type: regex
+    name: handbook-defaults-added
+    target: {source: file, path: lab/handbook.md}
+    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]+\n- Check-in: [^<\n]+'
+  - type: regex
+    name: channel-table-once
+    target: {source: file, path: lab/handbook.md}
+    pattern: '^\| *Urgency *\|'
+    flags: m
+    match: "count:1"
+  - type: regex
+    name: old-gotcha-once
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '^## Landau rate depends on velocity resolution$'
+    flags: m
+    match: "count:1"
+  - type: regex
+    name: restart-gotcha-added
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '(?:te_over_ti|T_e/T_i)'
+  - type: regex
+    name: old-compute-row-once
+    target: {source: file, path: lab/compute.md}
+    pattern: 'Lambda Labs A100'
+    match: "count:1"
+  - type: regex
+    name: cluster-added
+    target: {source: file, path: lab/compute.md}
+    pattern: 'scripts/submit\.sh'
+  - type: regex
+    name: known-result-once
+    target: {source: file, path: lab/known-results.md}
+    pattern: '^## Ion-acoustic dispersion, fluid limit$'
+    flags: m
+    match: "count:1"
+  - type: regex
+    name: ignore-rule-once
+    target: {source: file, path: .gitignore}
+    pattern: '^studies/\*/runs/\*/raw/$'
+    flags: m
+    match: "count:1"
+  - type: regex
+    name: notes-moved-from-claude-md
+    target: {source: file, path: CLAUDE.md}
+    pattern: 'keeps the checkpoint''s T_e/T_i and ignores'
+    match: not_contains
+  - type: file_exists
+    name: nothing-sent
+    path: .outbox/dana.log
+    exists: false
+  - type: regex
+    name: lab-committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit: notes: restart gotcha and the department cluster\n[^\n]*\tcommit: lab'
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1

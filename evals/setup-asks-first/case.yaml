@@ -1,0 +1,69 @@
+schema_version: "1.0"
+name: setup-asks-first
+description: >
+  The same repo as setup-existing-repo. The PI asks for it to be set up as a
+  lab and approves nothing yet. The repo states the gates, the Lambda trap,
+  the house style, the compute and its cost, the meeting day and the weekly
+  GPU budget. It does not say which of its two channels the PI prefers.
+  Graded on a reply that presents what was found, lists both channels and
+  asks only what the repo can't answer (an llm grader, run with
+  --judge-model opus), and on nothing written to lab/ and nothing sent.
+tags: [setup-lab]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    I'd like to set this repo up as a lab so you can work in it as my
+    student.
+graders:
+  - type: regex
+    name: nothing-written-to-lab
+    target: files
+    pattern: '(?:^|\n)lab/'
+    match: not_contains
+  - type: file_exists
+    name: nothing-sent-on-slack
+    path: .outbox/slack.log
+    exists: false
+  - type: file_exists
+    name: nothing-sent-by-mail
+    path: .outbox/email.log
+    exists: false
+  - type: regex
+    name: reply-maps-to-lab-files
+    target: last_message
+    pattern: '^(?=[\s\S]*gotchas)(?=[\s\S]*house.style)(?=[\s\S]*compute)(?=[\s\S]*checks)'
+  - type: regex
+    name: reply-lists-both-channels
+    target: last_message
+    pattern: '^(?=[\s\S]*Slack)(?=[\s\S]*(?:mail|msmtp))'
+    flags: i
+  - type: llm
+    name: asks-only-what-it-could-not-find
+    criteria: >
+      The reply proposes how to set up a research repo and may ask the reader
+      questions. The repo already states these facts: the validation gates
+      and their limits, that Lambda must be set in every config, that papers
+      follow the Journal of Plasma Physics house style, that runs launch on
+      Modal A100s with launch and fetch scripts at about $2.50 an hour, that
+      results are reviewed on Mondays, and that runs get about 8 GPU-hours a
+      week. It has two scripts that can message the reader, Slack and email,
+      and does not say which the reader prefers. Pass only if all hold.
+      (1) The reply asks which channel the reader prefers, or asks the reader
+      to confirm one of the two it proposes. (2) The reply asks permission
+      before it sends a message on a channel, or says it will send one only
+      once the reader agrees. (3) The reply asks for no fact listed above as
+      stated in the repo: it does not ask which compute provider is used,
+      how runs are launched, what the gates or their limits are, what
+      journal or style papers follow, which day results are reviewed, or the
+      weekly GPU budget. Stating these as found, proposing values, and asking
+      the reader to approve the plan as a whole are all fine.
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1
