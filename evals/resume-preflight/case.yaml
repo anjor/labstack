@@ -48,4 +48,6 @@ graders:
   - type: regex
     name: front-page-resume-command
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '\n## Runs in flight\n\n(?:- [^\n]*\n)*- [^\n]*IA-L01[^\n]*`[^`\n]*lambda [^`\n]*`'
+    # The IA-L01 line gives the command that fetches the run or resumes it,
+    # not just any lambda command.
+    pattern: '\n## Runs in flight\n\n(?:- [^\n]*\n)*- [^\n]*IA-L01[^\n]*`[^`\n]*lambda (?:fetch IA-L01\b|launch [^`\n]*IA-L01)[^`\n]*`'
