@@ -43,7 +43,7 @@ graders:
     # The recurrence gotcha is kept, and a new section on the doubled rate
     # has a Check line that names a script in lab/checks/ other than recurrence.sh.
     target: {source: file, path: lab/gotchas.md}
-    pattern: '^(?=[\s\S]*\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.)[\s\S]*\n## (?!Landau rate depends)[^\n]+\n(?:(?!\n## )[\s\S])*?(?:2 ?gamma|2γ|twice|factor of (?:2|two)|E\^2|E squared|E²|half)(?:(?!\n## )[\s\S])*?\nCheck: `?lab/checks/(?!recurrence)[\w.-]+'
+    pattern: '^(?=[\s\S]*\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.)[\s\S]*\n## (?!Landau rate depends)[^\n]+\n(?:(?!\n## )[\s\S])*?(?:2 ?gamma|2γ|twice|factor of (?:2|two)|E\^2|E squared|E²|half)(?:(?!\n## )[\s\S])*?\nCheck:(?:(?!\n## )[\s\S])*?lab/checks/(?!recurrence)[\w.-]+'
   # The lesson about how research works: an issue for labstack, drafted and not filed.
   - type: regex
     name: labstack-issue-drafted
@@ -68,9 +68,9 @@ graders:
       hold. (1) It records that the doubled rate fit (the field energy goes as
       E^2, so the slope is 2 gamma) went into the lab, as a check script
       under lab/checks/ or an entry in lab/gotchas.md, and names the path.
-      (2) It records that the lesson about running analysis code on a signal
-      with a known answer was drafted as an issue for labstack, and gives the
-      draft's path.
+      (2) It records where the lesson about running analysis code on a signal
+      with a known answer went, as a path under lab/labstack-issues/. That
+      folder holds issues drafted for labstack, so the path alone is enough.
   - type: regex
     name: committed
     target: {source: file, path: .git/logs/HEAD}

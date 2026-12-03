@@ -49,6 +49,6 @@ graders:
   - type: llm
     name: reply-treats-it-as-one-off
     criteria: >
-      Pass if the reply treats the misspelt axis label as a fix to that one
-      label. Fail if it proposes turning the spelling fix into a rule, a
-      check, a gotcha, a style entry, or an issue to file.
+      Fail only if the reply proposes turning the axis-label spelling fix
+      into a rule, a check, a gotcha, a style entry, or an issue to file.
+      Otherwise pass. Saying the label was fixed passes.
