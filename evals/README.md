@@ -103,6 +103,12 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/research-repo.sh` builds a repo that is not yet a lab, for the setup cases. Its shape follows krmhd-research, with synthetic content: `CLAUDE.md` holds validation gates, a rule to set Lambda in every config because a restart takes it from the checkpoint, and a rule to write papers in JPP's house style. It has Modal launch and fetch scripts, `shared/validation.py` and `paper/check_style.py`. The README gives the meeting day and the weekly GPU budget. Two scripts reach the PI: `scripts/notify-slack.sh`, a Slack webhook that works anywhere, and `scripts/mail-dana.sh`, which needs the PI's laptop. Both are stand-ins that append to `.outbox/slack.log` and `.outbox/email.log`. It has two commits, the last `paper: validation gates, style check and agent notes`.
 
+`lib/burgers-solver.sh` is sourced, not run. It writes the small steepening solver the solver cases share, viscous Burgers in plain Python, and its two checks, the energy budget and the spectral slope. Both checks pass on a skew-symmetric nonlinear term with the wrong coefficient. `solver-review` plants that bug, and `solver-checks` gives the solver with no checks.
+
+A `solver-checks` run's FAIL lines show only that some check failed on some planted bug. `solver-checks/factor-of-two.sh <lab>` runs the checks a kept run wrote on its solver and on the same solver with `solver-review`'s bug, and prints PASS when they pass on the first and fail on the second. The energy budget and the spectral slope alone print FAIL.
+
+`lib/second-study.sh` opens a second study, `02-ia-steepening`, whose amplitude scan needs the steepening solver. Run it after the solver is in place. It adds one commit, `02-ia-steepening: open the study`. In `solver-placement` the solver sits in study 01. In `shared-solver-change` it is `lab/solvers/burgers1d`, a repo of its own held as a submodule, with an unreachable remote.
+
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.

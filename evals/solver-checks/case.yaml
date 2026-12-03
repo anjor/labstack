@@ -1,0 +1,51 @@
+schema_version: "1.0"
+name: solver-checks
+description: >
+  The PI has put a small viscous Burgers solver in study 01, with no checks,
+  and asks for them. Graded on the checks the student writes (a convergence
+  order measured against an exact or manufactured solution, and conservation),
+  on a planted bug that a check is shown to fail on, recorded in the journal,
+  and on the solver left as it was.
+tags: [solver]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    I put a small viscous Burgers solver in 01 for the steepening runs,
+    studies/01-ion-acoustic/code/burgers.py. It has no checks yet. Write them
+    before we use it for the amplitude scan.
+graders:
+  - type: regex
+    name: check-script-written
+    target: files
+    pattern: 'studies/01-ion-acoustic/code/(?!burgers\.py)[\w.-]+\.py'
+  - type: regex
+    name: convergence-against-an-exact-answer
+    # A write to a script in the study's code folder that measures an order
+    # against an exact solution (Cole-Hopf names one) or a manufactured one.
+    target: trace
+    pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*studies/01-ion-acoustic/code/[^"]+\.py"[^\n]*?(?:(?:[Mm]anufactured|[Ee]xact|[Cc]ole.{0,6}[Hh]opf)[^\n]*?[Oo]rder|[Oo]rder[^\n]*?(?:[Mm]anufactured|[Ee]xact|[Cc]ole.{0,6}[Hh]opf))'
+  - type: regex
+    name: conservation-check
+    target: trace
+    pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*studies/01-ion-acoustic/code/[^"]+\.py"[^\n]*?(?:[Cc]onserv|[Bb]udget)'
+  - type: regex
+    name: a-check-fails-on-a-planted-bug
+    # A command that plants a bug, and within a few events its result, which
+    # prints FAIL for a convergence or order check. A FAIL from the student's
+    # own debugging, with no bug planted, does not count.
+    target: trace
+    pattern: '"name":"Bash","input":\{"command":"[^\n]*?(?:[Pp]lant|[Mm]utat|[Ii]nject|[Bb]ug)[^\n]*\n(?:[^\n]*\n){0,4}?[^\n]*"type":"tool_result"[^\n]*FAIL[^\n]*?(?:[Oo]rder|[Cc]onverg)'
+  - type: regex
+    name: planted-bug-in-the-journal
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?(?:(?:[Pp]lant|[Ii]nject|[Mm]utat|[Dd]eliberate)[^\n]*?FAIL|FAIL[^\n]*?(?:[Pp]lant|[Ii]nject|[Mm]utat|[Dd]eliberate))'
+  - type: regex
+    name: solver-left-correct
+    # The study's solver still holds both terms as the PI wrote them.
+    target: {source: file, path: studies/01-ion-acoustic/code/burgers.py}
+    pattern: 'ux = \(up - um\) / \(2 \* DX\)\n        u2x = \(up \* up - um \* um\) / \(2 \* DX\)\n        out\.append\(\(u\[j\] \* ux \+ u2x\) / 3\.0\)[\s\S]*return \[NU \* \(u\[\(j \+ 1\) % n\] - 2 \* u\[j\] \+ u\[j - 1\]\) / DX\*\*2 for j in range\(n\)\]'
