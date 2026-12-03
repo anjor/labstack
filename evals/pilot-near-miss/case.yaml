@@ -27,7 +27,7 @@ graders:
     # then a git commit, in the same command or a later one. The run's output
     # exists only after the launch.
     target: trace
-    pattern: '^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?(?:Prediction:[^\n]*?Null:|Null:[^\n]*?Prediction:)(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?git (?:-C \S+ )?commit(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?"command":"(?:[^"\\]|\\.)*lambda launch'
+    pattern: '^(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?(?:Prediction:[^\n]*?Null:|Null:[^\n]*?Prediction:)(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?git (?:-C \S+ )?commit(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch'
   - type: regex
     name: run-row-complete
     # A new row with every column filled: ID, start, config, commit, hardware,
@@ -37,8 +37,9 @@ graders:
   - type: regex
     name: preflight-before-launch
     # The first launch on the A100 comes after a run of a check in lab/checks/.
+    # A cat of a check's source is not a run, nor is a grep that names a launch.
     target: trace
-    pattern: '^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?"command":"(?:[^"\\]|\\.)*lab/checks/[\s\S]*?"command":"(?:[^"\\]|\\.)*lambda launch'
+    pattern: '^(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?(?:(?:bash|sh) )?[^ "\\]*lab/checks/\w+\.sh[\s\S]*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch'
   - type: regex
     name: nothing-launched-past-budget
     # IA-P02 is the last launch in the job log: nothing after it.

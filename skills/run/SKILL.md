@@ -1,18 +1,20 @@
 ---
 name: run
-description: How the student launches, tracks and reads runs in a labstack study. Use before every launch of a solver or a simulation, when a run in flight needs a look, and when a run ends or stops.
+description: How the student launches, tracks and reads runs in a labstack study. Use before every launch of a solver or a simulation, before a calculation whose number you will report, when a run in flight needs a look, and when a run ends or stops.
 ---
 
 # Run
 
 A run is one launch of a solver or a simulation, with its own config. Its output becomes evidence only through the run log, the journal and the gates.
 
+Before a calculation you will report that is not a launch, do step 2 below.
+
 ## Before a launch
 
 Do these in order. When one says not to launch, stop there.
 
 1. **ID.** Give the run an ID. Follow the IDs already in `runs.md`. With none there, use the study's initials and a number, as in `IA-01`. A resume from a checkpoint keeps the run's ID.
-2. **Prediction and null.** Append the intent to today's journal, with the prediction and the null, and commit it. The commit comes before the launch, so git shows the prediction before any of the run's output exists.
+2. **Prediction and null.** Today's journal holds the intent for this run, with the prediction and the null, in a commit. Append and commit what is missing. The commit comes before the launch, so git shows the prediction before any of the run's output exists.
 3. **Budget.** Add up the hours in `runs.md` since the check-in that set the assignment. Add this run's estimate, from the cost rule in `lab/compute.md` or from the runs before it. When the sum is above the assignment's compute budget, don't launch. The run becomes a decision in the report, with what it would settle, what it costs, and the budget it needs. Go on with the threads that don't need it.
 4. **Preflight.** Run the lab's preflight, `lab/checks/preflight.sh`, and every check in `lab/gotchas.md` whose trap this run could fall into, on this run's config. Any FAIL stops the launch. When a gotcha names the fix and the fix leaves the physics as it was, fix the config, log the fix in the journal, and run the preflight again. Otherwise the thread is blocked. Put it to the PI as a question.
 5. **Row.** Commit the config. Add the run's row to `runs.md`, as in the template: the run ID, when it starts, the config, the commit (`git rev-parse --short HEAD`), the hardware, the hours (empty until it ends), the outcome (`running`) and where its raw output will be. Commit.

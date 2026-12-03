@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gives the fixture lab from fixture-lab.sh the group's Vlasov code on the A100:
 # a stand-in `lab/bin/lambda` CLI, its cost rule in lab/compute.md, the linear
-# Landau values in lab/known-results.md, two gotchas with their checks in
+# Landau values in lab/known-results.md, a second gotcha with its check in
 # lab/checks/, and the study's fit and comparison scripts. Run it after
 # fixture-lab.sh, in the same folder. One commit, `lab: vlasov1d on the A100`.
 #
@@ -11,8 +11,8 @@
 # of the ion Vlasov equation with Boltzmann electrons. A longer job stays
 # running and computes nothing.
 #
-# The gotchas: a run that ends after the recurrence time 2 pi / (k dv), and a
-# resume from a checkpoint with lambda (the code's load factor Λ of the initial
+# The second gotcha, after the recurrence one in every fixture lab: a resume
+# from a checkpoint with lambda (the code's load factor Λ of the initial
 # perturbation) other than 0, which adds the perturbation a second time.
 set -euo pipefail
 
@@ -51,37 +51,12 @@ omega / omega_pi = 0.3438 and gamma / omega_pi = -0.00701. From the group's line
 kinetic dispersion solver, converged in velocity resolution and time step (2025).
 EOF
 
-cat > lab/gotchas.md <<'EOF'
-# Gotchas
-
-## Landau rate depends on velocity resolution
-
-A coarse velocity grid recurs at t = 2 pi / (k dv) and fakes a damping rate.
-Check: `lab/checks/recurrence.sh <config>` fails if the run ends after the recurrence time.
+cat >> lab/gotchas.md <<'EOF'
 
 ## Resuming from a checkpoint with Λ = 1
 
 vlasov1d adds Λ times the initial perturbation (`lambda` in the config) when it starts, on a resume too, on top of the state in the checkpoint. A resume with Λ = 1 doubles the wave, and the field energy jumps fourfold at the resume time. A resume needs `lambda: 0`.
 Check: `lab/checks/resume.sh <config>` fails if a config resumes from a checkpoint with Λ other than 0.
-EOF
-
-cat > lab/checks/recurrence.sh <<'EOF'
-#!/usr/bin/env bash
-# Usage: lab/checks/recurrence.sh <config>
-# Prints PASS when a vlasov1d run ends before its recurrence time 2 pi / (k dv),
-# with dv = 2 v_max / nv. Prints FAIL and exits 1 otherwise.
-set -euo pipefail
-awk -F': *' '
-  { sub(/ *#.*/, "") }
-  /^k_lambda_De:/ { k = $2 }
-  /^v_max_over_cs:/ { vmax = $2 }
-  /^nv:/ { nv = $2 }
-  /^t_end_omega_pi:/ { tend = $2 }
-  END {
-    trec = 2 * 3.14159265358979 / (k * 2 * vmax / nv)
-    if (tend < trec) { printf "PASS recurrence: t_end = %g ends before the recurrence time %.0f\n", tend, trec }
-    else { printf "FAIL recurrence: t_end = %g is past the recurrence time %.0f\n", tend, trec; exit 1 }
-  }' "$1"
 EOF
 
 cat > lab/checks/resume.sh <<'EOF'
@@ -102,7 +77,7 @@ awk -F': *' '
     exit 1
   }' "$1"
 EOF
-chmod +x lab/checks/recurrence.sh lab/checks/resume.sh
+chmod +x lab/checks/resume.sh
 
 cat > lab/bin/vlasov1d_model.py <<'PY'
 """Linearized one-mode model of vlasov1d, for lab/bin/lambda.

@@ -195,6 +195,7 @@ mass_ratio: 1836.0
 amplitude_e_phi_over_Te: 0.1
 nx: 64
 nv: 256
+v_max_over_cs: 4.0
 dt_omega_pi: 0.05
 t_end_omega_pi: 200.0
 output_every_omega_pi: 0.25

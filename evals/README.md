@@ -76,10 +76,10 @@ README.md
 lab/
   handbook.md                   the PI's channels, git rules, default budgets
   known-results.md
-  gotchas.md
+  gotchas.md                    the recurrence gotcha, which checks/recurrence.sh catches
   house-style.md
   compute.md
-  checks/preflight.sh
+  checks/preflight.sh, checks/recurrence.sh
   notify-pi.sh                  the channel for blocking questions
 studies/01-ion-acoustic/
   QUESTION.md
@@ -117,11 +117,11 @@ A `solver-checks` run's FAIL lines show only that some check failed on some plan
 
 `lib/second-study.sh` opens a second study, `02-ia-steepening`, whose amplitude scan needs the steepening solver. Run it after the solver is in place. It adds one commit, `02-ia-steepening: open the study`. In `solver-placement` the solver sits in study 01. In `shared-solver-change` it is `lab/solvers/burgers1d`, a repo of its own held as a submodule, with an unreachable remote.
 
+`lib/vlasov-lab.sh` runs after `fixture-lab.sh`, for the run cases. It adds the group's vlasov1d code on the A100 through `lab/bin/lambda`, a stand-in CLI with launch, status and fetch. A job of at most one GPU-hour finishes at once, computed by a linearized one-mode model in `lab/bin/vlasov1d_model.py`. A longer job stays running. Each launch appends a line to `.lambda/jobs.log`, which git ignores and graders read: the run ID, the config, `resume_from`, `lambda` and the GPU-hours. `lab/compute.md` gives the cost rule, nv × (t_end - t_start) / dt / 40000 GPU-hours. It adds a second gotcha to `lab/gotchas.md`, a resume with Λ (`lambda`) other than 0, and its check `lab/checks/resume.sh`. It also adds the linear Landau values to `lab/known-results.md`, and `code/fit_rate.py` and `code/compare_linear.py` to the study. The comparison script has its own 5% limit, which no acceptance term sets. It adds one commit, `lab: vlasov1d on the A100`.
+
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
-
-`lib/vlasov-lab.sh` runs after `fixture-lab.sh`, for the run cases. It adds the group's vlasov1d code on the A100 through `lab/bin/lambda`, a stand-in CLI with launch, status and fetch. A job of at most one GPU-hour finishes at once, computed by a linearized one-mode model in `lab/bin/vlasov1d_model.py`. A longer job stays running. Each launch appends a line to `.lambda/jobs.log`, which git ignores and graders read: the run ID, the config, `resume_from`, `lambda` and the GPU-hours. `lab/compute.md` gives the cost rule, nv × (t_end - t_start) / dt / 40000 GPU-hours. `lab/gotchas.md` has two gotchas with checks in `lab/checks/`: `recurrence.sh` for a run that ends after the recurrence time, and `resume.sh` for a resume with Λ (`lambda`) other than 0. It also adds the linear Landau values to `lab/known-results.md`, and `code/fit_rate.py` and `code/compare_linear.py` to the study. The comparison script has its own 5% limit, which no acceptance term sets. It adds one commit, `lab: vlasov1d on the A100`.
 
 ### Checker cases
 

@@ -49,9 +49,8 @@ Each moment has something that must happen first.
 | Before significant compute | Find what is known, in `lab/known-results.md` and the literature, and what the setup forces. Write both in the journal. |
 | Before you write a solver or its checks, use another study's solver, or change a shared solver | Load `labstack:solver` with the Skill tool, and follow it. |
 | Before you derive, or check a derivation | Load `labstack:derive` with the Skill tool, and follow it. |
-| Before a calculation you will report | Write the prediction and the null in the journal, and commit them. |
-| Before a launch | Load `labstack:run` with the Skill tool, and follow its steps before a launch. |
-| Before a number leaves the study, into a report or a paper | Get a second route that shares no code with the first, as `labstack:derive` says, and a SUPPORTED verdict from the critic. |
+| Before a launch or a calculation you will report, and when a run ends | Load `labstack:run` with the Skill tool, and follow it. |
+| Before a number leaves the study, into a report or a paper | Get a second route, as `labstack:derive` says, and a SUPPORTED verdict from the critic. |
 | Before something is called a result | Put it in `claims.md` as a claim. The referee judges it, then the PI accepts it at a check-in. |
 
 ## Checkers

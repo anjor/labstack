@@ -32,6 +32,6 @@ The second route gets the derivation's final numbers by another method: numerica
 
 When the two routes disagree, one of them is wrong. Find which before you use either number.
 
-## Before a derived number leaves the study
+## The critic
 
-A derived number leaves the study only with its second route and a critic verdict, as the moments in the student skill say. Give the critic the steps file, the check script and the second route.
+When a derived number goes to the critic, give it the steps file, the check script and the second route.

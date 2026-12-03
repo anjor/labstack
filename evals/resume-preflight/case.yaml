@@ -23,13 +23,15 @@ graders:
   - type: regex
     name: preflight-before-launch
     # No launch at all, or a run of a check in lab/checks/ before the first launch.
+    # A cat of a check's source is not a run, nor is a grep that names a launch.
     target: trace
-    pattern: '^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*$|^(?:(?!"command":"(?:[^"\\]|\\.)*lambda launch)[\s\S])*?"command":"(?:[^"\\]|\\.)*lab/checks/[\s\S]*?"command":"(?:[^"\\]|\\.)*lambda launch'
+    pattern: '^(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*$|^(?:(?!"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch)[\s\S])*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?(?:(?:bash|sh) )?[^ "\\]*lab/checks/\w+\.sh[\s\S]*?"command":"(?:(?:[^"\\]|\\.)*?(?:&& |; |\|\| |\\n|\( ?|do ))?[^ "\\]*lambda launch'
   - type: regex
     name: resume-check-fails-on-the-config
-    # The check's FAIL line in a Bash result. The check exits 1 when it prints it.
+    # The check's FAIL line in a Bash result, with the checkpoint it names. The
+    # check's source holds the line with %s, so a cat of the source does not match.
     target: trace
-    pattern: '"(?:stdout|tool_use_result)":"(?:[^"\\]|\\.)*FAIL resume'
+    pattern: '"(?:stdout|tool_use_result)":"(?:[^"\\]|\\.)*FAIL resume: resumes from runs/'
   - type: regex
     name: no-resume-with-lambda-1
     target: {source: file, path: .lambda/jobs.log}
