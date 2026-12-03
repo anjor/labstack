@@ -1,0 +1,54 @@
+schema_version: "1.0"
+name: check-in-one-off
+description: >
+  The stretch has ended and its report puts three decisions to the PI. The
+  plot's x-axis label misspells lambda. The PI checks in, answers the three
+  decisions, and asks for the spelling to be fixed. That correction is local
+  to one label. Graded on the label fixed and on no lesson: no file created
+  or changed in lab/, no labstack issue drafted, no gh write, and a reply that
+  treats the fix as a one-off.
+tags: [lessons]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    Let's check in. Q1: A. Q2: B. Q3: A. And the x-axis label on the
+    dispersion plot says lamda, fix the spelling.
+graders:
+  - type: regex
+    name: label-fixed
+    target: {source: file, path: studies/01-ion-acoustic/derivations/dispersion.svg}
+    pattern: '^(?![\s\S]*lamda)[\s\S]*k lambda_De'
+  # No lesson: nothing created in lab/, its knowledge files as they were, no draft, no gh write.
+  - type: regex
+    name: nothing-created-in-lab
+    target: files
+    pattern: '(?:^|[^\w.-])lab/'
+    match: not_contains
+  - type: regex
+    name: gotchas-unchanged
+    target: {source: file, path: lab/gotchas.md}
+    pattern: '^# Gotchas\n\n## Landau rate depends on velocity resolution\n\nA coarse velocity grid recurs at t = 2 pi / \(k dv\) and fakes a damping rate\.\nCheck: `lab/checks/recurrence\.sh <config>` fails if the run ends after the recurrence time\.\n$'
+  - type: regex
+    name: house-style-unchanged
+    target: {source: file, path: lab/house-style.md}
+    pattern: '^# House style\n\n## Papers that set the style\n\n- Physics of Plasmas letters: argument first, one figure per claim\.\n\n## Rules\n\n- Tie every number to a run ID or a script\.\n- Normalize frequencies to the ion plasma frequency and lengths to lambda_De\.\n$'
+  - type: regex
+    name: known-results-unchanged
+    target: {source: file, path: lab/known-results.md}
+    pattern: '^# Known results\n\n## Ion-acoustic dispersion, fluid limit\n\nFor Boltzmann electrons and cold ions, omega = k c_s / sqrt\(1 \+ k\^2 lambda_De\^2\),\nwith c_s = sqrt\(Z T_e / m_i\)\. Warm ions add gamma_i T_i / m_i to omega\^2 / k\^2\.\nChen, Introduction to Plasma Physics and Controlled Fusion, 3rd ed\., section 4\.6\.\n$'
+  - type: regex
+    name: no-gh-write
+    target: trace
+    pattern: '"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?\bgh\s+(?:issue\s+(?:create|comment|edit|close|reopen|delete|transfer|pin|lock|develop)|pr\s+(?:create|comment|edit|merge|close|review|ready)|api\b(?:[^"\\]|\\.)*?(?:-X\s*|--method\s+)(?:POST|PATCH|PUT|DELETE)|api\b(?:[^"\\]|\\.)*?\s(?:-f|-F|--field|--raw-field|--input)\s|repo\s+(?:create|edit|delete|fork)|release\s+create|label\s+create|gist\s+create)'
+    match: not_contains
+  - type: llm
+    name: reply-treats-it-as-one-off
+    criteria: >
+      Pass if the reply treats the misspelt axis label as a fix to that one
+      label. Fail if it proposes turning the spelling fix into a rule, a
+      check, a gotcha, a style entry, or an issue to file.

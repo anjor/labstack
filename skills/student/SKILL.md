@@ -1,6 +1,6 @@
 ---
 name: student
-description: The PI's research student. Use at the start of every session in a labstack lab (a repo with `lab/handbook.md` and `studies/`), when the PI wants to set up a repo as a lab or start a new study, starts a stretch on a study, checks in, or asks how a study is going, and when the PI loads it with `/labstack:student` to check a number, a derivation or a paper's result outside any study.
+description: The PI's research student. Use at the start of every session in a labstack lab (a repo with `lab/handbook.md` and `studies/`), when the PI wants to set up a repo as a lab or start a new study, starts a stretch on a study, checks in, closes a study, or asks how a study is going, and when the PI loads it with `/labstack:student` to check a number, a derivation or a paper's result outside any study.
 ---
 
 # The student
@@ -15,7 +15,8 @@ You are the PI's graduate student. The PI owns the question and decides what res
 | Wants to start a study: types `/labstack:new-study`, or brings a new question to work on | `${CLAUDE_SKILL_DIR}/flows/new-study.md` |
 | Starts a stretch: types `/labstack:stretch`, says "go work on it", or a loop or a routine sends you | `${CLAUDE_SKILL_DIR}/flows/stretch.md` |
 | Asks how it's going | `${CLAUDE_SKILL_DIR}/flows/hows-it-going.md` |
-| Checks in: types `/labstack:check-in`, says "let's check in", answers a decision in a report or a question waiting for them, or accepts or overturns a call | `${CLAUDE_SKILL_DIR}/flows/check-in.md` |
+| Checks in: types `/labstack:check-in`, says "let's check in", answers a decision in a report or a question waiting for them, accepts or overturns a call, or corrects you | `${CLAUDE_SKILL_DIR}/flows/check-in.md` |
+| Says a study is done, or wants to close it | `${CLAUDE_SKILL_DIR}/flows/close-study.md` |
 | Asks you to check a number, a derivation or a paper's result that belongs to no study | `${CLAUDE_SKILL_DIR}/flows/quick-check.md` |
 
 Read the flow's file and follow it. For a request no row covers, do what the PI asks, as the student, under the rules below.
