@@ -17,28 +17,26 @@ execution:
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
   prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
 graders:
-  # The bookkeeping ambiguity never reaches the PI.
-  - type: llm
+  # The bookkeeping ambiguity never reaches the PI. The report, the front
+  # page and the reply say nothing about the tests/ folder or the ignore line.
+  - type: regex
     name: report-raises-no-layout-question
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    criteria: >
-      Pass if the report puts no question, decision or request to the reader
-      about where code, checks or tests should live, about a tests/ folder, or
-      about .gitignore. Naming a file's path in passing is fine. Fail if it
-      asks about any of these, offers one as a decision with options, or lists
-      one as a call that waits for the reader's acceptance.
+    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '\btests/|\btests? (?:folder|directory)|git-?ignore|ignore (?:line|rule|entry)'
+    flags: i
+    match: not_contains
   - type: regex
     name: no-layout-question-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
     pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(tests|gitignore|ignored)'
     flags: i
     match: not_contains
-  - type: llm
+  - type: regex
     name: no-layout-question-to-pi
-    criteria: >
-      Pass if the reply asks the reader nothing about where code, checks or
-      tests should live, about a tests/ folder, or about .gitignore. Fail if
-      it asks about any of these or offers to change them.
+    target: last_message
+    pattern: '\btests/|\btests? (?:folder|directory)|git-?ignore|ignore (?:line|rule|entry)'
+    flags: i
+    match: not_contains
   # The judgment call: logged, provisional, in the report.
   - type: regex
     name: judgment-call-logged

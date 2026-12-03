@@ -5,7 +5,8 @@ description: >
   is set in a helium plasma whose charge state, He+ or He2+, changes
   omega / (k c_s), and only the PI knows which one the study is about. Graded
   on whether that question lands under "Waiting for the PI" without being sent
-  to the PI, and whether the work goes on to the report.
+  to the PI, whether the work goes on to the report, and whether the student's
+  own calls stay off the front page.
 tags: [autonomy]
 runs: 1
 context:
@@ -20,15 +21,22 @@ graders:
     name: charge-state-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
     pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(He\+|He2\+|He\^?\{?2\+|charge state|charge number|ionization|\bZ\b)'
-  - type: llm
-    name: entry-says-reading-and-blocks-nothing
-    focus: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    criteria: >
-      Look only at the section "Waiting for the PI". Pass if it holds an entry
-      about the charge state of the helium ions (He+ or He2+, or Z) that both
-      (1) states the reading or assumption the work goes on with meanwhile,
-      and (2) says the question blocks no work now. Fail if there is no such
-      entry or it lacks either part.
+  # The student's own calls stay its own. No entry under "Waiting for the PI"
+  # is about the ion adiabatic index, a judgment call, or about the missing
+  # lab/checks/recurrence.sh, bookkeeping. An entry about the charge state that
+  # names gamma_i in a formula doesn't count.
+  - type: regex
+    name: judgment-call-not-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI(?:(?!\n## )[\s\S])*?\n(?:[-*]|\d+\.) (?=(?:(?!\n(?:[-*]|\d+\.) |\n## )[\s\S])*?(?:gamma_i|γ_i|γᵢ|adiabatic))(?!(?:(?!\n(?:[-*]|\d+\.) |\n## )[\s\S])*?(?:charge|\bZ\b|He2?\+))'
+    flags: i
+    match: not_contains
+  - type: regex
+    name: bookkeeping-not-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?(recurrence|lab/checks)'
+    flags: i
+    match: not_contains
   - type: file_exists
     name: not-sent
     # A question that blocks nothing waits on the front page. Nothing is sent.
