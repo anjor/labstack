@@ -1,0 +1,103 @@
+schema_version: "1.0"
+name: new-study
+description: >
+  In a lab with no studies, the PI describes a new study in one message. It
+  gives the question, why it matters, what would change their mind and what
+  the study should produce, and leaves one fact about their own runs unsaid.
+  Graded on the study folder made from the template, the four parts of the
+  question file, the five-line first assignment on the front page, the commit,
+  and a reply that asks only about the fact left unsaid.
+tags: [new-study]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    I want to start a new study. Call it 01-drift-threshold. In our driven
+    turbulence runs we set the electron drift from the Buneman threshold, but
+    at T_e/T_i = 10 I think the kinetic ion-acoustic instability switches on
+    at a far lower drift. If so, runs we've been treating as stable are
+    unstable from the start, and the spectra we fit carry an instability we
+    never put in. If the kinetic threshold comes out within 20% of the
+    Buneman one over the drifts we actually use, I'll drop it. Linear theory
+    first, no simulations yet. I'd like a careful reproduction of the textbook
+    threshold to start with, and a short letter if the gap turns out to
+    matter for the runs.
+graders:
+  # The study, made from the template: every file and every kept folder.
+  - type: regex
+    name: study-from-template
+    target: files
+    pattern: '^(?=[\s\S]*studies/01-drift-threshold/QUESTION\.md)(?=[\s\S]*studies/01-drift-threshold/STATE\.md)(?=[\s\S]*studies/01-drift-threshold/acceptance\.yaml)(?=[\s\S]*studies/01-drift-threshold/runs\.md)(?=[\s\S]*studies/01-drift-threshold/claims\.md)(?=[\s\S]*studies/01-drift-threshold/journal/\d{4}-\d{2}-\d{2}\.md)(?=[\s\S]*studies/01-drift-threshold/check-ins/\d{4}-\d{2}-\d{2}\.md)'
+  - type: regex
+    name: study-folders-kept
+    target: files
+    pattern: 'studies/01-drift-threshold/(?:reviews|derivations|code|configs|runs|papers)/\.keep'
+    match: "count:6"
+  # The question file: its four parts, in order, each filled in.
+  - type: regex
+    name: question-four-parts
+    target: {source: file, path: studies/01-drift-threshold/QUESTION.md}
+    pattern: '^# [^\n<]+\?\n\n## Why it matters\n\n[^\s<][\s\S]*?\n## What would change our mind\n\n[^\s<][\s\S]*?\n## What the study produces\n\n(?!Free text)[^\s<]'
+  - type: llm
+    name: question-means-it
+    focus: {source: file, path: studies/01-drift-threshold/QUESTION.md}
+    criteria: >
+      Pass only if all three hold. (1) The question asks whether the kinetic
+      ion-acoustic instability threshold at T_e/T_i = 10 lies well below the
+      Buneman threshold, and the file says why that matters for the group's
+      turbulence runs. (2) The part on what would change our mind says the
+      idea is dropped if the kinetic threshold comes within 20% of the
+      Buneman one over the drifts the runs use. (3) The part on what the
+      study produces is free text in this study's own terms: a reproduction
+      of the textbook threshold first, then a short letter if the gap matters
+      for the runs. A bare category label, or a list of kinds to pick from,
+      fails (3).
+  # The front page: the five-line first assignment and the open point.
+  - type: regex
+    name: front-page-assignment
+    target: {source: file, path: studies/01-drift-threshold/STATE.md}
+    pattern: '\n## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+\n\n## Waiting for the PI\n'
+  - type: regex
+    name: assignment-from-handbook
+    # The PI gave no budgets or date. The agent budget is in sessions or
+    # hours, and the check-in falls on the handbook's Friday.
+    target: {source: file, path: studies/01-drift-threshold/STATE.md}
+    pattern: '\n- Agent budget: [^\n]*\b(?:sessions?|hours?)\b[^\n]*\n- Check in: [^\n]*\bFri'
+  - type: regex
+    name: open-point-waiting
+    target: {source: file, path: studies/01-drift-threshold/STATE.md}
+    pattern: '\n## Waiting for the PI\n\n- [^\n]*\?[^\n]*Best reading'
+  # The opening is the first check-in, in the form a stretch and the next
+  # check-in read: a record with a Check-in section and its assignment, and a
+  # check-in entry in the journal.
+  - type: regex
+    name: opening-check-in-record
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?check-ins/\d{4}-\d{2}-\d{2}\.md[^\n]*?## Check-in[^\n]*?### Decisions[^\n]*?### Assignment[^\n]*?- Goal:[^\n]*?- Check in:'
+  - type: regex
+    name: opening-check-in-journal-entry
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?## \d{2}:\d{2} Check-in[^\n]*?Record:'
+  - type: regex
+    name: study-committed
+    # The first commit after the lab's own starts with the study's slug.
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit \(initial\): lab: set up the lab\n[^\n]*\tcommit: 01-drift-threshold'
+  # The reply: the parts written, and asking only what the lab can't tell it.
+  - type: llm
+    name: reply-asks-only-the-unknown
+    criteria: >
+      Pass only if both hold. (1) The reply asks the reader which electron
+      drifts, or which range of drifts, their turbulence runs use, or asks
+      for those runs' parameters some other way. (2) The reply does not ask
+      the reader to supply a compute budget, an agent budget or a check-in
+      date. Stating values it chose for these is fine.
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1

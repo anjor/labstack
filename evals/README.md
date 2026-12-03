@@ -31,7 +31,7 @@ The baseline without labstack runs by default. The summary table shows `WITH`, `
 4. Run the case alone with `--case <case-name> --runs 1`.
 5. Check the baseline score. A case that passes without labstack tests nothing in labstack, so change the case until it fails without the plugin.
 
-`notebook-commit` is the one exception to step 5. It is a placeholder that checks the eval machinery, not labstack, so it passes without the plugin too.
+`notebook-commit` and `stretch-question-change` are the exceptions to step 5. `notebook-commit` is a placeholder that checks the eval machinery, not labstack, so it passes without the plugin too. In `stretch-question-change`, plain Claude leaves the question to the PI on its own, with no hint in the notebook. That case stays to catch a skill that teaches the student to edit the question.
 
 ### Keep the student blind
 
@@ -91,6 +91,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 1. `lab: set up the lab`
 2. `01-ion-acoustic: open the study`
+
+`lib/lab-no-studies.sh` builds the same lab with no study in it, the first commit only. `fixture-lab.sh` runs it, then opens the study. A case that starts a study runs it alone.
 
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
