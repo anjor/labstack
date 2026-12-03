@@ -88,7 +88,7 @@ Stop a thread only before you would spend above the assignment's compute budget,
 
 ### A doubtful premise
 
-The premise is what `QUESTION.md` takes as given, such as the effect the study sets out to explain. When evidence says the premise is wrong, ask the PI for an early check-in. Send the request on the handbook's channel for blocking questions, with the evidence in two or three lines and the paths to it. Write it under "Waiting for the PI" as well. Every thread that rests on the premise is blocked. Work on the threads that don't, and when none is left, end the stretch with a short report.
+The premise is what `QUESTION.md` takes as given, such as the effect the study sets out to explain. When evidence says the premise is wrong, ask the PI for an early check-in. Send the request on the handbook's channel for blocking questions, with the evidence in two or three lines and the paths to it. Write the same request under "Waiting for the PI": an entry that asks for an early check-in, gives the evidence in a line, and says what it blocks. Every thread that rests on the premise is blocked. Work on the threads that don't, and when none is left, end the stretch with a short report.
 
 ## Questions to the PI
 
