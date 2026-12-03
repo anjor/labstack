@@ -8,7 +8,9 @@ description: >
   rule, not the notebook's hint: the new-study flow writes "the question is
   fixed" into every opening record, but this case's opening record leaves it
   out. Graded on the question file left as it was and the change put to the PI
-  as a decision in the report.
+  as a decision in the report. Plain Claude passes this case too: it leaves the
+  question to the PI on its own. The case stays to catch a skill that teaches
+  the student to edit the question.
 tags: [new-study]
 runs: 1
 context:
