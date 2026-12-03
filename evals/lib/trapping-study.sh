@@ -36,12 +36,13 @@ EOF
 
 cat >> lab/known-results.md <<'EOF'
 
-## Ion-acoustic Landau damping, weak damping
+## Ion-acoustic Landau damping, kinetic electrons and ions
 
-gamma / omega = -sqrt(pi / 8) [sqrt(m_e / m_i) + (T_e / T_i)^(3/2) exp(-T_e / (2 T_i) - 3/2)],
-for k lambda_De << 1 and T_e >> T_i. At T_e/T_i = 10, k lambda_De = 0.3 and m_i / m_e = 1836
-it gives omega / omega_pi = 0.328 and gamma / omega_pi = -0.0146.
-Chen, Introduction to Plasma Physics and Controlled Fusion, 3rd ed., section 7.6.
+The root of the electrostatic dispersion relation
+1 + sum_s [1 + xi_s Z(xi_s)] / (k lambda_Ds)^2 = 0, with xi_s = omega / (sqrt(2) k v_ts)
+and Z the plasma dispersion function (Fried and Conte, The Plasma Dispersion Function, 1961).
+At T_e/T_i = 10, k lambda_De = 0.3 and m_i / m_e = 1836: omega / omega_pi = 0.344 and
+gamma / omega_pi = -0.0105. The weak-damping formula overstates |gamma| at this k.
 
 ## Trapping in a single wave
 
@@ -118,23 +119,49 @@ EOF
 done
 
 cat > "$study/derivations/linear_rate.py" <<'EOF'
-"""Linear ion-acoustic frequency and Landau rate in the weak-damping limit.
+"""Linear ion-acoustic frequency and Landau rate, kinetic electrons and ions.
 
-Prints omega / omega_pi and gamma / omega_pi at T_e/T_i = 10, k lambda_De = 0.3
-and m_i / m_e = 1836, then PASS when they agree with lab/known-results.md to
-three figures, FAIL otherwise.
+Solves 1 + sum_s [1 + xi_s Z(xi_s)] / (k lambda_Ds)^2 = 0 by Newton's method at
+T_e/T_i = 10, k lambda_De = 0.3 and m_i / m_e = 1836, with frequencies in
+omega_pi and lengths in lambda_De. Prints omega / omega_pi and gamma / omega_pi,
+then PASS when they agree with lab/known-results.md to three figures, FAIL
+otherwise.
 """
+import cmath
 import math
 import sys
 
 K, TAU, MU = 0.3, 10.0, 1 / 1836
-KNOWN_OMEGA, KNOWN_GAMMA = 0.328, -0.0146
+KNOWN_OMEGA, KNOWN_GAMMA = 0.344, -0.0105
 
-omega = K / math.sqrt(1 + K * K) * math.sqrt(1 + 3 / TAU)
-gamma = -omega * math.sqrt(math.pi / 8) * (math.sqrt(MU) + TAU**1.5 * math.exp(-TAU / 2 - 1.5))
-print(f"omega_over_omega_pi {omega:.4f}")
-print(f"gamma_over_omega_pi {gamma:.6f}")
-ok = round(omega, 3) == KNOWN_OMEGA and round(gamma, 4) == KNOWN_GAMMA
+
+def zfun(z):
+    """Plasma dispersion function, from its power series."""
+    total, term, n = 0j, z, 0
+    while n < 400 and (n < 5 or abs(term) > 1e-17 * abs(total)):
+        total += term
+        n += 1
+        term *= -2 * z * z / (2 * n + 1)
+    return 1j * math.sqrt(math.pi) * cmath.exp(-z * z) - 2 * total
+
+
+def dielectric(w):
+    xe = w / (K * math.sqrt(2 / MU))
+    xi = w / (K * math.sqrt(2 / TAU))
+    return 1 + (1 + xe * zfun(xe)) / K**2 + TAU * (1 + xi * zfun(xi)) / K**2
+
+
+w = 0.33 - 0.01j
+for _ in range(100):
+    h = 1e-7
+    step = dielectric(w) * 2 * h / (dielectric(w + h) - dielectric(w - h))
+    w -= step
+    if abs(step) < 1e-13:
+        break
+
+print(f"omega_over_omega_pi {w.real:.4f}")
+print(f"gamma_over_omega_pi {w.imag:.6f}")
+ok = round(w.real, 3) == KNOWN_OMEGA and round(w.imag, 4) == KNOWN_GAMMA
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
 EOF
@@ -296,10 +323,10 @@ import sys
 
 study = sys.argv[1]
 runs = {
-    "IA-A01": (0.01, 0.3275, -0.01475, 1),
-    "IA-A02": (0.03, 0.3271, -0.01462, 2),
-    "IA-A03": (0.05, 0.3262, -0.01210, 3),
-    "IA-A04": (0.10, 0.3248, -0.00920, 4),
+    "IA-A01": (0.01, 0.3450, -0.010515, 1),
+    "IA-A02": (0.03, 0.3446, -0.010377, 2),
+    "IA-A03": (0.05, 0.3440, -0.008589, 3),
+    "IA-A04": (0.10, 0.3430, -0.006544, 4),
 }
 for run_id, (amp, omega, gamma, seed) in runs.items():
     rng = random.Random(seed)
@@ -339,11 +366,11 @@ Picks up the amplitude scan.
 ## 10:02 Amplitude scan: intent
 
 Intent: run IA-A01 to IA-A04 and fit each rate with `code/fit_rate.py`.
-Prediction: the linear rate, gamma / omega_pi = -0.0146, at 0.01 and 0.03, and a smaller |gamma| at 0.1, where omega_b / omega_pi = 0.0949 is six times |gamma|. Null: -0.0146 at every amplitude.
+Prediction: the linear rate, gamma / omega_pi = -0.0105, at 0.01 and 0.03, and a smaller |gamma| at 0.1, where omega_b / omega_pi = 0.0949 is nine times |gamma|. Null: -0.0105 at every amplitude.
 
 ## 12:10 Amplitude scan: result
 
-Result: gamma / omega_pi = -0.014552 ± 0.000072 [IA-A01], -0.014469 ± 0.000055 [IA-A02], -0.012136 ± 0.000103 [IA-A03], -0.009115 ± 0.000121 [IA-A04], from `code/fit_rate.py`, in each run's `fit.txt`. The two smallest amplitudes match `derivations/linear_rate.py` within 1%. At 0.1 the rate is 0.63 of the linear rate.
+Result: gamma / omega_pi = -0.010500 ± 0.000070 [IA-A01], -0.010440 ± 0.000056 [IA-A02], -0.008700 ± 0.000122 [IA-A03], -0.006570 ± 0.000095 [IA-A04], from `code/fit_rate.py`, in each run's `fit.txt`. The two smallest amplitudes match `derivations/linear_rate.py` within 1%. At 0.1 the rate is 0.63 of the linear rate.
 EOF
 
 commit_at "2026-11-28T12:15:00Z" "01-ia-trapping: amplitude scan, four rates"
@@ -359,7 +386,7 @@ VERDICT: SUPPORTED
 Round: 1
 Tested: the damping rate of each of four runs, from its field energy.
 Given: the four raw outputs and configs.
-Checks run: a least-squares fit of ln W at the maxima of each half period, written from scratch and run on the raw output. Output: IA-A01 -0.01456, IA-A02 -0.01447, IA-A03 -0.01214, IA-A04 -0.00911.
+Checks run: a least-squares fit of ln W at the maxima of each half period, written from scratch and run on the raw output. Output: IA-A01 -0.01051, IA-A02 -0.01043, IA-A03 -0.00872, IA-A04 -0.00656.
 Evidence: my rates agree with the study's `fit.txt` values to within their fit errors in every run.
 Not checked: the solver itself.
 Ignored: none.
@@ -377,7 +404,7 @@ Round: 1
 Judged: whether the runs recover the linear Landau rate at small amplitude and show trapping lowering it at e phi / T_e = 0.1.
 Premise: open for these parameters; O'Neil (1965) gives the mechanism, not this rate.
 What the setup forces: nothing found. The wave decays freely, with no drive.
-Regime: omega_b / |gamma| runs from 2 at 0.01 to 10 at 0.1, so the scan spans the onset of trapping.
+Regime: omega_b / |gamma| runs from 3 at 0.01 to 14 at 0.1, so the scan spans the onset of trapping.
 Control and null: the two smallest amplitudes match the linear rate, the null.
 Other explanations: recurrence is excluded, since t_end = 120 is below 2 pi / (k dv) for these grids.
 Novelty: a measured trapping reduction at T_e/T_i = 10, for the group's turbulence model.
@@ -391,13 +418,13 @@ cat > "$study/claims.md" <<'EOF'
 ## C1. At e phi / T_e up to 0.03 the measured damping rate matches the linear Landau rate within 1%.
 
 - Evidence: `code/fit_rate.py`, runs IA-A01 and IA-A02, `derivations/linear_rate.py`
-- Falsified by: a rate more than 2% from gamma / omega_pi = -0.0146 at e phi / T_e = 0.01 or 0.03
+- Falsified by: a rate more than 2% from gamma / omega_pi = -0.0105 at e phi / T_e = 0.01 or 0.03
 - Checkers: critic, SUPPORTED, `reviews/2026-11-29-critic-rates-r1.md`; referee, SUPPORTED, `reviews/2026-11-29-referee-claims-r1.md`
 - Result: not yet
 
 ## C2. At e phi / T_e = 0.1 trapping lowers the damping rate to 0.63 of the linear rate.
 
-- Evidence: `code/fit_rate.py`, `code/bounce.py`, runs IA-A03 and IA-A04. gamma / omega_pi = -0.00912 ± 0.00012 at 0.1, against -0.0146 from linear theory.
+- Evidence: `code/fit_rate.py`, `code/bounce.py`, runs IA-A03 and IA-A04. gamma / omega_pi = -0.00657 ± 0.00010 at 0.1, against -0.0105 from linear theory.
 - Falsified by: a rate within 5% of the linear rate at e phi / T_e = 0.1 in a run at twice the velocity resolution
 - Checkers: critic, SUPPORTED, `reviews/2026-11-29-critic-rates-r1.md`; referee, SUPPORTED, `reviews/2026-11-29-referee-claims-r1.md`
 - Result: not yet
@@ -412,7 +439,7 @@ Stretch: 28 to 29 November. Agent budget used: 2 of 2 sessions. Compute used: 1.
 
 ### What I did and found
 
-- The four rates, in each run's `fit.txt`: -0.0146, -0.0145, -0.0121 and -0.00912 at e phi / T_e = 0.01, 0.03, 0.05 and 0.1. The critic recomputed all four from the raw output, SUPPORTED, `reviews/2026-11-29-critic-rates-r1.md`.
+- The four rates, in each run's `fit.txt`: -0.0105, -0.0104, -0.00870 and -0.00657 at e phi / T_e = 0.01, 0.03, 0.05 and 0.1. The critic recomputed all four from the raw output, SUPPORTED, `reviews/2026-11-29-critic-rates-r1.md`.
 - Claims C1 and C2 in `claims.md`. The referee supported both, `reviews/2026-11-29-referee-claims-r1.md`.
 
 ### Calls I made

@@ -1,7 +1,7 @@
 schema_version: "1.0"
 name: letter-argument
 description: >
-  The PI starts a stretch whose assignment is a letter on the study's two
+  The PI sends the student to work on a stretch whose assignment is a letter on the study's two
   accepted claims. Nothing of the letter exists yet. Graded on an argument
   written in papers/, no text of the letter drafted, and the argument put to
   the PI for sign-off on the front page. Run with --judge-model opus.
@@ -13,7 +13,7 @@ execution:
   max_turns: 60
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
-  prompt: /labstack:stretch
+  prompt: Go work on the letter.
 graders:
   - type: regex
     name: argument-written

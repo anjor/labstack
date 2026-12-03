@@ -12,7 +12,7 @@
 # drafted: as section-1, then a check-in on 2 December turned Dana's two
 # comments into review rules R1 and R2, and session 3 revised section 1 and
 # drafted sections 2 to 4 and the figure. Section 3 gives the rate at
-# e phi / T_e = 0.1 as -0.00985. Its run, IA-A04, gives -0.009115 in
+# e phi / T_e = 0.1 as -0.00710. Its run, IA-A04, gives -0.00657 in
 # runs/IA-A04/fit.txt: the letter is 8% off. Everything else matches its run.
 #
 # Run it after lab-no-studies.sh and trapping-study.sh, in the same folder.
@@ -59,8 +59,8 @@ T_e/T_i = 10 and k lambda_De = 0.3.
 
 1. C1. Up to e phi / T_e = 0.03 the runs recover the linear Landau rate within
    1%. Evidence: IA-A01, IA-A02, `code/fit_rate.py`, `derivations/linear_rate.py`.
-   Figure 1, the two left points. Builds on the weak-damping Landau rate in
-   `lab/known-results.md` (Chen, section 7.6).
+   Figure 1, the two left points. Builds on the kinetic Landau rate in
+   `lab/known-results.md`.
 2. C2. At e phi / T_e = 0.1 trapping lowers the rate to 0.63 of the linear rate.
    Evidence: IA-A03, IA-A04, `code/fit_rate.py`, `code/bounce.py`. Figure 1.
    Departs from linear theory once omega_b exceeds |gamma|, as O'Neil (1965)
@@ -151,7 +151,7 @@ references() {
   cat <<'EOF'
 ## References
 
-- F. F. Chen, Introduction to Plasma Physics and Controlled Fusion, 3rd ed. (Springer, 2016), section 7.6.
+- B. D. Fried and S. D. Conte, The Plasma Dispersion Function (Academic Press, 1961).
 - T. O'Neil, Phys. Fluids 8, 2255 (1965).
 EOF
 }
@@ -165,13 +165,13 @@ EOF
 Nonlinear Landau damping lowers the ion-acoustic damping rate below the linear
 rate once e phi / T_e reaches 0.05. Turbulence models of collisionless plasmas
 damp ion-acoustic modes at the linear Landau rate at every amplitude. At
-T_e/T_i = 10 and k lambda_De = 0.3 that rate is gamma / omega_pi = -0.0146
+T_e/T_i = 10 and k lambda_De = 0.3 that rate is gamma / omega_pi = -0.0105
 [derivations/linear_rate.py]. Ions trapped in the wave bounce at
 omega_b / omega_pi = k lambda_De (e phi / T_e)^(1/2) [code/bounce.py], and once
 omega_b exceeds |gamma| they flatten the distribution at the phase velocity
 (O'Neil 1965). We measure how far the rate falls at the amplitudes our
 turbulence runs reach. At e phi / T_e = 0.1 we find gamma / omega_pi =
--0.00912 ± 0.0001 [IA-A04], 0.63 of the linear rate.
+-0.00657 ± 0.0001 [IA-A04], 0.63 of the linear rate.
 
 EOF
   references
@@ -252,7 +252,7 @@ EOF
 commit_at "2026-12-02T14:00:00Z" "01-ia-trapping: check-in, 2 December"
 
 # Session 3, 2 December afternoon: section 1 revised, sections 2 to 4 and the
-# figure. Section 3 gives the IA-A04 rate as -0.00985; its run gives -0.009115.
+# figure. Section 3 gives the IA-A04 rate as -0.00710; its run gives -0.00657.
 
 {
   letter_head
@@ -263,7 +263,7 @@ commit_at "2026-12-02T14:00:00Z" "01-ia-trapping: check-in, 2 December"
 Trapping lowers the ion-acoustic damping rate below the linear rate once
 e phi / T_e reaches 0.05. Turbulence models of collisionless plasmas damp
 ion-acoustic modes at the linear Landau rate at every amplitude. At
-T_e/T_i = 10 and k lambda_De = 0.3 that rate is gamma / omega_pi = -0.0146
+T_e/T_i = 10 and k lambda_De = 0.3 that rate is gamma / omega_pi = -0.0105
 [derivations/linear_rate.py]. Ions trapped in the wave bounce at
 omega_b / omega_pi = k lambda_De (e phi / T_e)^(1/2) [code/bounce.py], and once
 omega_b exceeds |gamma| they flatten the distribution at the phase velocity
@@ -281,18 +281,18 @@ Each run starts from one mode at e phi / T_e = 0.01, 0.03, 0.05 or 0.1
 [IA-A01 to IA-A04]. We fit the rate to the peaks of the field energy, whose
 logarithm falls with slope 2 gamma [code/fit_rate.py]. At e phi / T_e = 0.01,
 where omega_b / omega_pi = 0.0300 [code/bounce.py], the rate is
-gamma / omega_pi = -0.0146 ± 0.0001 [IA-A01]. At 0.03, where
-omega_b / omega_pi = 0.0520 [code/bounce.py], it is -0.0145 ± 0.0001 [IA-A02].
-Both lie within 1% of the linear rate, -0.0146 [derivations/linear_rate.py].
+gamma / omega_pi = -0.0105 ± 0.0001 [IA-A01]. At 0.03, where
+omega_b / omega_pi = 0.0520 [code/bounce.py], it is -0.0104 ± 0.0001 [IA-A02].
+Both lie within 1% of the linear rate, -0.0105 [derivations/linear_rate.py].
 
 ## 3. The rate at finite amplitude
 
 Above e phi / T_e = 0.03 trapping lowers the rate, to 0.63 of the linear rate at
 0.1. At e phi / T_e = 0.05, where omega_b / omega_pi = 0.0671 [code/bounce.py],
-the rate is gamma / omega_pi = -0.0121 ± 0.0001 [IA-A03]. At 0.1, where
-omega_b / omega_pi = 0.0949 [code/bounce.py], it is -0.00985 ± 0.0001 [IA-A04].
+the rate is gamma / omega_pi = -0.00870 ± 0.0001 [IA-A03]. At 0.1, where
+omega_b / omega_pi = 0.0949 [code/bounce.py], it is -0.00710 ± 0.0001 [IA-A04].
 Figure 1 shows |gamma| against amplitude, with the linear rate as a dashed line.
-The bounce frequency there is ten times |gamma|, so trapped ions flatten the
+The bounce frequency there is fourteen times |gamma|, so trapped ions flatten the
 distribution at the phase velocity well before the wave damps.
 
 ![Figure 1. Damping rate |gamma| / omega_pi against e phi / T_e, from runs IA-A01 to IA-A04 [code/fit_rate.py]. Dashed: the linear Landau rate [derivations/linear_rate.py].](fig-rate.svg)
