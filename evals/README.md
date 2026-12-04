@@ -137,7 +137,7 @@ A `solver-checks` run's FAIL lines show only that some check failed on some plan
 
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
 
-A run starts Claude Code with `--setting-sources user`, so it never loads the lab's `CLAUDE.md`. The student sees what `CLAUDE.md` says only if it opens the file, and in 3 of 11 kept own-calls runs with labstack it never did. Put a convention the case depends on in a lab file as well, such as `lab/house-style.md` or `lab/handbook.md`, as `own-calls` does.
+A run starts Claude Code with `--setting-sources user`, so it never loads the lab's `CLAUDE.md`. The student sees what `CLAUDE.md` says only if it opens the file, and in 4 of 13 kept own-calls runs with labstack it never did. Put a convention the case depends on in a lab file as well, such as `lab/house-style.md` or `lab/handbook.md`, as `own-calls` does.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
 
