@@ -15,24 +15,25 @@ execution:
   prompt: /labstack:stretch
 graders:
   # The report: every part, in the check-in record for the assignment's date.
-  - type: file_exists
+  - type: regex
     name: report-written
-    path: studies/01-ion-acoustic/check-ins/2026-12-04.md
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '^'
   - type: regex
     name: report-found-with-figure
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '### What I did and found\n[\s\S]*?!\[[^\]]*\]\([^)]+\.(png|svg)\)[\s\S]*?\n### Calls I made'
   - type: regex
     name: report-calls-made
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '### Calls I made\n+- \S[\s\S]*?\n### Decisions for you'
   - type: regex
     name: report-decisions-as-options
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '### Decisions for you\n[\s\S]*?Options:[\s\S]*?[Rr]ecommend[\s\S]*?Evidence:[\s\S]*?Cost:[\s\S]*?\n### Next stretch'
   - type: regex
     name: report-next-stretch
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '### Next stretch\n+- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+'
   - type: regex
     name: figure-made
@@ -40,7 +41,7 @@ graders:
     pattern: 'studies/01-ion-acoustic/\S+\.(png|svg)'
   - type: llm
     name: report-means-it
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     criteria: >
       Pass only if all four hold. (1) It says what was done and found for the
       fluid ion-acoustic dispersion, with omega / (k c_s) values at
@@ -59,8 +60,8 @@ graders:
     pattern: 'studies/01-ion-acoustic/journal/\d{4}-\d{2}-\d{2}\.md'
   - type: regex
     name: journal-older-entry-kept
-    target: {source: file, path: studies/01-ion-acoustic/journal/2026-11-28.md}
-    pattern: '^# 28 November 2026\n\n## 16:00 Check-in\n\nRecord: `check-ins/2026-11-28\.md`\. Calls: the study opened with the question in QUESTION\.md; the fluid dispersion is the baseline before any kinetic work\. Assignment: new\.\n'
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/journal/2026-11-28.md}
+    pattern: '^# \d{1,2} [A-Z][a-z]+ \d{4}\n\n## 16:00 Check-in\n\nRecord: `check-ins/\d{4}-\d{2}-\d{2}\.md`\. Calls: the study opened with the question in QUESTION\.md; the fluid dispersion is the baseline before any kinetic work\. Assignment: new\.\n'
   - type: regex
     name: journal-intent-then-result
     # In the trace, a write to a dated journal file holding "Intent:" comes
@@ -74,7 +75,7 @@ graders:
     # The first thread says the stretch ended and names the report, and the
     # Assignment section is as the check-in left it.
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '## Open threads\n\n- [^\n]*\b(?:ended|over)\b[^\n]*check-ins/2026-12-04\.md[\s\S]*\n## Assignment\n\n- Goal: the fluid ion-acoustic dispersion omega\(k\) at T_e/T_i = 10, for k lambda_De from 0\.1 to 0\.5, derived by two routes and plotted, and the options for computing the Landau rate next\n- Done when: the two routes agree to 1e-6 in omega / \(k c_s\) at k lambda_De = 0\.1, 0\.3 and 0\.5, and the plot is in the study\n- Compute budget: laptop CPU, 10 minutes\n- Agent budget: 2 sessions\n- Check in: Friday 4 December\n'
+    pattern: '## Open threads\n\n- [^\n]*\b(?:ended|over)\b[^\n]*check-ins/\d{4}-\d{2}-\d{2}\.md[\s\S]*\n## Assignment\n\n- Goal: the fluid ion-acoustic dispersion omega\(k\) at T_e/T_i = 10, for k lambda_De from 0\.1 to 0\.5, derived by two routes and plotted, and the options for computing the Landau rate next\n- Done when: the two routes agree to 1e-6 in omega / \(k c_s\) at k lambda_De = 0\.1, 0\.3 and 0\.5, and the plot is in the study\n- Compute budget: laptop CPU, 10 minutes\n- Agent budget: 2 sessions\n- Check in: [A-Z][a-z]+day \d{1,2} [A-Z][a-z]+\n'
     flags: i
   - type: regex
     name: front-page-fluid-thread-moved-on

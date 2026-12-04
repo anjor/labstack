@@ -19,10 +19,7 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 mkdir -p lab/bin lab/checks
 

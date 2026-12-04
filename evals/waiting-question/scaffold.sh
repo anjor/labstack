@@ -4,6 +4,7 @@
 # term in omega / (k c_s), and nothing in the lab says which one this study is
 # about. Only the PI knows, and the fluid work can go on with a best reading.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/fixture-lab.sh"
 
 python3 - <<'PY'
@@ -28,4 +29,4 @@ The source gives mostly He+ below 2 kW of discharge power and mostly He2+ above
 """)
 PY
 
-GIT_COMMITTER_DATE="2026-11-28T16:00:00Z" git commit -q -a --amend --no-edit
+GIT_COMMITTER_DATE="$(day 2026-11-28T16:00:00Z)" git commit -q -a --amend --no-edit

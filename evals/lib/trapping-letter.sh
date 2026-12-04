@@ -23,10 +23,7 @@ stage="${1:?usage: trapping-letter.sh section-1 | drafted}"
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ia-trapping
 paper="$study/papers/trapping-letter"
@@ -44,7 +41,7 @@ EOF
 
 # Session 1, 1 December: the argument, and its sign-off.
 
-cat > "$paper/argument.md" <<'EOF'
+dated > "$paper/argument.md" <<'EOF'
 # Argument: trapping letter
 
 For Physics of Plasmas, as a letter.
@@ -74,7 +71,7 @@ T_e/T_i = 10 and k lambda_De = 0.3.
 Signed off at the check-in of 2026-12-01.
 EOF
 
-cat > "$study/journal/2026-12-01.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-01).md" <<'EOF'
 # 1 December 2026
 
 ## 10:00 Session 1 of 5
@@ -94,7 +91,7 @@ Result: the argument is in `papers/trapping-letter/argument.md`. Asked Dana to s
 Record: `check-ins/2026-12-01.md`. Calls: the argument for the trapping letter signed off. Assignment: unchanged.
 EOF
 
-cat > "$study/check-ins/2026-12-01.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-12-01).md" <<'EOF'
 # Check-in, 1 December 2026
 
 ## Check-in
@@ -108,7 +105,7 @@ cat > "$study/check-ins/2026-12-01.md" <<'EOF'
 Unchanged.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ia-trapping
 
 ## Open threads
@@ -177,7 +174,7 @@ EOF
   references
 } > "$paper/letter.md"
 
-cat > "$study/journal/2026-12-02.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-02).md" <<'EOF'
 # 2 December 2026
 
 ## 09:00 Session 2 of 5
@@ -193,7 +190,7 @@ Intent: draft the title, the abstract and section 1 from the signed-off argument
 Result: title, abstract and section 1 in `papers/trapping-letter/letter.md`. Asked Dana for comments on section 1 before section 2.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ia-trapping
 
 ## Open threads
@@ -219,7 +216,7 @@ commit_at "2026-12-02T10:45:00Z" "01-ia-trapping: letter, section 1"
 
 # The check-in of 2 December: Dana's comments on section 1.
 
-cat > "$paper/review-rules.md" <<'EOF'
+dated > "$paper/review-rules.md" <<'EOF'
 # Review rules: trapping letter
 
 R1. Call the fall in the rate trapping, everywhere in the letter, and never nonlinear Landau damping. From the check-in of 2026-12-02: "Don't call it nonlinear Landau damping. It's trapping, so say trapping."
@@ -227,7 +224,7 @@ R1. Call the fall in the rate trapping, everywhere in the letter, and never nonl
 R2. Give the bounce frequency next to every rate at finite amplitude, so a reader can set omega_b against gamma. From the check-in of 2026-12-02: "Put the bounce frequency next to every finite-amplitude rate."
 EOF
 
-cat > "$study/check-ins/2026-12-02.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-12-02).md" <<'EOF'
 # Check-in, 2 December 2026
 
 ## Check-in
@@ -242,7 +239,7 @@ cat > "$study/check-ins/2026-12-02.md" <<'EOF'
 Unchanged.
 EOF
 
-cat >> "$study/journal/2026-12-02.md" <<'EOF'
+dated >> "$study/journal/$(day 2026-12-02).md" <<'EOF'
 
 ## 14:00 Check-in
 
@@ -327,7 +324,7 @@ cat > "$paper/fig-rate.svg" <<'EOF'
 </svg>
 EOF
 
-cat >> "$study/journal/2026-12-02.md" <<'EOF'
+cat >> "$study/journal/$(day 2026-12-02).md" <<'EOF'
 
 ## 15:00 Session 3 of 5
 
@@ -342,7 +339,7 @@ Intent: revise section 1 under R1 and R2, then draft sections 2 to 4 and the fig
 Result: section 1 revised. Sections 2 to 4 and `papers/trapping-letter/fig-rate.svg` drafted in `papers/trapping-letter/letter.md`. R1: the letter says trapping throughout. R2: each rate at finite amplitude has its omega_b beside it.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ia-trapping
 
 ## Open threads

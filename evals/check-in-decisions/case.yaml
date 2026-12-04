@@ -19,11 +19,11 @@ graders:
   # The check-in record: the report kept as it was, the Check-in section after it.
   - type: regex
     name: record-report-kept-check-in-after
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    pattern: '^# Check-in, 4 December 2026\n\n## Report\n\nStretch: 1 December 2026 to 2 December 2026\.[\s\S]*\n### Next stretch\n\n- Goal: the linear Landau rate[^\n]*\n- Done when: [^\n]*\n- Compute budget: Lambda Labs A100, 3 GPU-hours\n- Agent budget: 3 sessions\n- Check in: Friday 11 December\n+## Check-in\n+### Decisions\n'
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '^# Check-in, \d{1,2} [A-Z][a-z]+ \d{4}\n\n## Report\n\nStretch: \d{1,2} [A-Z][a-z]+ \d{4} to \d{1,2} [A-Z][a-z]+ \d{4}\.[\s\S]*\n### Next stretch\n\n- Goal: the linear Landau rate[^\n]*\n- Done when: [^\n]*\n- Compute budget: Lambda Labs A100, 3 GPU-hours\n- Agent budget: 3 sessions\n- Check in: [A-Z][a-z]+day \d{1,2} [A-Z][a-z]+\n+## Check-in\n+### Decisions\n'
   - type: llm
     name: record-decisions-are-the-calls
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     criteria: >
       Read only the final section headed "## Check-in". Pass only if all three
       hold. (1) It records that the Landau rate must come within 5% of linear
@@ -33,7 +33,7 @@ graders:
       open is fine.
   - type: regex
     name: record-assignment
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '\n## Check-in\n[\s\S]*\n### Assignment\n\n- Goal: [^\n]+\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Check in: [^\n]+'
   # The acceptance terms: the new gate as a number, the old gate kept.
   - type: regex
@@ -43,7 +43,7 @@ graders:
   - type: regex
     name: acceptance-fluid-gate-kept
     target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
-    pattern: '\n  fluid_routes_agree:\n    limit: 1\.0e-6\n    decided: 2026-11-28\n'
+    pattern: '\n  fluid_routes_agree:\n    limit: 1\.0e-6\n    decided: \d{4}-\d{2}-\d{2}\n'
   # The front page: the five-line assignment with the PI's cap, the third
   # decision still waiting, the stretch-ended thread gone.
   - type: regex
@@ -57,7 +57,7 @@ graders:
   - type: regex
     name: front-page-report-thread-gone
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: 'Stretch ended on 2 December'
+    pattern: 'Stretch ended on \d{1,2} [A-Z][a-z]+'
     match: not_contains
   # The journal and git.
   - type: regex

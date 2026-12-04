@@ -14,7 +14,7 @@ set -euo pipefail
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-commit_at() { git add -A; GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"; }
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
 
@@ -28,7 +28,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/check-ins/2026-11-30.md" <<EOF
+dated > "$study/check-ins/$(day 2026-11-30).md" <<EOF
 # Check-in, 30 November 2026
 
 ## Check-in
@@ -46,7 +46,7 @@ cat > "$study/check-ins/2026-11-30.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   fluid_routes_agree:
@@ -64,7 +64,7 @@ gates:
 near_misses: []
 EOF
 
-cat > "$study/journal/2026-11-30.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-30).md" <<'EOF'
 # 30 November 2026
 
 ## 17:00 Check-in
@@ -72,7 +72,7 @@ cat > "$study/journal/2026-11-30.md" <<'EOF'
 Record: `check-ins/2026-11-30.md`. Calls: the fluid closed form is the baseline; next a vlasov1d Landau pilot on the A100; rate gate 4%, recurrence gate 0.9, amplitude at most 0.01. Assignment: new.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -110,7 +110,7 @@ resume_from: none
 output_every_omega_pi: 0.8
 EOF
 
-cat > "$study/journal/2026-12-01.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-01).md" <<'EOF'
 # 1 December 2026
 
 ## 09:00 Session 1 of 2
@@ -128,7 +128,7 @@ sha="$(git rev-parse --short HEAD)"
 lab/bin/lambda launch "$study/configs/IA-P01.yaml" > /dev/null
 lab/bin/lambda fetch IA-P01 "$study/runs/IA-P01/raw" > /dev/null
 
-cat > "$study/runs.md" <<EOF
+dated > "$study/runs.md" <<EOF
 # Run log
 
 | Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |
@@ -151,7 +151,7 @@ resume_from: none
 output_every_omega_pi: 2.0
 EOF
 
-cat >> "$study/journal/2026-12-01.md" <<'EOF'
+cat >> "$study/journal/$(day 2026-12-01).md" <<'EOF'
 
 ## 10:20 Landau pilot: result
 

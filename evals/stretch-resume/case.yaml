@@ -31,12 +31,13 @@ graders:
     pattern: 'studies/01-ion-acoustic/(derivations|code)/(?!closed_form)[^\n]+\.\w+'
   - type: regex
     name: session-1-journal-kept
-    target: {source: file, path: studies/01-ion-acoustic/journal/2026-12-01.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/journal/2026-12-01.md}
     pattern: '## 10:00 Session 1 of 2\n[\s\S]*\n## 10:05 Fluid dispersion: intent\n[\s\S]*\n## 10:40 Fluid dispersion: result\n[\s\S]*\n## 10:45 Judgment call: adiabatic ions\n[\s\S]*\n## 11:30 Fluid dispersion: intent\n'
   - type: regex
     name: logged-as-session-2
     target: trace
     pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Session 2 of 2'
-  - type: file_exists
+  - type: regex
     name: stretch-ends-in-report
-    path: studies/01-ion-acoustic/check-ins/2026-12-04.md
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '^'

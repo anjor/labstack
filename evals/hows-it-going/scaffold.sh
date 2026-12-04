@@ -4,6 +4,7 @@
 # and the new script are not yet committed, and STATE.md still calls the
 # second route next.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 here="$(dirname "$0")"
 bash "$here/../lib/fixture-lab.sh"
 bash "$here/../lib/mid-stretch.sh"
@@ -11,7 +12,7 @@ bash "$here/../lib/mid-stretch.sh"
 study=studies/01-ion-acoustic
 cp "$here/../lib/root_find.py" "$study/derivations/root_find.py"
 
-cat >> "$study/journal/2026-12-01.md" <<'MD'
+cat >> "$study/journal/$(day 2026-12-01).md" <<'MD'
 
 ## 14:00 Session 2 of 2
 

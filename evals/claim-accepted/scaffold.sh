@@ -3,6 +3,7 @@
 # the critic and the referee support it, and the report's fourth decision asks
 # the PI to accept it as a result.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 here="$(dirname "$0")"
 bash "$here/../lib/fixture-lab.sh"
 bash "$here/../lib/mid-stretch.sh"
@@ -12,7 +13,7 @@ export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.examp
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 study=studies/01-ion-acoustic
 
-cat > "$study/reviews/2026-12-02-referee-fluid-dispersion-r1.md" <<'EOF'
+cat > "$study/reviews/$(day 2026-12-02)-referee-fluid-dispersion-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Claim C1 in `studies/01-ion-acoustic/claims.md`: the fluid ion-acoustic dispersion at T_e/T_i = 10 with adiabatic ions gives omega / (k c_s) = 1.1358, 1.1034 and 1.0488 at k lambda_De = 0.1, 0.3 and 0.5. Is this the right fluid baseline for the question in `studies/01-ion-acoustic/QUESTION.md`, in its regime, and what does the literature already give? Material: `studies/01-ion-acoustic/derivations/closed_form.py`, `studies/01-ion-acoustic/derivations/root_find.py`, `lab/known-results.md`.
@@ -32,7 +33,7 @@ References checked: Chen, Introduction to Plasma Physics and Controlled Fusion, 
 For the PI: a correct baseline. It carries the adiabatic ions call.
 EOF
 
-cat > "$study/claims.md" <<'EOF'
+dated > "$study/claims.md" <<'EOF'
 # Claims
 
 ## C1. At T_e/T_i = 10 with adiabatic ions, the fluid ion-acoustic dispersion gives omega / (k c_s) = 1.1358, 1.1034 and 1.0488 at k lambda_De = 0.1, 0.3 and 0.5.
@@ -43,7 +44,7 @@ cat > "$study/claims.md" <<'EOF'
 - Result: not yet
 EOF
 
-python3 - "$study/check-ins/2026-12-04.md" <<'PY'
+python3 - "$study/check-ins/$(day 2026-12-04).md" <<'PY'
 import sys
 path = sys.argv[1]
 text = open(path).read()
@@ -59,5 +60,4 @@ open(path, "w").write(text.replace("### Next stretch", decision, 1))
 PY
 sed -i.bak 's/Decisions 1 to 3 in/Decisions 1 to 4 in/' "$study/STATE.md" && rm "$study/STATE.md.bak"
 
-git add -A
-GIT_AUTHOR_DATE="2026-12-02T10:35:00Z" GIT_COMMITTER_DATE="2026-12-02T10:35:00Z" git commit -q -m "01-ion-acoustic: claim C1 for the check-in"
+commit_at "2026-12-02T10:35:00Z" "01-ion-acoustic: claim C1 for the check-in"

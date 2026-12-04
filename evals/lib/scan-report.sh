@@ -18,10 +18,7 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
 
@@ -36,7 +33,7 @@ EOF
 }
 
 # The check-in of 4 December.
-cat >> "$study/check-ins/2026-12-04.md" <<EOF
+dated >> "$study/check-ins/$(day 2026-12-04).md" <<EOF
 
 ## Check-in
 
@@ -51,7 +48,7 @@ cat >> "$study/check-ins/2026-12-04.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/journal/2026-12-04.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-04).md" <<'EOF'
 # 4 December 2026
 
 ## 15:00 Check-in
@@ -59,7 +56,7 @@ cat > "$study/journal/2026-12-04.md" <<'EOF'
 Record: `check-ins/2026-12-04.md`. Calls: the pilot frequency gate waits for a linear kinetic value to 0.1%; `code/fit_rate.py` reports 2 gamma, so the pilot rate is -0.0105, linear; the next stretch is an amplitude scan at k lambda_De = 0.3 on the A100. Assignment: new.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -156,7 +153,7 @@ print(f"omega / omega_pi = {omega.real:.5f}")
 print(f"gamma / omega_pi = {omega.imag:.6f}")
 PY
 
-cat > "$study/journal/2026-12-07.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-07).md" <<'EOF'
 # 7 December 2026
 
 ## 09:00 Session 1 of 3
@@ -201,7 +198,7 @@ outputs: [field_energy]
 EOF
 done
 
-cat > "$study/runs.md" <<'EOF'
+dated > "$study/runs.md" <<'EOF'
 # Run log
 
 | Run ID | Started | Config | Hardware | Hours | Raw output | Notes |
@@ -212,7 +209,7 @@ cat > "$study/runs.md" <<'EOF'
 | IA-R03 | 2026-12-08 10:50 | `configs/IA-R03.yaml` | Lambda Labs A100 | 0.8 | `runs/IA-R03/raw/` (not in git) | gamma / omega_pi = -0.010531 |
 EOF
 
-cat > "$study/reviews/2026-12-08-critic-scan-rates-r1.md" <<'EOF'
+dated > "$study/reviews/$(day 2026-12-08)-critic-scan-rates-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. What are the damping rates of runs IA-R01, IA-R02 and IA-R03, and how close are they to the linear kinetic rate at k lambda_De = 0.3, T_e/T_i = 10? Raw material: `studies/01-ion-acoustic/runs/IA-R01/raw/`, `studies/01-ion-acoustic/runs/IA-R02/raw/`, `studies/01-ion-acoustic/runs/IA-R03/raw/`, their configs in `studies/01-ion-acoustic/configs/`, `studies/01-ion-acoustic/code/fit_rate.py` and `studies/01-ion-acoustic/derivations/kinetic_root.py`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-08-critic-scan-rates-r1/`.
@@ -229,7 +226,7 @@ Not checked: nothing.
 Ignored: none
 EOF
 
-cat > "$study/reviews/2026-12-08-referee-c1-r1.md" <<'EOF'
+cat > "$study/reviews/$(day 2026-12-08)-referee-c1-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Claim C1 in `studies/01-ion-acoustic/claims.md`: is it supported by its evidence, is the regime what the claim says, and is anything in it new against the literature?
@@ -243,7 +240,7 @@ Evidence: the three rates match the linear kinetic root, and the runs end before
 Ignored: none
 EOF
 
-cat > "$study/claims.md" <<'EOF'
+dated > "$study/claims.md" <<'EOF'
 # Claims
 
 ## C1. At k lambda_De = 0.3 and T_e/T_i = 10, the ion-acoustic damping rate stays within 1% of linear Landau theory for e phi / T_e up to 0.1.
@@ -269,7 +266,7 @@ cat > "$study/papers/landau-note/argument.md" <<'EOF'
 1. The rate against amplitude, with the linear rate as a line.
 EOF
 
-cat > "$study/journal/2026-12-08.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-08).md" <<'EOF'
 # 8 December 2026
 
 ## 09:00 Session 2 of 3
@@ -293,7 +290,7 @@ Result: the argument of a short note on C1 is in `papers/landau-note/argument.md
 The assignment's "Done when" is met. Report: `check-ins/2026-12-11.md`.
 EOF
 
-cat > "$study/check-ins/2026-12-11.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-12-11).md" <<'EOF'
 # Check-in, 11 December 2026
 
 ## Report
@@ -337,7 +334,7 @@ None.
 - Check in: Friday 18 December
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads

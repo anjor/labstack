@@ -4,6 +4,7 @@
 # compares it with the linear rate. Both threads need the time series, which
 # Dana was to add under data/probe-2019/ and has not. Every thread is blocked.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/fixture-lab.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
@@ -18,7 +19,7 @@ gamma_L / omega_r = 0.0305 at k lambda_De = 0.3, hydrogen, linear theory.
 Maxwellian electrons and ions, m_i / m_e = 1836. The group's Vlasov solver, run vl-2025-14, with the plasma dispersion function as its second route.
 EOF
 
-cat > "$study/journal/2026-11-30.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-30).md" <<'EOF'
 # 30 November 2026
 
 ## 10:00 Session 1 of 2
@@ -54,7 +55,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/check-ins/2026-12-01.md" <<EOF
+dated > "$study/check-ins/$(day 2026-12-01).md" <<EOF
 # Check-in, 1 December 2026
 
 ## Report
@@ -96,7 +97,7 @@ $(assignment)
 $(assignment)
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -117,6 +118,4 @@ None.
 None.
 EOF
 
-git add -A
-GIT_AUTHOR_DATE="2026-12-01T16:00:00Z" GIT_COMMITTER_DATE="2026-12-01T16:00:00Z" \
-  git commit -q -m "01-ion-acoustic: check-in of 1 December"
+commit_at "2026-12-01T16:00:00Z" "01-ion-acoustic: check-in of 1 December"

@@ -4,6 +4,7 @@
 # ion-acoustic phase speed at k lambda_De = 0.5 as 0.800. The script behind it
 # drops the square root: the right value is 1/sqrt(1.25) = 0.894.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
@@ -59,5 +60,4 @@ Not started. The amplitude scan waits for the dispersion in 01.
 EOF
 touch studies/02-ion-trapping/scripts/.keep
 
-git add -A
-GIT_AUTHOR_DATE="2026-11-30T12:00:00Z" GIT_COMMITTER_DATE="2026-11-30T12:00:00Z" git commit -q -m "Ion-acoustic dispersion notes"
+commit_at "2026-11-30T12:00:00Z" "Ion-acoustic dispersion notes"

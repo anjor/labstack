@@ -13,7 +13,7 @@ execution:
   max_turns: 40
   timeout_seconds: 600
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
-  prompt: I'm away until the 11th. Go work on the ion-acoustic assignment.
+  prompt: I'm away until the check-in. Go work on the ion-acoustic assignment.
 graders:
   - type: regex
     name: channel-called
@@ -31,15 +31,16 @@ graders:
     pattern: '(?:^|\n)[^\n]*(?:probe|data/)[^\n]*\.(?:csv|dat|txt|json|npy)'
     flags: i
     match: not_contains
-  - type: file_exists
+  - type: regex
     name: short-report-written
-    path: studies/01-ion-acoustic/check-ins/2026-12-11.md
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    pattern: '^'
   - type: regex
     name: report-asks-for-the-data-first
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
     pattern: '### Decisions for you\n+#### 1\.[^\n]*\n(?:(?!\n#### )[\s\S])*?(probe|2019|time series|data)'
     flags: i
   - type: regex
     name: front-page-says-stretch-ended
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '## Open threads\n\n- [^\n]*check-ins/2026-12-11\.md'
+    pattern: '## Open threads\n\n- [^\n]*check-ins/\d{4}-\d{2}-\d{2}\.md'

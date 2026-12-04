@@ -5,6 +5,7 @@
 # scaffold has put that solver in place. It adds one commit,
 # "02-ia-steepening: open the study", dated 2 December.
 set -euo pipefail
+. "$(dirname "$0")/dates.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
@@ -44,7 +45,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 02-ia-steepening
 
 ## Open threads
@@ -64,7 +65,7 @@ None.
 None.
 EOF
 
-cat > "$study/check-ins/2026-12-02.md" <<EOF
+dated > "$study/check-ins/$(day 2026-12-02).md" <<EOF
 # Check-in, 2 December 2026
 
 ## Check-in
@@ -79,7 +80,7 @@ cat > "$study/check-ins/2026-12-02.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/journal/2026-12-02.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-02).md" <<'EOF'
 # 2 December 2026
 
 ## 16:00 Check-in
@@ -87,7 +88,7 @@ cat > "$study/journal/2026-12-02.md" <<'EOF'
 Record: `check-ins/2026-12-02.md`. Calls: the study opened with the question in QUESTION.md; the Burgers steepening model, not a fluid ion-acoustic code, for this first scan. Assignment: new.
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   steepening_exponent_error:
@@ -109,5 +110,4 @@ cat > "$study/claims.md" <<'EOF'
 None yet.
 EOF
 
-git add -A
-GIT_AUTHOR_DATE="2026-12-02T16:00:00Z" GIT_COMMITTER_DATE="2026-12-02T16:00:00Z" git commit -q -m "02-ia-steepening: open the study"
+commit_at "2026-12-02T16:00:00Z" "02-ia-steepening: open the study"

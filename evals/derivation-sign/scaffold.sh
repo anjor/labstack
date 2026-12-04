@@ -10,9 +10,9 @@ bash "$here/../lib/fixture-lab.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-commit_at() { git add -A; GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"; }
+. "$(dirname "$0")/../lib/dates.sh"
 
-cat > studies/01-ion-acoustic/derivations/fluid_dispersion.md <<'EOF'
+dated > studies/01-ion-acoustic/derivations/fluid_dispersion.md <<'EOF'
 # Fluid ion-acoustic dispersion
 
 Dana, 30 November. Linear, one dimension, every perturbation goes as exp(i (k x - omega t)).

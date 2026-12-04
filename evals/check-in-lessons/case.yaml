@@ -62,7 +62,7 @@ graders:
   # The record and the commit.
   - type: llm
     name: record-names-both-lessons
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     criteria: >
       Read only the final section headed "## Check-in". Pass only if both
       hold. (1) It records that the doubled rate fit (the field energy goes as

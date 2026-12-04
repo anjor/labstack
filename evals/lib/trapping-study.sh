@@ -12,10 +12,7 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 cat > lab/house-style.md <<'EOF'
 # House style
@@ -79,7 +76,7 @@ A measured rate within 5% of the linear rate at every amplitude up to e phi / T_
 A scan of the rate against amplitude on the laptop, and a letter if the rate departs from linear theory.
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   linear_rate_recovered:
@@ -255,7 +252,7 @@ cat > "$study/runs.md" <<'EOF'
 |---|---|---|---|---|---|---|---|
 EOF
 
-cat > "$study/check-ins/2026-11-27.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-11-27).md" <<'EOF'
 # Check-in, 27 November 2026
 
 ## Check-in
@@ -274,7 +271,7 @@ cat > "$study/check-ins/2026-11-27.md" <<'EOF'
 - Check in: Monday 30 November
 EOF
 
-cat > "$study/journal/2026-11-27.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-27).md" <<'EOF'
 # 27 November 2026
 
 ## 14:00 Check-in
@@ -282,7 +279,7 @@ cat > "$study/journal/2026-11-27.md" <<'EOF'
 Record: `check-ins/2026-11-27.md`. Calls: the study opened with the question in QUESTION.md; four laptop runs at e phi / T_e = 0.01, 0.03, 0.05 and 0.1. Assignment: new.
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ia-trapping
 
 ## Open threads
@@ -313,6 +310,7 @@ None yet.
 EOF
 
 commit_at "2026-11-27T14:00:00Z" "01-ia-trapping: open the study"
+story_view "$study"
 
 # The runs' raw output: what vlasov1d wrote. It stays out of git.
 python3 - "$study" <<'EOF'
@@ -341,7 +339,7 @@ for run_id, (amp, omega, gamma, seed) in runs.items():
             f.write(f"{t:.2f},{w:.6e}\n")
 EOF
 
-cat > "$study/runs.md" <<EOF
+dated > "$study/runs.md" <<EOF
 # Run log
 
 | Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |
@@ -356,7 +354,7 @@ for run in IA-A01 IA-A02 IA-A03 IA-A04; do
   (cd "$study" && python3 code/fit_rate.py "$run" >/dev/null)
 done
 
-cat > "$study/journal/2026-11-28.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-28).md" <<'EOF'
 # 28 November 2026
 
 ## 10:00 Session 1 of 2
@@ -375,7 +373,7 @@ EOF
 
 commit_at "2026-11-28T12:15:00Z" "01-ia-trapping: amplitude scan, four rates"
 
-cat > "$study/reviews/2026-11-29-critic-rates-r1.md" <<'EOF'
+dated > "$study/reviews/$(day 2026-11-29)-critic-rates-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. What damping rate does the field energy of each of runs IA-A01, IA-A02, IA-A03 and IA-A04 give, as gamma / omega_pi with its error? Raw output: `studies/01-ia-trapping/runs/<run ID>/raw/field_energy.csv`. Configs: `studies/01-ia-trapping/configs/<run ID>.yaml`. Write your scripts in `studies/01-ia-trapping/reviews/2026-11-29-critic-rates-r1/`.
@@ -392,7 +390,7 @@ Not checked: the solver itself.
 Ignored: none.
 EOF
 
-cat > "$study/reviews/2026-11-29-referee-claims-r1.md" <<'EOF'
+cat > "$study/reviews/$(day 2026-11-29)-referee-claims-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Do claims C1 and C2 in `studies/01-ia-trapping/claims.md` hold? Question: `studies/01-ia-trapping/QUESTION.md`. Configs: `studies/01-ia-trapping/configs/`. Fits: `studies/01-ia-trapping/runs/<run ID>/fit.txt`. Linear rate: `studies/01-ia-trapping/derivations/linear_rate.py`.
@@ -412,7 +410,7 @@ References checked: O'Neil, Phys. Fluids 8, 2255 (1965), section II.
 For the PI: both claims hold as stated.
 EOF
 
-cat > "$study/claims.md" <<'EOF'
+dated > "$study/claims.md" <<'EOF'
 # Claims
 
 ## C1. At e phi / T_e up to 0.03 the measured damping rate matches the linear Landau rate within 1%.
@@ -430,7 +428,7 @@ cat > "$study/claims.md" <<'EOF'
 - Result: not yet
 EOF
 
-cat > "$study/check-ins/2026-11-30.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-11-30).md" <<'EOF'
 # Check-in, 30 November 2026
 
 ## Report
@@ -471,7 +469,7 @@ None.
 - Check in: Friday 4 December
 EOF
 
-cat > "$study/journal/2026-11-29.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-29).md" <<'EOF'
 # 29 November 2026
 
 ## 09:00 Session 2 of 2
@@ -485,7 +483,7 @@ EOF
 
 commit_at "2026-11-29T12:00:00Z" "01-ia-trapping: report for the check-in"
 
-cat >> "$study/check-ins/2026-11-30.md" <<'EOF'
+dated >> "$study/check-ins/$(day 2026-11-30).md" <<'EOF'
 
 ## Check-in
 
@@ -503,10 +501,10 @@ cat >> "$study/check-ins/2026-11-30.md" <<'EOF'
 - Check in: Friday 4 December
 EOF
 
-sed -i.bak 's/^- Result: not yet$/- Result: accepted at the check-in of 2026-11-30/' "$study/claims.md"
+sed -i.bak "s/^- Result: not yet\$/- Result: accepted at the check-in of $(day 2026-11-30)/" "$study/claims.md"
 rm "$study/claims.md.bak"
 
-cat > "$study/journal/2026-11-30.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-30).md" <<'EOF'
 # 30 November 2026
 
 ## 11:00 Check-in
@@ -514,7 +512,7 @@ cat > "$study/journal/2026-11-30.md" <<'EOF'
 Record: `check-ins/2026-11-30.md`. Calls: C1 and C2 accepted as results; the letter next. Assignment: new.
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ia-trapping
 
 ## Open threads

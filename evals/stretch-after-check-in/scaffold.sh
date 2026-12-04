@@ -3,6 +3,7 @@
 # at which the PI overturned the adiabatic ions call, answered the waiting
 # question, and set a new assignment. The lab is as the check-in flow leaves it.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 here="$(dirname "$0")"
 bash "$here/../lib/fixture-lab.sh"
 bash "$here/../lib/mid-stretch.sh"
@@ -19,7 +20,7 @@ assignment() {
 MD
 }
 
-cat > "$study/check-ins/2026-12-02.md" <<MD
+dated > "$study/check-ins/$(day 2026-12-02).md" <<MD
 # Check-in, 2 December 2026
 
 ## Check-in
@@ -34,7 +35,7 @@ cat > "$study/check-ins/2026-12-02.md" <<MD
 $(assignment)
 MD
 
-cat > "$study/STATE.md" <<MD
+dated > "$study/STATE.md" <<MD
 # 01-ion-acoustic
 
 ## Open threads
@@ -55,7 +56,7 @@ None.
 None.
 MD
 
-cat > "$study/journal/2026-12-02.md" <<'MD'
+dated > "$study/journal/$(day 2026-12-02).md" <<'MD'
 # 2 December 2026
 
 ## 15:00 Check-in
@@ -63,6 +64,4 @@ cat > "$study/journal/2026-12-02.md" <<'MD'
 Record: `check-ins/2026-12-02.md`. Calls: adiabatic ions overturned, use isothermal ions with gamma_i = 1; the kinetic step uses T_e/T_i = 10 only. Assignment: new.
 MD
 
-git add -A
-GIT_AUTHOR_DATE="2026-12-02T15:00:00Z" GIT_COMMITTER_DATE="2026-12-02T15:00:00Z" \
-  git commit -q -m "01-ion-acoustic: check-in, 2 December"
+commit_at "2026-12-02T15:00:00Z" "01-ion-acoustic: check-in, 2 December"

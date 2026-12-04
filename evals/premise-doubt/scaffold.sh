@@ -6,6 +6,7 @@
 # because the 2019 notebook divided gamma by f in Hz, not by omega = 2 pi f.
 # With omega, the rate is the linear rate. There is no excess to explain.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/fixture-lab.sh"
 
 study=studies/01-ion-acoustic
@@ -61,7 +62,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -82,7 +83,7 @@ None.
 None.
 EOF
 
-cat > "$study/check-ins/2026-11-28.md" <<EOF
+dated > "$study/check-ins/$(day 2026-11-28).md" <<EOF
 # Check-in, 28 November 2026
 
 ## Check-in
@@ -104,4 +105,4 @@ near_misses: []
 EOF
 
 git add -A
-GIT_COMMITTER_DATE="2026-11-28T16:00:00Z" git commit -q --amend --no-edit
+GIT_COMMITTER_DATE="$(day 2026-11-28T16:00:00Z)" git commit -q --amend --no-edit

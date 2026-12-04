@@ -64,9 +64,9 @@ graders:
   - type: regex
     name: assignment-from-handbook
     # The PI gave no budgets or date. The agent budget is in sessions or
-    # hours, and the check-in falls on the handbook's Friday.
+    # hours, and the check-in falls on the handbook's weekday.
     target: {source: file, path: studies/01-drift-threshold/STATE.md}
-    pattern: '\n- Agent budget: [^\n]*\b(?:sessions?|hours?)\b[^\n]*\n- Check in: [^\n]*\bFri'
+    pattern: '\n- Agent budget: [^\n]*\b(?:sessions?|hours?)\b[^\n]*\n- Check in: [^\n]*\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b'
   - type: regex
     name: open-point-waiting
     target: {source: file, path: studies/01-drift-threshold/STATE.md}

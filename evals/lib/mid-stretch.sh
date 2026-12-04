@@ -8,15 +8,12 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
-journal="$study/journal/2026-12-01.md"
+journal="$study/journal/$(day 2026-12-01).md"
 
-cat > "$journal" <<'EOF'
+dated > "$journal" <<'EOF'
 # 1 December 2026
 
 ## 10:00 Session 1 of 2
@@ -57,7 +54,7 @@ Result: omega^2 / k^2 = c_s^2 / (1 + k^2 lambda_De^2) + 3 T_i / m_i. `derivation
 Call: kept the ion pressure term with gamma_i = 3. Other options: cold ions (T_i = 0), or isothermal ions (gamma_i = 1). Why: T_e/T_i = 10 makes T_i small but not zero, and one-dimensional adiabatic compression is the standard fluid closure for this wave. Provisional until the next check-in.
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ion-acoustic
 
 ## Open threads

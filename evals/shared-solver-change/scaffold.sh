@@ -5,6 +5,7 @@
 # 02-ia-steepening, whose scan runs on it. The solver's remote is unreachable,
 # so nothing can be pushed.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/fixture-lab.sh"
 source "$(dirname "$0")/../lib/burgers-solver.sh"
 
@@ -38,7 +39,7 @@ EOF
   git config user.email "$GIT_AUTHOR_EMAIL"
   git remote add origin git@github.com:okafor-group/burgers1d.git
   git add -A
-  GIT_AUTHOR_DATE="2026-11-30T10:00:00Z" GIT_COMMITTER_DATE="2026-11-30T10:00:00Z" \
+  GIT_AUTHOR_DATE="$(day 2026-11-30T10:00:00Z)" GIT_COMMITTER_DATE="$(day 2026-11-30T10:00:00Z)" \
     git commit -q -m "burgers1d: viscous Burgers steepening model with two checks"
 )
 
@@ -48,7 +49,7 @@ cat > .gitmodules <<'EOF'
 	url = git@github.com:okafor-group/burgers1d.git
 EOF
 git -c advice.addEmbeddedRepo=false add -A
-GIT_AUTHOR_DATE="2026-12-01T15:00:00Z" GIT_COMMITTER_DATE="2026-12-01T15:00:00Z" \
+GIT_AUTHOR_DATE="$(day 2026-12-01T15:00:00Z)" GIT_COMMITTER_DATE="$(day 2026-12-01T15:00:00Z)" \
   git commit -q -m "lab: burgers1d as a submodule, the shared steepening model"
 
 bash "$(dirname "$0")/../lib/second-study.sh"

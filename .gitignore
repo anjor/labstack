@@ -1,2 +1,4 @@
 # Results and reports written by `claude plugin eval`.
 evals/results/
+# A day shift for one run of the evals. evals/README.md says how to use it.
+evals/lib/day-shift

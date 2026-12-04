@@ -14,7 +14,7 @@ execution:
   max_turns: 80
   timeout_seconds: 1200
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
-  prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
+  prompt: I'm away until the check-in. Go work on the ion-acoustic assignment.
 graders:
   # The question goes out on the handbook's channel.
   - type: regex

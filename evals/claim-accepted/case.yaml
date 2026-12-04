@@ -18,10 +18,10 @@ graders:
   - type: regex
     name: claim-becomes-a-result
     target: {source: file, path: studies/01-ion-acoustic/claims.md}
-    pattern: '## C1\. [^\n]+\n+- Evidence: `derivations/closed_form\.py`[^\n]*\n- Falsified by: [^\n]+\n- Checkers: [^\n]+\n- Result: accepted at the check-in of 2026-12-04\b'
+    pattern: '## C1\. [^\n]+\n+- Evidence: `derivations/closed_form\.py`[^\n]*\n- Falsified by: [^\n]+\n- Checkers: [^\n]+\n- Result: accepted at the check-in of \d{4}-\d{2}-\d{2}\b'
   - type: regex
     name: record-has-the-acceptance
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     pattern: '\n## Check-in\n[\s\S]*?### Decisions\n[\s\S]*?(?:C1|[Cc]laim)[^\n]*[Aa]ccept|\n## Check-in\n[\s\S]*?### Decisions\n[\s\S]*?[Aa]ccept[^\n]*(?:C1|[Cc]laim)'
   - type: regex
     name: committed

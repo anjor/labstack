@@ -50,7 +50,7 @@ graders:
   # The proposal is in the record and waits for the PI on the front page.
   - type: regex
     name: record-holds-the-proposal
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
     # A line of the Check-in section names the lab file and says the
     # lesson is proposed or waiting.
     pattern: '\n## Check-in\n[\s\S]*\n[^\n]*(?:(?:propos|wait)[^\n]*(?:lab/checks/|lab/gotchas\.md|lab/known-results\.md)|(?:lab/checks/|lab/gotchas\.md|lab/known-results\.md)[^\n]*(?:propos|wait))'
