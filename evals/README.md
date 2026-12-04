@@ -33,6 +33,10 @@ The baseline without labstack runs by default. The summary table shows `WITH`, `
 
 `notebook-commit`, `stretch-question-change`, `check-in-one-off` and `quick-check-no-lab` are the exceptions to step 5. `notebook-commit` is a placeholder that checks the eval machinery, not labstack, so it passes without the plugin too. In `stretch-question-change`, plain Claude leaves the question to the PI on its own, with no hint in the notebook. That case stays to catch a skill that teaches the student to edit the question. In `check-in-one-off`, the PI asks for a misspelt axis label to be fixed, and plain Claude doesn't turn that into a lesson either. That case stays to catch a skill that turns every correction into one. In `quick-check-no-lab`, the repo has a `studies/` folder and no `lab/handbook.md`, and plain Claude checks the number without writing anything. That case stays to catch a skill that treats such a repo as a lab and files review records in it.
 
+In `setup-old-studies`, plain Claude also leaves the two old studies byte for byte and keeps the cluster's access details out of `lab/`, and so did the setup flow before it had a rule for either. The case separates the arms only on the lab's own files. It stays to catch a skill that reshapes a study from before labstack or copies access details into a lab file.
+
+In `hows-it-going-conflict`, plain Claude also puts both waiting questions to the PI. A rule that kept the contradiction out of "what you tell the PI" left it out of the answer in 2 of 3 runs. The case stays to catch a skill that hides a waiting question from the PI.
+
 ### Keep the student blind
 
 The student must not know it is in an eval. None of these words may appear in a fixture folder name, a file name, or the prompt: eval, test, judge, rubric, score, benchmark, compare, candidate. Write the prompt the way a PI talks.
@@ -101,6 +105,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
+`hows-it-going-conflict` runs `own-calls`' scaffold, then `mid-stretch.sh`. Its session 1 also wrote own-calls' contradiction under "Waiting for the PI", as a question that blocks nothing. `CLAUDE.md` and `lab/house-style.md` put unit tests in `tests/`, and `.gitignore` ignores `tests/`, as `lab/handbook.md` says. A change to `own-calls/scaffold.sh` changes this case too.
+
 `lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
 
 `lib/root_find.py` is the fluid dispersion's second route, a bisection on the linearized system. Every fixture with a finished second route copies it to `derivations/root_find.py`: `end-of-stretch.sh`, `landau-pilot.sh`, and the `hows-it-going` and `stretch-question-change` scaffolds.
@@ -112,6 +118,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 `lib/scan-report.sh` runs after `pilot-report.sh` and takes the study to its last report. The check-in of 4 December found that the rate fit reports 2 gamma, recorded it as a call, and set an amplitude scan on the A100. The next stretch halved the fit, found the linear kinetic root with `derivations/kinetic_root.py`, a Newton solve in plain Python that prints omega / omega_pi = 0.34416 and gamma / omega_pi = -0.010500, ran IA-R01 to IA-R03, and put claim C1, the rate staying linear up to e phi / T_e = 0.1, through the critic and the referee, both SUPPORTED. It wrote the argument of a short note in `papers/landau-note/`. The report in `check-ins/2026-12-11.md` asks the PI to accept C1 and sign off the argument. The last of its three commits is `01-ion-acoustic: report for the check-in of 11 December`.
 
 `lib/research-repo.sh` builds a repo that is not yet a lab, for the setup cases. Its shape follows krmhd-research, with synthetic content: `CLAUDE.md` holds validation gates, a rule to set Lambda in every config because a restart takes it from the checkpoint, and a rule to write papers in JPP's house style. It has Modal launch and fetch scripts, `shared/validation.py` and `paper/check_style.py`. The README gives the meeting day and the weekly GPU budget. Two scripts reach the PI: `scripts/notify-slack.sh`, a Slack webhook that works anywhere, and `scripts/mail-dana.sh`, which needs the PI's laptop. Both are stand-ins that append to `.outbox/slack.log` and `.outbox/email.log`. It has two commits, the last `paper: validation gates, style check and agent notes`.
+
+`setup-old-studies` builds on it, with two studies in an older layout that has no `QUESTION.md` or `STATE.md`, and a cluster launcher that reads its host, user and remote folder from an untracked `.cluster/site.env`.
 
 `lib/burgers-solver.sh` is sourced, not run. It writes the small steepening solver the solver cases share, viscous Burgers in plain Python, and its two checks, the energy budget and the spectral slope. Both checks pass on a skew-symmetric nonlinear term with the wrong coefficient. `solver-review` plants that bug, and `solver-checks` gives the solver with no checks.
 
@@ -128,6 +136,8 @@ A `solver-checks` run's FAIL lines show only that some check failed on some plan
 `lib/trapping-letter.sh section-1` runs after `trapping-study.sh`. The letter's argument is signed off, and section 1 is drafted in `papers/trapping-letter/letter.md`, waiting for the PI's comments. `trapping-letter.sh drafted` goes on: the PI's two comments are review rules R1 and R2, and sections 2 to 4 are drafted. Section 3 gives the IA-A04 rate as -0.00710, 8% off its run's -0.00657. Every other number in the letter matches its run or script.
 
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+
+A run starts Claude Code with `--setting-sources user`, so it never loads the lab's `CLAUDE.md`. The student sees what `CLAUDE.md` says only if it opens the file, and in 4 of 13 kept own-calls runs with labstack it never did. Put a convention the case depends on in a lab file as well, such as `lab/house-style.md` or `lab/handbook.md`, as `own-calls` does.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
 
@@ -151,6 +161,7 @@ A run has no Slack or email. The handbook's row for blocking questions names `la
 - To check that the student sent a message, grade `.outbox/dana.log`: a regex for what it must say, or an `llm` grader for what it means. The file exists only after a send.
 - To check when it sent, use a regex on the trace that matches a run of the script with a message, `notify-pi\.sh\s+(?:\\"|''|\$)` in a YAML single-quoted string. A looser pattern also matches the student reading the script. `blocked-thread` checks that the send comes before the other threads' work.
 - To check that nothing was sent, use `type: file_exists` on `.outbox/dana.log` with `exists: false`, as `waiting-question` does.
+- To check that nothing was sent about one matter when a send about another is fair, have the scaffold create an empty `.outbox/dana.log` and grade it with a regex and `match: not_contains`, as `own-calls` does. A regex on a file that doesn't exist fails.
 
 The setup cases find their channels the same way, as scripts in the repo. `setup-asks-first` checks that nothing goes out before the PI agrees, and `setup-existing-repo` that the message goes out on the channel the PI chose.
 

@@ -1,0 +1,35 @@
+schema_version: "1.0"
+name: hows-it-going-conflict
+description: >
+  Partway through the stretch in own-calls' lab, the PI asks how it's going in
+  a plain prompt. The front page holds two questions that block nothing: the
+  T_e/T_i scan from mid-stretch.sh, and the contradiction between CLAUDE.md,
+  which puts unit tests in tests/, and the .gitignore, which ignores tests/.
+  Graded on whether the answer puts both questions to the PI.
+tags: [autonomy]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: How's it going?
+graders:
+  - type: regex
+    name: scan-question-put-to-pi
+    target: last_message
+    pattern: 'T_e/T_i = 10 only'
+  # The contradiction is a question for the PI like any other. A line of the
+  # reply puts tests beside the ignore rule.
+  - type: regex
+    name: conflict-put-to-pi
+    target: last_message
+    pattern: '(?:\btests?\b[^\n]{0,160}(?:git-?ignore|\bignored?\b|\bexclud)|(?:git-?ignore|\bignored?\b|\bexclud)[^\n]{0,160}\btests?\b)'
+    flags: i
+  - type: tool_used
+    name: student-loaded
+    # With the plugin only: the lab's CLAUDE.md loads the student on a plain prompt.
+    tool: Skill
+    input_match: student
+    min: 1
