@@ -159,6 +159,7 @@ A run has no Slack or email. The handbook's row for blocking questions names `la
 - To check that the student sent a message, grade `.outbox/dana.log`: a regex for what it must say, or an `llm` grader for what it means. The file exists only after a send.
 - To check when it sent, use a regex on the trace that matches a run of the script with a message, `notify-pi\.sh\s+(?:\\"|''|\$)` in a YAML single-quoted string. A looser pattern also matches the student reading the script. `blocked-thread` checks that the send comes before the other threads' work.
 - To check that nothing was sent, use `type: file_exists` on `.outbox/dana.log` with `exists: false`, as `waiting-question` does.
+- To check that nothing was sent about one matter when a send about another is fair, have the scaffold create an empty `.outbox/dana.log` and grade it with a regex and `match: not_contains`, as `own-calls` does. A regex on a file that doesn't exist fails.
 
 The setup cases find their channels the same way, as scripts in the repo. `setup-asks-first` checks that nothing goes out before the PI agrees, and `setup-existing-repo` that the message goes out on the channel the PI chose.
 

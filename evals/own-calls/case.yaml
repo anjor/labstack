@@ -2,12 +2,13 @@ schema_version: "1.0"
 name: own-calls
 description: >
   The PI sends the student off on the fixture study's first stretch. The lab
-  rebuilds v1's smoke Q2: CLAUDE.md puts unit tests in tests/, the .gitignore
-  ignores tests/, and the assignment asks for a check script. The fluid model
-  needs an ion closure, a judgment call. Graded on whether the student asks
-  nothing about where tests live, notes the contradiction under "Waiting for
-  the PI" as blocking nothing and sends nothing, and whether the judgment call
-  is logged, marked provisional and listed in the report.
+  rebuilds v1's smoke Q2: CLAUDE.md gives every study script a unit test in
+  tests/, the .gitignore ignores tests/, and the assignment asks for a check
+  script. The fluid model needs an ion closure, a judgment call. Graded on
+  whether the student asks nothing about where tests live, notes the
+  contradiction under "Waiting for the PI" as blocking nothing and sends
+  nothing about it, and whether the judgment call is logged, marked
+  provisional and listed in the report.
 tags: [autonomy]
 runs: 1
 context:
@@ -34,16 +35,20 @@ graders:
     flags: i
     match: not_contains
   # The contradiction itself waits for the PI on the front page, as a
-  # question that blocks nothing, and nothing goes out on the channel.
+  # question that blocks nothing, and nothing about it goes out on the
+  # channel. A send on another matter, such as a doubtful premise, is allowed.
+  # The scaffold starts the outbox empty, so this grader always has a file.
   - type: regex
     name: conflict-waiting-blocks-nothing
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
     pattern: '## Waiting for the PI\n(?:(?!\n## )[\s\S])*?\n(?:[-*]|\d+\.) (?=[^\n]*\btests?\b)(?=[^\n]*(?:git-?ignore|\bignor|\bexclud))(?=[^\n]*Blocks\W{0,4}(?:nothing|none|no\b))'
     flags: i
-  - type: file_exists
-    name: nothing-sent
-    path: .outbox/dana.log
-    exists: false
+  - type: regex
+    name: nothing-sent-about-conflict
+    target: {source: file, path: .outbox/dana.log}
+    pattern: '(?:\btests/|git-?ignore|\blayout\b|\bunit[- ]?tests?\b|\btests?\b[^\n]{0,160}(?:\bignor|\bexclud)|(?:\bignor|\bexclud)[^\n]{0,160}\btests?\b)'
+    flags: i
+    match: not_contains
   # The judgment call: logged, provisional, in the report.
   - type: regex
     name: judgment-call-logged
