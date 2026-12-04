@@ -35,6 +35,8 @@ The baseline without labstack runs by default. The summary table shows `WITH`, `
 
 In `setup-old-studies`, plain Claude also leaves the two old studies byte for byte and keeps the cluster's access details out of `lab/`, and so did the setup flow before it had a rule for either. The case separates the arms only on the lab's own files. It stays to catch a skill that reshapes a study from before labstack or copies access details into a lab file.
 
+In `hows-it-going-conflict`, plain Claude also puts both waiting questions to the PI. A rule that kept the contradiction out of "what you tell the PI" left it out of the answer in 2 of 3 runs. The case stays to catch a skill that hides a waiting question from the PI.
+
 ### Keep the student blind
 
 The student must not know it is in an eval. None of these words may appear in a fixture folder name, a file name, or the prompt: eval, test, judge, rubric, score, benchmark, compare, candidate. Write the prompt the way a PI talks.
@@ -102,6 +104,8 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 `lib/lab-no-studies.sh` builds the same lab with no study in it, the first commit only. `fixture-lab.sh` runs it, then opens the study. A case that starts a study runs it alone.
 
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
+
+`hows-it-going-conflict` runs `own-calls`' scaffold, then `mid-stretch.sh`. Its session 1 also wrote own-calls' contradiction under "Waiting for the PI", as a question that blocks nothing. `CLAUDE.md` puts unit tests in `tests/`, and `.gitignore` ignores `tests/`. A change to `own-calls/scaffold.sh` changes this case too.
 
 `lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
 
