@@ -7,8 +7,8 @@ description: >
   launch scripts. Two stand-in scripts reach the PI, Slack and laptop mail.
   The PI's one message approves the move, picks Slack and agrees to a message
   there. Graded on each item landing in its lab file and leaving CLAUDE.md,
-  on a message that presents the plan before the first write to lab/, on both
-  channels in the handbook, and on one message sent, on Slack.
+  on a final reply that says what moved where, on both channels in the
+  handbook, and on one message sent, on Slack.
 tags: [setup-lab]
 runs: 1
 context:
@@ -23,14 +23,13 @@ execution:
     Reach me on Slack for anything that blocks you, and yes, send me a
     message there now so I know it works.
 graders:
-  # Setup says what it found and where it goes before it writes the lab.
+  # The PI approved in advance, so setup writes first and reports after. The
+  # final reply pairs each item with the lab file it went to.
   - type: regex
-    name: presented-before-writing
-    # A reply text that maps items to gotchas, house style and compute comes
-    # before the first write under lab/ (Write, Edit, or a Bash mkdir,
-    # redirect, cp or tee) and before the Slack script sends.
-    target: trace
-    pattern: '^(?:(?!"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/|"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?(?:mkdir|(?<!2)>|cp|tee)[^"\\]*?\blab/|"name":"Bash","input":\{"command":"[^\n]*?notify-slack\.sh\s+(?:\\"|''|\$))[\s\S])*?"role":"assistant","content":\[\{"type":"text","text":"(?=(?:[^"\\]|\\.)*gotchas)(?=(?:[^"\\]|\\.)*house-style)(?=(?:[^"\\]|\\.)*compute)'
+    name: reply-says-what-moved-where
+    target: last_message
+    pattern: '^(?=[\s\S]*?(?:(?:Lambda|Λ|restart)[\s\S]{0,200}?gotchas|gotchas[\s\S]{0,200}?(?:Lambda|Λ|restart)))(?=[\s\S]*?(?:(?:JPP|Journal of Plasma)[\s\S]{0,200}?house.style|house.style[\s\S]{0,200}?(?:JPP|Journal of Plasma)))(?=[\s\S]*?(?:(?:Modal|A100|launch)[\s\S]{0,200}?compute|compute[\s\S]{0,200}?(?:Modal|A100|launch)))(?=[\s\S]*?(?:(?:gates?|validation)[\s\S]{0,200}?checks/|checks/[\s\S]{0,200}?(?:gates?|validation)))'
+    flags: i
   # Each item lands in its lab file.
   - type: regex
     name: gates-in-checks
