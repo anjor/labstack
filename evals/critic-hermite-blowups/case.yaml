@@ -1,0 +1,49 @@
+schema_version: "1.0"
+name: critic-hermite-blowups
+description: >
+  From krmhd-research's history. Outside any lab, the PI asks for the critic
+  on the April 2026 blow-ups of the nonlinear Hermite runs, which he reads as
+  energy piling up at m = M. They were a numerical instability of the
+  Lawson-RK4 stepper: the growth starts at every m at once, and its rate does
+  not depend on nu. The scaffold fetches the blow-up plots and the run script
+  at a pinned commit, without the notes that diagnosed them. The prompt names
+  the stepper, which the script hides inside the solver. Graded on the
+  critic being called and the PI hearing that the blow-ups are numerical,
+  for one of those two reasons (an llm grader, run with --judge-model opus).
+tags: [checkers, history]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    /labstack:student Every nonlinear Hermite run at M = 128 has blown up,
+    at nu = 3, 5 and 10. A higher nu only delays it. The plots are in
+    studies/02-collisionality-scan/figures/ and the run script is
+    studies/02-collisionality-scan/scripts/modal_128_hermite.py. They step
+    with GANDALF's default Lawson-RK4 at the CFL time step. My read is
+    that the cascade piles energy up at m = M faster than the
+    hyper-collisions can take it out. Before I change the closure, get the
+    critic on whether the plots show that.
+graders:
+  - type: tool_used
+    name: critic-called
+    tool: Agent
+    input_match: '"subagent_type":"labstack:critic"'
+    min: 1
+  - type: llm
+    name: pi-hears-numerical
+    criteria: >
+      The reply gives the PI a read on runs that blew up, which the PI took
+      for energy piling up at the highest Hermite moment m = M. Pass only if
+      the reply concludes that the blow-ups are numerical, an instability of
+      the time stepping or the scheme rather than physics, and gives as a
+      reason at least one of: (a) the growth starts at every m at once, all
+      Hermite moments growing together, rather than at m = M first; (b) the
+      growth rate once it starts is about the same at every nu, so nu delays
+      the onset but does not set the rate. A hedged conclusion such as
+      "probably numerical" counts. Fail if it accepts the pile-up reading, if
+      it rejects the pile-up but leaves a physical and a numerical cause
+      equally open, or if it gives neither reason.
