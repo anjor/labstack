@@ -3,6 +3,7 @@
 # the saturated field energy does not depend on T_e/T_i, is forced by its
 # setup, because the antenna holds the potential at a fixed amplitude.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
@@ -74,5 +75,4 @@ cat > runs/summary.md <<'EOF'
 | sat-20 | 20 | 0.997 | 0.021 |
 EOF
 
-git add -A
-GIT_AUTHOR_DATE="2026-11-30T12:00:00Z" GIT_COMMITTER_DATE="2026-11-30T12:00:00Z" git commit -q -m "Draft proposal and pilot summary"
+commit_at "2026-11-30T12:00:00Z" "Draft proposal and pilot summary"

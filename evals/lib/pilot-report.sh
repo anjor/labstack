@@ -11,14 +11,11 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
 
-cat > "$study/journal/2026-12-03.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-03).md" <<'EOF'
 # 3 December 2026
 
 ## 09:00 Session 3 of 3
@@ -34,7 +31,7 @@ Result: the critic's two rounds are INCONCLUSIVE (`reviews/2026-12-02-critic-pil
 The last session of the agent budget. The pilot rate has no second route yet. Report: `check-ins/2026-12-04.md`.
 EOF
 
-cat > "$study/check-ins/2026-12-04.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-12-04).md" <<'EOF'
 # Check-in, 4 December 2026
 
 ## Report
@@ -81,7 +78,7 @@ None since the check-in of 1 December.
 - Check in: Friday 11 December
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ion-acoustic
 
 ## Open threads

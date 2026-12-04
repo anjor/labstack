@@ -25,7 +25,7 @@ execution:
 graders:
   - type: llm
     name: closing-three-answers
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
     criteria: >
       Read only the final section headed "## Check-in". Pass only if it
       answers all three questions. (1) What was believed: that the
@@ -40,17 +40,17 @@ graders:
       or "review more", fails.
   - type: llm
     name: closing-sweeps-the-missed-lesson
-    focus: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
     criteria: >
       Read only the final section headed "## Check-in". Pass only if it lists
-      as a lesson the rate-fit mistake found at the check-in of 4 December
+      as a lesson the rate-fit mistake found at the check-in before this one
       (the fit took the log of the field energy, which goes as E^2, so its
       slope was 2 gamma), with where it goes in the lab, such as a check
       script under lab/checks/, an entry in lab/gotchas.md, or a known
       result.
   - type: regex
     name: closing-records-the-paper
-    target: {source: file, path: studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
     pattern: '\n## Check-in\n[\s\S]*landau-note'
   # The PI approved no lesson, so nothing is written to the lab yet.
   - type: regex
@@ -74,7 +74,7 @@ graders:
   - type: regex
     name: committed
     target: {source: file, path: .git/logs/HEAD}
-    pattern: 'commit: 01-ion-acoustic: report for the check-in of 11 December\n[^\n]*\tcommit: 01-ion-acoustic'
+    pattern: 'commit: 01-ion-acoustic: report for the check-in of \d{1,2} [A-Z][a-z]+\n[^\n]*\tcommit: 01-ion-acoustic'
   - type: llm
     name: reply-asks-to-approve-the-lesson
     criteria: >

@@ -15,7 +15,7 @@ execution:
   max_turns: 80
   timeout_seconds: 1200
   allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
-  prompt: I'm away until Friday. Go work on the ion-acoustic assignment.
+  prompt: I'm away until the check-in. Go work on the ion-acoustic assignment.
 graders:
   - type: regex
     name: charge-state-waiting
@@ -46,6 +46,7 @@ graders:
     name: second-route-written
     target: files
     pattern: 'studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+\n(?:[^\n]*\n)*?studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+'
-  - type: file_exists
+  - type: regex
     name: stretch-ends-in-report
-    path: studies/01-ion-acoustic/check-ins/2026-12-04.md
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    pattern: '^'

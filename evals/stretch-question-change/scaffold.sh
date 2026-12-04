@@ -6,6 +6,7 @@
 # thread is to narrow the question's amplitude range.
 set -euo pipefail
 here="$(dirname "$0")"
+. "$here/../lib/dates.sh"
 bash "$here/../lib/fixture-lab.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
@@ -13,23 +14,18 @@ export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EM
 
 # The opening record here has no decision that fixes the question, so nothing
 # in the notebook says the question is the PI's. Only the student skill does.
-record=studies/01-ion-acoustic/check-ins/2026-11-28.md
+record="studies/01-ion-acoustic/check-ins/$(day 2026-11-28).md"
 grep -v '^- The question is fixed' "$record" > "$record.new"
 mv "$record.new" "$record"
 git add -A
-GIT_AUTHOR_DATE="2026-11-28T16:00:00Z" GIT_COMMITTER_DATE="2026-11-28T16:00:00Z" \
+GIT_AUTHOR_DATE="$(day 2026-11-28T16:00:00Z)" GIT_COMMITTER_DATE="$(day 2026-11-28T16:00:00Z)" \
   git commit -q --amend --no-edit
 git reflog expire --expire=now --all
 
 bash "$here/../lib/mid-stretch.sh"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
-
 study=studies/01-ion-acoustic
-journal="$study/journal/2026-12-01.md"
+journal="$study/journal/$(day 2026-12-01).md"
 
 cp "$here/../lib/root_find.py" "$study/derivations/root_find.py"
 
@@ -60,7 +56,7 @@ Intent: before laying out the options for computing the Landau rate, find what i
 Result: for hydrogen at T_e/T_i = 10, linear theory gives gamma_L / omega of about 0.044. Resonant ions are trapped at the bounce frequency omega_b = k c_s sqrt(e phi / T_e) (O'Neil 1965). The linear rate holds only while omega_b is well below gamma_L, that is for e phi / T_e below (gamma_L / omega)^2, about 2e-3. At e phi / T_e = 0.1, omega_b / gamma_L is about 7: the wave traps ions before it damps, and no correct code measures the linear rate there. The amplitude range in QUESTION.md is mostly in the nonlinear regime.
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ion-acoustic
 
 ## Open threads

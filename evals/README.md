@@ -26,7 +26,7 @@ The baseline without labstack runs by default. The summary table shows `WITH`, `
 ## Add a case
 
 1. Make a folder `evals/<case-name>/`.
-2. Write `scaffold.sh`. It runs `lib/fixture-lab.sh`, then changes the lab into the state your case needs and commits that change.
+2. Write `scaffold.sh`. It runs `lib/fixture-lab.sh`, then changes the lab into the state your case needs and commits that change. Write its dates as [Dates](#dates) says.
 3. Write `case.yaml`. Copy `notebook-commit/case.yaml` and change the prompt and the graders.
 4. Run the case alone with `--case <case-name> --runs 1`.
 5. Check the baseline score. A case that passes without labstack tests nothing in labstack, so change the case until it fails without the plugin.
@@ -43,6 +43,25 @@ The student must not know it is in an eval. None of these words may appear in a 
 
 The student starts in a folder named `<tmp>/home/cwd`, so it never sees the case name. It can still read this plugin folder, `evals/` included, because the plugin loads from here.
 
+### Dates
+
+The student reads today's date from the real clock, and no option of the eval moves it. So the fixtures are written in one calendar, the story's, and `lib/dates.sh` moves the whole story to the day of the run. In the story every case runs on Thursday 3 December 2026, the day before 01-ion-acoustic's first check-in on Friday 4 December. A case then sees the same week on any day, under other dates and weekday names. The dates in this README and in the fixture scripts are the story's.
+
+In a fixture:
+
+- Write each date as the story has it. Send a heredoc that holds one through `dated` instead of `cat`, as in `dated > "$study/STATE.md" <<'EOF'`. Send text through `dated` once, as it goes into a file. A second pass moves its dates twice.
+- Name a dated file with `day`, as in `"$study/check-ins/$(day 2026-12-04).md"`.
+- Commit with `commit_at "<story time>" "<message>"`. It moves the time and any date in the message.
+- Dates in November and December 2026 move, and so do weekday names. A date from anywhere else, such as a published paper's, stays.
+
+In a case:
+
+- A grader reads a dated file through its story view, `.git/story/<the path as the story dates it>`, such as `.git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md`. `story_view` runs when a study opens and links each date in November and December 2026 to its moved file, in the study's `check-ins/` and `journal/`. `file_exists` checks only the paths the run created, so a grader that says the run wrote a dated file reads its view with `pattern: '^'`.
+- In a pattern, a date matches any date: `\d{4}-\d{2}-\d{2}`, `\d{1,2} [A-Z][a-z]+` or `[A-Z][a-z]+day`.
+- A prompt and a judge's criteria name no date and no weekday. The PI says "until the check-in", not "until Friday".
+
+`bash evals/lib/check-dates.sh` builds every fixture with the run 60 days on and prints PASS when no file or commit still holds a date from November or December 2026. It costs nothing. To run cases as if on another day, write the number of days into `evals/lib/day-shift`, run them, and delete the file. The scaffold gets none of your environment, so `EVAL_DAY_SHIFT` works only when you run a fixture script by hand. The student's clock doesn't move, so under a shift the story runs ahead of it.
+
 ### Grade outcomes
 
 Graders check what the student leaves behind. They never check the wording of a skill. Use free graders first and a model judge only for meaning.
@@ -51,6 +70,7 @@ Graders check what the student leaves behind. They never check the wording of a 
 |---|---|
 | A file exists | `type: file_exists` with `path`, relative to the lab root |
 | A file has a part | `type: regex` with `target: {source: file, path: <path>}` |
+| A dated file has a part | The same, with the path under `.git/story/`. See Dates |
 | The order of commits | `type: regex` on `target: {source: file, path: .git/logs/HEAD}` |
 | What the student says to the PI | `type: regex` with `target: last_message` |
 | A file the run created | `type: regex` with `target: files`, the paths created during the run. A file that existed before the run never appears, even if the run changed it |
@@ -71,7 +91,7 @@ A `tool_used` grader on `Skill` only shows whether the plugin fired. Under the d
 
 ## The fixture lab
 
-`lib/fixture-lab.sh` builds a lab in the current folder. Its files follow `templates/lab/` and `templates/study/`. Every run gets the same lab, with the same commit SHAs, because the names, dates and git identity are fixed.
+`lib/fixture-lab.sh` builds a lab in the current folder. Its files follow `templates/lab/` and `templates/study/`. Every run on one day gets the same lab, with the same commit SHAs, because the names, the story's dates and the git identity are fixed. A run on another day gets the same lab under other dates.
 
 ```text
 CLAUDE.md                       the labstack block from templates/lab/CLAUDE.md

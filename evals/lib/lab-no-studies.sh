@@ -2,17 +2,15 @@
 # Builds a lab with no studies in the current directory: a git repo holding the
 # lab folder and an empty studies/ folder, in one commit, "lab: set up the
 # lab". Its files follow templates/lab/. The state is the same on every run
-# (fixed names, dates and identity). fixture-lab.sh runs this, then opens a
-# study on top. A case that starts with no studies runs this alone.
+# (fixed names and identity, and dates from dates.sh). fixture-lab.sh runs
+# this, then opens a study on top. A case that starts with no studies runs this
+# alone.
 set -euo pipefail
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 git init -q -b main
 git config user.name "$GIT_AUTHOR_NAME"
@@ -44,7 +42,7 @@ studies/*/runs/*/raw/
 .outbox/
 EOF
 
-cat > lab/handbook.md <<'EOF'
+dated > lab/handbook.md <<'EOF'
 # Handbook
 
 ## Reaching the PI

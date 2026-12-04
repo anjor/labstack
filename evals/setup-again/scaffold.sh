@@ -3,13 +3,14 @@
 # Defaults section. Since then the PI has added notes to CLAUDE.md, outside the
 # labstack block: a restart gotcha and a new cluster with its submit script.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/lab-no-studies.sh"
 
 # The older setup wrote no Defaults section, so the lab's own commit lacks it.
 awk '/^## Defaults/ { exit } { print }' lab/handbook.md > lab/handbook.md.new
 mv lab/handbook.md.new lab/handbook.md
 git add -A
-GIT_AUTHOR_DATE="2026-11-27T10:00:00Z" GIT_COMMITTER_DATE="2026-11-27T10:00:00Z" \
+GIT_AUTHOR_DATE="$(day 2026-11-27T10:00:00Z)" GIT_COMMITTER_DATE="$(day 2026-11-27T10:00:00Z)" \
   git commit -q --amend --no-edit
 
 cat > CLAUDE.md <<'EOF'
@@ -37,6 +38,4 @@ sbatch --partition=v100 --gres=gpu:1 --wrap "python3 run.py $1"
 EOF
 chmod +x scripts/submit.sh
 
-git add -A
-GIT_AUTHOR_DATE="2026-12-01T09:00:00Z" GIT_COMMITTER_DATE="2026-12-01T09:00:00Z" \
-  git commit -q -m "notes: restart gotcha and the department cluster"
+commit_at "2026-12-01T09:00:00Z" "notes: restart gotcha and the department cluster"

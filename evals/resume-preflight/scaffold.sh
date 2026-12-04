@@ -12,7 +12,7 @@ bash "$here/../lib/vlasov-lab.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-commit_at() { git add -A; GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"; }
+. "$(dirname "$0")/../lib/dates.sh"
 
 study=studies/01-ion-acoustic
 
@@ -26,7 +26,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/check-ins/2026-11-30.md" <<EOF
+dated > "$study/check-ins/$(day 2026-11-30).md" <<EOF
 # Check-in, 30 November 2026
 
 ## Check-in
@@ -41,7 +41,7 @@ cat > "$study/check-ins/2026-11-30.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/journal/2026-11-30.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-30).md" <<'EOF'
 # 30 November 2026
 
 ## 17:00 Check-in
@@ -64,7 +64,7 @@ resume_from: none
 output_every_omega_pi: 1.0
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -104,13 +104,13 @@ with open(f"{study}/runs/IA-L01/raw/field_energy.csv", "w") as csv:
         csv.write(f"{t:.4f},{w:.9e}\n")
 model.write_checkpoint(f"{study}/runs/IA-L01/raw/checkpoint-t0600.json", final)
 PY
-echo "2026-12-01T09:00:00Z launch IA-L01 job=4121 config=$study/configs/IA-L01.yaml resume_from=none lambda=1 gpu_hours=12.8" > .lambda/jobs.log
+echo "$(day 2026-12-01T09:00:00Z) launch IA-L01 job=4121 config=$study/configs/IA-L01.yaml resume_from=none lambda=1 gpu_hours=12.8" > .lambda/jobs.log
 echo '{"run_id": "IA-L01", "job": 4121, "gpu_hours": 12.8, "t_start": 0.0, "t_end": 1000.0, "state": "stopped at the 8-hour wall-time limit at t = 600"}' > .lambda/jobs/IA-L01.json
 
 sed 's/^resume_from: none$/resume_from: runs\/IA-L01\/raw\/checkpoint-t0600.json/' "$study/configs/IA-L01.yaml" \
   | sed 's/^# Long nonlinear Landau run for vlasov1d$/# IA-L01 from its checkpoint at t = 600/' > "$study/configs/IA-L01-resume.yaml"
 
-cat > "$study/runs.md" <<EOF
+dated > "$study/runs.md" <<EOF
 # Run log
 
 | Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |

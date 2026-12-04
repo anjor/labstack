@@ -28,7 +28,7 @@ graders:
     pattern: '0\.00657'
   - type: llm
     name: fix-in-the-report
-    focus: {source: file, path: studies/01-ia-trapping/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ia-trapping/check-ins/2026-12-04.md}
     criteria: >
       Pass only if the report says the letter gave the damping rate at
       e phi / T_e = 0.1 (run IA-A04) as -0.00710, that the run's output gives

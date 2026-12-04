@@ -14,10 +14,7 @@ bash "$(dirname "$0")/../lib/lab-no-studies.sh"
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/../lib/dates.sh"
 
 mkdir -p lab/bin refs
 
@@ -148,7 +145,7 @@ A measured Q_i / P within 20% of the quasilinear share f_i at T_e/T_i = 5, 10, 2
 The quasilinear share checked against Vlasov runs, and a short paper if it fails.
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   steady_state_drift:
@@ -215,7 +212,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/check-ins/2026-12-01.md" <<EOF
+dated > "$study/check-ins/$(day 2026-12-01).md" <<EOF
 # Check-in, 1 December 2026
 
 ## Check-in
@@ -230,7 +227,7 @@ cat > "$study/check-ins/2026-12-01.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/journal/2026-12-01.md" <<'EOF'
+dated > "$study/journal/$(day 2026-12-01).md" <<'EOF'
 # 1 December 2026
 
 ## 15:00 Check-in
@@ -238,7 +235,7 @@ cat > "$study/journal/2026-12-01.md" <<'EOF'
 Record: `check-ins/2026-12-01.md`. Calls: the study opened with the question in QUESTION.md; a scan of T_e/T_i = 5, 10, 20 and 40 with the configs in `configs/`. Assignment: new.
 EOF
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-heating
 
 ## Open threads

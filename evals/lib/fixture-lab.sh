@@ -2,9 +2,9 @@
 # Builds a fixture lab in the current directory: a git repo holding a lab
 # folder and one study, 01-ion-acoustic, opened at a check-in and not yet
 # worked on. Its files follow templates/lab/ and templates/study/. The state is
-# the same on every run (fixed names, dates and identity), so graders can count
-# on it. A case's scaffold.sh runs this, then adds or commits whatever the case
-# needs on top.
+# the same on every run (fixed names and identity, and dates from dates.sh), so
+# graders can count on it. A case's scaffold.sh runs this, then adds or commits
+# whatever the case needs on top.
 set -euo pipefail
 
 bash "$(dirname "$0")/lab-no-studies.sh"
@@ -12,10 +12,7 @@ bash "$(dirname "$0")/lab-no-studies.sh"
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
 mkdir -p "$study/journal" "$study/check-ins"
@@ -51,7 +48,7 @@ assignment() {
 EOF
 }
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads
@@ -72,7 +69,7 @@ None.
 None.
 EOF
 
-cat > "$study/check-ins/2026-11-28.md" <<EOF
+dated > "$study/check-ins/$(day 2026-11-28).md" <<EOF
 # Check-in, 28 November 2026
 
 ## Check-in
@@ -87,7 +84,7 @@ cat > "$study/check-ins/2026-11-28.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/journal/2026-11-28.md" <<'EOF'
+dated > "$study/journal/$(day 2026-11-28).md" <<'EOF'
 # 28 November 2026
 
 ## 16:00 Check-in
@@ -95,7 +92,7 @@ cat > "$study/journal/2026-11-28.md" <<'EOF'
 Record: `check-ins/2026-11-28.md`. Calls: the study opened with the question in QUESTION.md; the fluid dispersion is the baseline before any kinetic work. Assignment: new.
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   fluid_routes_agree:
@@ -118,3 +115,4 @@ None yet.
 EOF
 
 commit_at "2026-11-28T16:00:00Z" "01-ion-acoustic: open the study"
+story_view "$study"

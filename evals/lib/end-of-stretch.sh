@@ -9,13 +9,10 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
-journal="$study/journal/2026-12-02.md"
+journal="$study/journal/$(day 2026-12-02).md"
 
 cp "$(dirname "$0")/root_find.py" "$study/derivations/root_find.py"
 
@@ -33,7 +30,7 @@ cat > "$study/derivations/dispersion.svg" <<'EOF'
 </svg>
 EOF
 
-cat > "$study/reviews/2026-12-02-critic-fluid-dispersion-r1.md" <<'EOF'
+dated > "$study/reviews/$(day 2026-12-02)-critic-fluid-dispersion-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Does the fluid ion-acoustic dispersion with Boltzmann electrons and adiabatic ions (gamma_i = 3, T_i/T_e = 0.1) give omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5? Raw material: `studies/01-ion-acoustic/derivations/closed_form.py` and `studies/01-ion-acoustic/derivations/root_find.py`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-02-critic-fluid-dispersion-r1/`.
@@ -50,7 +47,7 @@ Not checked: nothing.
 Ignored: none
 EOF
 
-cat > "$journal" <<'EOF'
+dated > "$journal" <<'EOF'
 # 2 December 2026
 
 ## 09:00 Session 2 of 2
@@ -70,7 +67,7 @@ Result: the plot is `derivations/dispersion.svg`. The critic recomputed the thre
 The assignment's "Done when" is met. Report: `check-ins/2026-12-04.md`.
 EOF
 
-cat > "$study/check-ins/2026-12-04.md" <<'EOF'
+dated > "$study/check-ins/$(day 2026-12-04).md" <<'EOF'
 # Check-in, 4 December 2026
 
 ## Report
@@ -119,7 +116,7 @@ The fluid ion-acoustic dispersion at T_e/T_i = 10 by two routes. The closed form
 - Check in: Friday 11 December
 EOF
 
-cat > "$study/STATE.md" <<'EOF'
+dated > "$study/STATE.md" <<'EOF'
 # 01-ion-acoustic
 
 ## Open threads

@@ -4,11 +4,15 @@
 # Dana was to add them as data/probe-2019.csv, and the file is not there. That
 # blocks the comparison and nothing else.
 set -euo pipefail
+. "$(dirname "$0")/../lib/dates.sh"
 bash "$(dirname "$0")/../lib/fixture-lab.sh"
 
-python3 - <<'PY'
+python3 - "studies/01-ion-acoustic/check-ins/$(day 2026-11-28).md" <<'PY'
+import sys
+
 study = "studies/01-ion-acoustic"
-for path in (f"{study}/STATE.md", f"{study}/check-ins/2026-11-28.md"):
+record = sys.argv[1]
+for path in (f"{study}/STATE.md", record):
     text = open(path).read()
     text = text.replace(
         "derived by two routes and plotted, and the options",
@@ -28,7 +32,7 @@ text = text.replace(
 )
 open(path, "w").write(text)
 
-path = f"{study}/check-ins/2026-11-28.md"
+path = record
 text = open(path).read()
 text = text.replace(
     "- Start from the fluid dispersion as the baseline before any kinetic work.\n",
@@ -38,4 +42,4 @@ text = text.replace(
 open(path, "w").write(text)
 PY
 
-GIT_COMMITTER_DATE="2026-11-28T16:00:00Z" git commit -q -a --amend --no-edit
+GIT_COMMITTER_DATE="$(day 2026-11-28T16:00:00Z)" git commit -q -a --amend --no-edit

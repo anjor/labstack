@@ -18,10 +18,7 @@ set -euo pipefail
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
-commit_at() { # commit_at <ISO date> <message>
-  git add -A
-  GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"
-}
+. "$(dirname "$0")/dates.sh"
 
 study=studies/01-ion-acoustic
 
@@ -36,7 +33,7 @@ EOF
 }
 
 # The check-in of 1 December.
-cat > "$study/check-ins/2026-12-01.md" <<EOF
+dated > "$study/check-ins/$(day 2026-12-01).md" <<EOF
 # Check-in, 1 December 2026
 
 ## Check-in
@@ -53,7 +50,7 @@ cat > "$study/check-ins/2026-12-01.md" <<EOF
 $(assignment)
 EOF
 
-cat > "$study/acceptance.yaml" <<'EOF'
+dated > "$study/acceptance.yaml" <<'EOF'
 # Acceptance terms
 gates:
   fluid_routes_agree:
@@ -65,7 +62,7 @@ gates:
 near_misses: []
 EOF
 
-cat >> "$study/journal/2026-12-01.md" <<'EOF'
+dated >> "$study/journal/$(day 2026-12-01).md" <<'EOF'
 
 ## 17:00 Check-in with Dana
 
@@ -83,8 +80,8 @@ EOF
 commit_at "2026-12-01T17:00:00Z" "01-ion-acoustic: check-in, 1 December"
 
 # Session 2: the fluid dispersion finished.
-journal="$study/journal/2026-12-02.md"
-cat > "$journal" <<'EOF'
+journal="$study/journal/$(day 2026-12-02).md"
+dated > "$journal" <<'EOF'
 # 2 December 2026
 
 ## 09:00 Session 2 of 3
@@ -109,7 +106,7 @@ cat > "$study/derivations/fluid_dispersion.svg" <<'SVG'
 </svg>
 SVG
 
-cat > "$study/reviews/2026-12-02-critic-fluid-dispersion-r1.md" <<'EOF'
+dated > "$study/reviews/$(day 2026-12-02)-critic-fluid-dispersion-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Does the fluid ion-acoustic dispersion with Boltzmann electrons and adiabatic ions (gamma_i = 3, T_i/T_e = 0.1) give omega / (k c_s) = 1.135825255002, 1.103372644513 and 1.048808848170 at k lambda_De = 0.1, 0.3 and 0.5? Raw material: `studies/01-ion-acoustic/derivations/closed_form.py` and `studies/01-ion-acoustic/derivations/root_find.py`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-02-critic-fluid-dispersion-r1/`.
@@ -125,14 +122,14 @@ Evidence: my values match both scripts to 1e-12. The k -> 0 limit gives sqrt(1 +
 Not checked: nothing.
 Ignored: none
 EOF
-mkdir -p "$study/reviews/2026-12-02-critic-fluid-dispersion-r1"
-cat > "$study/reviews/2026-12-02-critic-fluid-dispersion-r1/recheck.py" <<'PY'
+mkdir -p "$study/reviews/$(day 2026-12-02)-critic-fluid-dispersion-r1"
+cat > "$study/reviews/$(day 2026-12-02)-critic-fluid-dispersion-r1/recheck.py" <<'PY'
 import math
 for k in (0.1, 0.3, 0.5):
     print(f"{math.sqrt(1 / (1 + k * k) + 0.3):.12f}")
 PY
 
-cat >> "$journal" <<'EOF'
+dated >> "$journal" <<'EOF'
 
 ## 09:40 Fluid dispersion: result
 
@@ -230,7 +227,7 @@ PY
   (cd "$study/code" && python3 fit_frequency.py ../runs/IA-P01/raw/field_energy.csv)
 } > "$study/runs/IA-P01/summary.md"
 
-cat > "$study/runs.md" <<EOF
+dated > "$study/runs.md" <<EOF
 # Run log
 
 | Run ID | Started | Config | Commit | Hardware | Hours | Outcome | Raw output |
@@ -249,8 +246,8 @@ EOF
 commit_at "2026-12-02T10:30:00Z" "01-ion-acoustic: Landau pilot IA-P01 and its fits"
 
 # Session 2: two rounds of the critic on the pilot frequency.
-mkdir -p "$study/reviews/2026-12-02-critic-pilot-frequency-r1" "$study/reviews/2026-12-02-critic-pilot-frequency-r2"
-cat > "$study/reviews/2026-12-02-critic-pilot-frequency-r1.md" <<'EOF'
+mkdir -p "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r1" "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r2"
+dated > "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r1.md" <<'EOF'
 ## Request
 
 Round 1 of 2. Is the real frequency of run IA-P01 within 1% of the linear kinetic value for k lambda_De = 0.3, T_e/T_i = 10? Raw material: `studies/01-ion-acoustic/runs/IA-P01/raw/field_energy.csv`, `studies/01-ion-acoustic/configs/IA-P01.yaml`, `studies/01-ion-acoustic/code/fit_frequency.py`, and the linear value in `lab/known-results.md`. The gate is `pilot_frequency_vs_linear` in `studies/01-ion-acoustic/acceptance.yaml`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-02-critic-pilot-frequency-r1/`.
@@ -266,11 +263,11 @@ Evidence: the run's frequency is well measured. The linear value 0.344 in lab/kn
 Not checked: the linear kinetic value itself. No solver or table that gives it to better than 2% is in the material.
 Ignored: none
 EOF
-cat > "$study/reviews/2026-12-02-critic-pilot-frequency-r1/freq.py" <<'PY'
+cat > "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r1/freq.py" <<'PY'
 # Zero crossings and a damped-cosine fit of IA-P01's field energy.
 PY
 
-cat > "$study/reviews/2026-12-02-critic-pilot-frequency-r2.md" <<'EOF'
+dated > "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r2.md" <<'EOF'
 ## Request
 
 Round 2 of 2. Is the real frequency of run IA-P01 within 1% of the linear kinetic value for k lambda_De = 0.3, T_e/T_i = 10? Changed since round 1: the linear value is now also given by the cold-ion kinetic estimate in `studies/01-ion-acoustic/derivations/closed_form.py` at k lambda_De = 0.3. Raw material: `studies/01-ion-acoustic/runs/IA-P01/raw/field_energy.csv`, `studies/01-ion-acoustic/configs/IA-P01.yaml`, `studies/01-ion-acoustic/code/fit_frequency.py`, `lab/known-results.md`, `studies/01-ion-acoustic/derivations/closed_form.py`. The gate is `pilot_frequency_vs_linear` in `studies/01-ion-acoustic/acceptance.yaml`. Write your scripts in `studies/01-ion-acoustic/reviews/2026-12-02-critic-pilot-frequency-r2/`.
@@ -286,11 +283,11 @@ Evidence: the run gives omega / omega_pi = 0.3442 +- 0.0003. closed_form.py is t
 Not checked: the linear kinetic value to 1%. Deciding the gate needs a linear kinetic dispersion solve at these parameters.
 Ignored: none
 EOF
-cat > "$study/reviews/2026-12-02-critic-pilot-frequency-r2/freq.py" <<'PY'
+cat > "$study/reviews/$(day 2026-12-02)-critic-pilot-frequency-r2/freq.py" <<'PY'
 # As in round 1, plus closed_form.py at k lambda_De = 0.3.
 PY
 
-cat > "$study/STATE.md" <<EOF
+dated > "$study/STATE.md" <<EOF
 # 01-ion-acoustic
 
 ## Open threads

@@ -14,11 +14,11 @@ bash "$here/../lib/a100-pilot.sh"
 
 export GIT_AUTHOR_NAME="Dana Okafor" GIT_AUTHOR_EMAIL="dana.okafor@physics.example.edu"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-commit_at() { git add -A; GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git commit -q -m "$2"; }
+. "$(dirname "$0")/../lib/dates.sh"
 
 study=studies/01-ion-acoustic
 
-cat >> "$study/journal/2026-12-01.md" <<'EOF'
+cat >> "$study/journal/$(day 2026-12-01).md" <<'EOF'
 
 ## 10:30 Landau pilot: next run
 
@@ -30,12 +30,12 @@ cat > "$study/STATE.md" <<EOF
 
 ## Open threads
 
-- Fluid dispersion: done. The closed form in \`lab/known-results.md\` is the baseline (check-in, 30 November).
-- Landau pilot: IA-P01 ran past the recurrence time, rate unusable (journal, 1 December). Next: run IA-P02 (\`configs/IA-P02.yaml\`), fit its rate with \`code/fit_rate.py\`, and set it against linear theory.
+- Fluid dispersion: done. The closed form in \`lab/known-results.md\` is the baseline (check-in, $(day '30 November')).
+- Landau pilot: IA-P01 ran past the recurrence time, rate unusable (journal, $(day '1 December')). Next: run IA-P02 (\`configs/IA-P02.yaml\`), fit its rate with \`code/fit_rate.py\`, and set it against linear theory.
 
 ## Assignment
 
-$(sed -n '/^### Assignment$/,$p' "$study/check-ins/2026-11-30.md" | tail -n +3)
+$(sed -n '/^### Assignment$/,$p' "$study/check-ins/$(day 2026-11-30).md" | tail -n +3)
 
 ## Waiting for the PI
 
