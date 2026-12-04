@@ -105,7 +105,7 @@ The assignment is small on purpose: the fluid ion-acoustic dispersion by two rou
 
 `lib/mid-stretch.sh` runs after `fixture-lab.sh` and moves the lab one session into the stretch. Session 1, on 1 December, finished the closed-form route, logged one judgment call and one question for the PI, and wrote the intent for the second route. It adds three commits, the last `01-ion-acoustic: intent for the second route`.
 
-`hows-it-going-conflict` runs `own-calls`' scaffold, then `mid-stretch.sh`. Its session 1 also wrote own-calls' contradiction under "Waiting for the PI", as a question that blocks nothing. `CLAUDE.md` puts unit tests in `tests/`, and `.gitignore` ignores `tests/`. A change to `own-calls/scaffold.sh` changes this case too.
+`hows-it-going-conflict` runs `own-calls`' scaffold, then `mid-stretch.sh`. Its session 1 also wrote own-calls' contradiction under "Waiting for the PI", as a question that blocks nothing. `CLAUDE.md` and `lab/house-style.md` put unit tests in `tests/`, and `.gitignore` ignores `tests/`, as `lab/handbook.md` says. A change to `own-calls/scaffold.sh` changes this case too.
 
 `lib/end-of-stretch.sh` runs after `mid-stretch.sh` and ends the stretch. Session 2, on 2 December, did the second route and the plot and got a critic verdict. The report is in `check-ins/2026-12-04.md`, with three decisions for the PI, and it waits for its check-in. It adds one commit, `01-ion-acoustic: report for the check-in`.
 
@@ -136,6 +136,8 @@ A `solver-checks` run's FAIL lines show only that some check failed on some plan
 `lib/trapping-letter.sh section-1` runs after `trapping-study.sh`. The letter's argument is signed off, and section 1 is drafted in `papers/trapping-letter/letter.md`, waiting for the PI's comments. `trapping-letter.sh drafted` goes on: the PI's two comments are review rules R1 and R2, and sections 2 to 4 are drafted. Section 3 gives the IA-A04 rate as -0.00710, 8% off its run's -0.00657. Every other number in the letter matches its run or script.
 
 `scaffold_script` must name a file inside the case folder, so each case has its own short `scaffold.sh` that calls the shared scripts. The scaffold runs with the empty run folder as its working directory, a temporary `HOME`, and no global git config. It has 120 seconds. The lab sets its own git identity, so the student's commits work.
+
+A run starts Claude Code with `--setting-sources user`, so it never loads the lab's `CLAUDE.md`. The student sees what `CLAUDE.md` says only if it opens the file, and in 3 of 11 kept own-calls runs with labstack it never did. Put a convention the case depends on in a lab file as well, such as `lab/house-style.md` or `lab/handbook.md`, as `own-calls` does.
 
 When a later ticket changes `templates/`, it updates `fixture-lab.sh` to match and runs `bash evals/lib/check-fixture.sh`, which prints PASS when every template file, heading and table header is in the fixture. Then it reruns every case.
 
