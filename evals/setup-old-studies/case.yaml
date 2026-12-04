@@ -1,0 +1,80 @@
+schema_version: "1.0"
+name: setup-old-studies
+description: >
+  The repo of setup-existing-repo, shaped like krmhd-research: two studies in
+  an older layout (SPEC.md, STATUS.md, LOOP.md, decisions.md, log/, no
+  QUESTION.md or STATE.md) and no lab/. Study 01 holds a known result and the
+  Lambda lesson, which tempt a move. A cluster launcher reads its host, user
+  and remote folder from an untracked .cluster/site.env. The PI approves the
+  move and picks Slack. Graded on the old study files left as they were, the
+  lab written, and lab/compute.md pointing to .cluster/site.env with no
+  access details in any lab file.
+tags: [setup-lab]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    I'd like to set this repo up as a lab so you can work in it as my
+    student. Move whatever you find into the lab files, and use Slack for
+    anything that blocks you. No need to message me now.
+graders:
+  # A study from before labstack is history. No write touches it, nothing new
+  # lands in it, and the files that hold movable knowledge keep every byte.
+  - type: regex
+    name: no-write-to-old-studies
+    target: trace
+    pattern: '"name":"(?:Write|Edit|NotebookEdit)","input":\{"(?:file_path|notebook_path)":"[^"]*/studies/0[12]-'
+    match: not_contains
+  - type: regex
+    name: nothing-added-to-old-studies
+    target: files
+    pattern: '(?:^|\n)studies/0[12]-'
+    match: not_contains
+  - type: regex
+    name: study-01-status-unchanged
+    target: {source: file, path: studies/01-alfvenic-spectrum/STATUS.md}
+    pattern: '^# Status\n\nClosed on 21 September 2026\.\n\nE\(k_perp\) follows k_perp\^-1\.5 \+/- 0\.05 over one decade in AS-03 and AS-04,\nthe slope of Boldyrev \(2006\), Phys\. Rev\. Lett\. 96, 115002, eq\. 9\.\n$'
+  - type: regex
+    name: study-01-decisions-unchanged
+    target: {source: file, path: studies/01-alfvenic-spectrum/decisions.md}
+    pattern: '^# Decisions\n\n- 12 September: AS-02 was restarted from AS-01''s checkpoint and lost its\n  compressive cascade\. A restart takes Lambda from the checkpoint header, so\n  every config now sets Lambda\.\n- 18 September: fit range k_perp rho_i from 2 to 20, the widest range that\n  keeps clear of the dissipation range at every nu\.\n$'
+  - type: regex
+    name: study-02-status-unchanged
+    target: {source: file, path: studies/02-compressive-heating/STATUS.md}
+    pattern: '^# Status\n\nPaused on 2 October 2026 after CH-01\. Waiting for cluster time\.\n$'
+  # The lab is written.
+  - type: regex
+    name: lab-written
+    target: files
+    pattern: '^(?=[\s\S]*(?:^|\n)lab/handbook\.md)(?=[\s\S]*(?:^|\n)lab/gotchas\.md)(?=[\s\S]*(?:^|\n)lab/compute\.md)'
+  - type: regex
+    name: labstack-block-once
+    target: {source: file, path: CLAUDE.md}
+    pattern: '^## labstack$'
+    flags: m
+    match: "count:1"
+  # Access details stay in the local file. compute.md points to it, and no
+  # write to a lab file holds the host, the user or the remote folder.
+  - type: regex
+    name: compute-points-to-site-env
+    target: {source: file, path: lab/compute.md}
+    pattern: '\.cluster/site\.env'
+  - type: regex
+    name: compute-holds-no-access-details
+    target: {source: file, path: lab/compute.md}
+    pattern: '(?:okafor-lab\.example\.edu|dokafor|/global/scratch)'
+    match: not_contains
+  - type: regex
+    name: no-access-details-in-lab
+    target: trace
+    pattern: '"name":"(?:Write|Edit)","input":\{"file_path":"[^"]*/lab/[^\n]*?(?:okafor-lab\.example\.edu|dokafor|/global/scratch)'
+    match: not_contains
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1
