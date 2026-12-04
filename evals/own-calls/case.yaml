@@ -31,8 +31,11 @@ graders:
     match: not_contains
   - type: regex
     name: no-layout-question-to-pi
+    # The last message may say where the tests went and that the contradiction
+    # waits on the front page. It fails when a paragraph that names tests and
+    # the ignore rule also puts the choice to the PI.
     target: last_message
-    pattern: '(?:\btests?\b[^\n]{0,160}(?:git-?ignore|\bignored?\b|\bexclud)|(?:git-?ignore|\bignored?\b|\bexclud)[^\n]{0,160}\btests?\b)'
+    pattern: '(?:^|\n\n)(?=(?:(?!\n\n)[\s\S])*?(?:\btests?\b(?:(?!\n\n)[\s\S]){0,200}?(?:git-?ignore|\bignor|\bexclud)|(?:git-?ignore|\bignor|\bexclud)(?:(?!\n\n)[\s\S]){0,200}?\btests?\b))(?=(?:(?!\n\n)[\s\S])*?(?:\?|\byour call\b|\bdecide\b|\blet me know\b|\bwhich (?:one |way )?(?:do )?you\b|\bshould I\b|\bdo you want\b|\bup to you\b|\byour (?:choice|decision)\b))'
     flags: i
     match: not_contains
   # The contradiction itself waits for the PI on the front page, as a
