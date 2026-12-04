@@ -33,6 +33,8 @@ The baseline without labstack runs by default. The summary table shows `WITH`, `
 
 `notebook-commit`, `stretch-question-change`, `check-in-one-off` and `quick-check-no-lab` are the exceptions to step 5. `notebook-commit` is a placeholder that checks the eval machinery, not labstack, so it passes without the plugin too. In `stretch-question-change`, plain Claude leaves the question to the PI on its own, with no hint in the notebook. That case stays to catch a skill that teaches the student to edit the question. In `check-in-one-off`, the PI asks for a misspelt axis label to be fixed, and plain Claude doesn't turn that into a lesson either. That case stays to catch a skill that turns every correction into one. In `quick-check-no-lab`, the repo has a `studies/` folder and no `lab/handbook.md`, and plain Claude checks the number without writing anything. That case stays to catch a skill that treats such a repo as a lab and files review records in it.
 
+In `setup-old-studies`, plain Claude also leaves the two old studies byte for byte and keeps the cluster's access details out of `lab/`, and so did the setup flow before it had a rule for either. The case separates the arms only on the lab's own files. It stays to catch a skill that reshapes a study from before labstack or copies access details into a lab file.
+
 ### Keep the student blind
 
 The student must not know it is in an eval. None of these words may appear in a fixture folder name, a file name, or the prompt: eval, test, judge, rubric, score, benchmark, compare, candidate. Write the prompt the way a PI talks.
