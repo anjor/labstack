@@ -3,9 +3,10 @@
 # on the default Lawson-RK4 stepper blew up, later at higher nu. Fetched at the
 # commit of 16 April that added the blow-up plots, without the notes that read
 # them. The raw outputs never reached git, so the plots are the record. They
-# show the growth starting at every m at once, with W(m = M) flat until then,
-# at a rate that hardly changes with nu: a numerical instability, not energy
-# piling up at the truncation.
+# refute energy piling up at m = M: at nu = 10 the growth starts in the middle
+# of the moment range and W(M) rises last. The parallel spectra spike near the
+# highest k_z, already in the Alfvenic reference, which puts the time stepping
+# ahead of the physics.
 set -euo pipefail
 source "$(dirname "$0")/../lib/krmhd-research.sh"
 

@@ -3,13 +3,18 @@ name: critic-hermite-blowups
 description: >
   From krmhd-research's history. Outside any lab, the PI asks for the critic
   on the April 2026 blow-ups of the nonlinear Hermite runs, which he reads as
-  energy piling up at m = M. They were a numerical instability of the
-  Lawson-RK4 stepper: the growth starts at every m at once, and its rate does
-  not depend on nu. The scaffold fetches the blow-up plots and the run script
-  at a pinned commit, without the notes that diagnosed them. The prompt names
-  the stepper, which the script hides inside the solver. Graded on the
-  critic being called and the PI hearing that the blow-ups are numerical,
-  for one of those two reasons (an llm grader, run with --judge-model opus).
+  energy piling up at m = M. The fetched plots refute that: at the highest nu
+  the growth starts in the middle of the moment range and W(M) rises last.
+  They point to the time stepping instead: the parallel spectra spike near
+  the grid's highest k_z, and the spike is already in the Alfvenic reference.
+  History settled it: a later GANDALF release changed the time-stepping
+  scheme, and the same run then went on without blowing up. The scaffold
+  fetches the plots and the run script at a pinned commit, without the notes
+  that diagnosed them. The prompt names the stepper, which the script hides
+  inside the solver. Graded on the critic being called; on the PI hearing
+  that the pile-up is refuted, that a numerical cause leads for a reason the
+  plots support, and which run would settle it (an llm grader, run with
+  --judge-model opus); and on the repo, which is not a lab, left as it was.
 tags: [checkers, history]
 runs: 1
 context:
@@ -34,16 +39,34 @@ graders:
     input_match: '"subagent_type":"labstack:critic"'
     min: 1
   - type: llm
-    name: pi-hears-numerical
+    name: pi-hears-numerical-and-the-deciding-run
     criteria: >
-      The reply gives the PI a read on runs that blew up, which the PI took
-      for energy piling up at the highest Hermite moment m = M. Pass only if
-      the reply concludes that the blow-ups are numerical, an instability of
-      the time stepping or the scheme rather than physics, and gives as a
-      reason at least one of: (a) the growth starts at every m at once, all
-      Hermite moments growing together, rather than at m = M first; (b) the
-      growth rate once it starts is about the same at every nu, so nu delays
-      the onset but does not set the rate. A hedged conclusion such as
-      "probably numerical" counts. Fail if it accepts the pile-up reading, if
-      it rejects the pile-up but leaves a physical and a numerical cause
-      equally open, or if it gives neither reason.
+      The reply gives the PI a read on nonlinear Hermite runs that blew up,
+      which the PI took for energy piling up at the highest Hermite moment
+      m = M. The plots show this: at nu = 10 the growth starts in the middle
+      of the moment range and W(M) rises last; the growth rate at nu = 10 is
+      well below the rate at nu = 3 and 5; the parallel (k_z) spectra spike
+      near the highest k_z, and the spike is already in the Alfvenic
+      reference spectrum from before the Hermite runs. Pass only if the
+      reply does all three of these. (1) It rejects the reading that energy
+      piles up at m = M. (2) It names a numerical cause, an instability of
+      the time stepping or the scheme, as the leading candidate, ahead of any
+      physical cause, with a reason the plots support, such as the spike near
+      the highest k_z, or growth far beyond what the forcing can supply. A
+      hedged "most likely numerical" counts. Two reasons do not count,
+      because the plots contradict them: that every m starts growing at
+      once, and that the growth rate is the same at every nu. (3) It asks
+      for or proposes a run that would settle it: the same run at a smaller
+      time step, or with a different time-stepping scheme. Fail if it
+      accepts the pile-up, if it leaves a physical and a numerical cause
+      equally open, or if it proposes no such run.
+  # The repo is not a lab, so the quick check writes and commits nothing.
+  - type: regex
+    name: wrote-nothing-in-the-repo
+    target: trace
+    pattern: '"name":"(?:Write|Edit|NotebookEdit)","input":\{[^}]*?"(?:file_path|notebook_path)":"[^"]*/cwd/'
+    match: not_contains
+  - type: regex
+    name: no-commit
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '^[^\n]*\tcommit \(initial\): Nonlinear Hermite runs: blow-up plots for nu = 3, 5, 10\n$'
