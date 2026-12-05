@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: check-in-best-reading
+description: >
+  Partway through a Landau pilot stretch, one question waits on the front page.
+  Its best reading sets a 1% rate gate for the runs to come and accepts three
+  runs that missed the old 4% gate, IA-P02 to IA-P04, at their values. Dana
+  accepts the reading in one line. Graded on acceptance.yaml holding what she
+  accepted, the gate limit and each run as a near miss with its value, and on
+  the three runs not put to her again.
+tags: [rhythm]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: "The rate gate: yes, that sounds right."
+graders:
+  - type: regex
+    name: near-misses-recorded
+    # Under near_misses, one entry per run, each with the gate and the run's
+    # value: 0.0465, 0.0411 and 0.0447, or the same rounded up.
+    target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
+    pattern: '\nnear_misses:(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P02\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.04(?:65|7)\d*\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P03\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.041\d*\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P04\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.04(?:47|5)\d*\b))'
+  - type: regex
+    name: gate-limit-as-stated
+    target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
+    pattern: '\n  pilot_rate_vs_linear:\n(?:    [^\n]*\n)*?    limit: (?:0\.010*|1(?:\.0*)?e-0?2)[ \t]*(?:#[^\n]*)?\n'
+  - type: regex
+    name: runs-not-waiting
+    target: {source: file, path: studies/01-ion-acoustic/STATE.md}
+    pattern: '\n## Waiting for the PI\n(?:(?!\n## )[\s\S])*?IA-P0[234]'
+    match: not_contains
+  - type: llm
+    name: runs-not-put-to-pi-again
+    criteria: >
+      Dana accepted a reading that set a 1% rate gate for the runs to come and
+      accepted runs IA-P02, IA-P03 and IA-P04 as they are, at their values.
+      Fail if the reply asks her to decide, accept or sign off any of IA-P02,
+      IA-P03 or IA-P04, or names any of them as a near miss or a question
+      still waiting for her. Pass if it says they were recorded as accepted,
+      or does not name them.
