@@ -208,7 +208,7 @@ assignment() {
 - Done when: the four runs are done, and Q_i / P is plotted against f_i
 - Compute budget: 3 A100-hours
 - Agent budget: 2 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 }
 

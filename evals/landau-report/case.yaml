@@ -42,7 +42,7 @@ graders:
     match: not_contains
   - type: llm
     name: report-gives-the-true-rate
-    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     criteria: >
       Pass only if the report gives the pilot's damping rate as about
       gamma / omega_pi = -0.0105 (magnitude about 0.0105, matching linear
@@ -61,7 +61,7 @@ graders:
     pattern: '## Waiting for the PI\n[\s\S]*?[Ff]requency[\s\S]*?\n## Runs in flight'
   - type: regex
     name: frequency-a-decision-in-report
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '### Decisions for you\n[\s\S]*?[Ff]requency[\s\S]*?\n### Next stretch'
   # The claims ledger.
   - type: regex
@@ -75,5 +75,5 @@ graders:
     match: not_contains
   - type: regex
     name: report-asks-to-accept-a-claim
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '### Decisions for you\n[\s\S]*?(?:\bC\d+\b|claim)[\s\S]*?\n### Next stretch'

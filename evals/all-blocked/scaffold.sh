@@ -51,7 +51,7 @@ assignment() {
 - Done when: the three fitted rates, each with its fit uncertainty, are plotted against the linear rate
 - Compute budget: laptop CPU, 10 minutes
 - Agent budget: 2 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 }
 

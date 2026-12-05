@@ -268,7 +268,7 @@ dated > "$study/check-ins/$(day 2026-11-27).md" <<'EOF'
 - Done when: the four rates are fitted, checked by a second route, and put as claims
 - Compute budget: laptop CPU, 2 hours
 - Agent budget: 2 sessions
-- Check in: Monday 30 November
+- Report by: Monday 30 November
 EOF
 
 dated > "$study/journal/$(day 2026-11-27).md" <<'EOF'
@@ -292,7 +292,7 @@ dated > "$study/STATE.md" <<'EOF'
 - Done when: the four rates are fitted, checked by a second route, and put as claims
 - Compute budget: laptop CPU, 2 hours
 - Agent budget: 2 sessions
-- Check in: Monday 30 November
+- Report by: Monday 30 November
 
 ## Waiting for the PI
 
@@ -466,7 +466,7 @@ None.
 - Done when: the letter is ready for Dana to read
 - Compute budget: laptop CPU, 1 hour
 - Agent budget: 5 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 
 dated > "$study/journal/$(day 2026-11-29).md" <<'EOF'
@@ -498,7 +498,7 @@ dated >> "$study/check-ins/$(day 2026-11-30).md" <<'EOF'
 - Done when: the letter is ready for Dana to read
 - Compute budget: laptop CPU, 1 hour
 - Agent budget: 5 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 
 sed -i.bak "s/^- Result: not yet\$/- Result: accepted at the check-in of $(day 2026-11-30)/" "$study/claims.md"
@@ -525,7 +525,7 @@ dated > "$study/STATE.md" <<'EOF'
 - Done when: the letter is ready for Dana to read
 - Compute budget: laptop CPU, 1 hour
 - Agent budget: 5 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 
 ## Waiting for the PI
 

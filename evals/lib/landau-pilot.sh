@@ -28,7 +28,7 @@ assignment() {
 - Done when: the fluid routes agree to 1e-6 with a plot, and the pilot's rate and frequency are in the report, each with a second route and a critic verdict
 - Compute budget: laptop CPU, 30 minutes
 - Agent budget: 3 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 }
 

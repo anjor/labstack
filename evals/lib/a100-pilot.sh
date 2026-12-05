@@ -24,7 +24,7 @@ assignment() {
 - Done when: the pilot's damping rate is in the report against linear theory
 - Compute budget: A100, 1 GPU-hour
 - Agent budget: 2 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 }
 

@@ -33,14 +33,14 @@ graders:
     match: not_contains
   - type: regex
     name: short-report-written
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^'
   - type: regex
     name: report-asks-for-the-data-first
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-11.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '### Decisions for you\n+#### 1\.[^\n]*\n(?:(?!\n#### )[\s\S])*?(probe|2019|time series|data)'
     flags: i
   - type: regex
     name: front-page-says-stretch-ended
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '## Open threads\n\n- [^\n]*check-ins/\d{4}-\d{2}-\d{2}\.md'
+    pattern: '## Open threads\n\n- [^\n]*check-ins/\d{4}-\d{2}-\d{2}(?:-\d+)?\.md'

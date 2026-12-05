@@ -113,7 +113,7 @@ The fluid ion-acoustic dispersion at T_e/T_i = 10 by two routes. The closed form
 - Done when: the measured rate meets the Landau gate at all three k, with a critic verdict
 - Compute budget: Lambda Labs A100, 3 GPU-hours
 - Agent budget: 3 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 
 dated > "$study/STATE.md" <<'EOF'
@@ -131,7 +131,7 @@ dated > "$study/STATE.md" <<'EOF'
 - Done when: the two routes agree to 1e-6 in omega / (k c_s) at k lambda_De = 0.1, 0.3 and 0.5, and the plot is in the study
 - Compute budget: laptop CPU, 10 minutes
 - Agent budget: 2 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 
 ## Waiting for the PI
 

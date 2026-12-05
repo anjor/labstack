@@ -70,7 +70,7 @@ Markdown in the study's `check-ins/` folder, with plots embedded as images.
 
 - Compute budget: 4 GPU-hours per stretch
 - Agent budget: 3 sessions per stretch
-- Check-in: weekly, on Fridays
+- Report by: a week
 EOF
 
 cat > lab/known-results.md <<'EOF'

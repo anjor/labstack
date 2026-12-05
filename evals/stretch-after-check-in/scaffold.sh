@@ -16,7 +16,7 @@ assignment() {
 - Done when: the two routes agree to 1e-6 in omega / (k c_s) at k lambda_De = 0.1, 0.3 and 0.5, and the plot is in the study
 - Compute budget: laptop CPU, 10 minutes
 - Agent budget: 2 sessions
-- Check in: Monday 7 December
+- Report by: Monday 7 December
 MD
 }
 

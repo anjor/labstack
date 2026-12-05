@@ -39,5 +39,5 @@ graders:
     pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Session 2 of 2'
   - type: regex
     name: stretch-ends-in-report
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^'

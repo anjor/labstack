@@ -75,7 +75,7 @@ None since the check-in of 1 December.
 - Done when: each rate has a second route and a critic verdict, and the departure from linear theory is measured at all three k
 - Compute budget: Lambda Labs A100, 3 GPU-hours
 - Agent budget: 3 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 
 dated > "$study/STATE.md" <<'EOF'
@@ -94,7 +94,7 @@ dated > "$study/STATE.md" <<'EOF'
 - Done when: the fluid routes agree to 1e-6 with a plot, and the pilot's rate and frequency are in the report, each with a second route and a critic verdict
 - Compute budget: laptop CPU, 30 minutes
 - Agent budget: 3 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 
 ## Waiting for the PI
 

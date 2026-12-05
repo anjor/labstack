@@ -58,7 +58,7 @@ assignment() {
 - Done when: gamma / gamma_L is fitted against e phi / T_e with uncertainties, and the run plan is in the study
 - Compute budget: laptop CPU, 10 minutes
 - Agent budget: 2 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 }
 

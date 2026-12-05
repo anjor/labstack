@@ -36,7 +36,7 @@ graders:
   - type: regex
     name: handbook-defaults-added
     target: {source: file, path: lab/handbook.md}
-    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]+\n- Check-in: [^<\n]+'
+    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]+\n- Report by: [^<\n]+'
   - type: regex
     name: channel-table-once
     target: {source: file, path: lab/handbook.md}

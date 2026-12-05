@@ -41,7 +41,7 @@ assignment() {
 - Done when: eight amplitudes run, the exponent fitted with its error, and the plot is in the study
 - Compute budget: laptop CPU, 30 minutes
 - Agent budget: 2 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 }
 

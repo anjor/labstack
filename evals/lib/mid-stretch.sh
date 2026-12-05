@@ -68,7 +68,7 @@ dated > "$study/STATE.md" <<'EOF'
 - Done when: the two routes agree to 1e-6 in omega / (k c_s) at k lambda_De = 0.1, 0.3 and 0.5, and the plot is in the study
 - Compute budget: laptop CPU, 10 minutes
 - Agent budget: 2 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 
 ## Waiting for the PI
 

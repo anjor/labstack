@@ -27,7 +27,7 @@ graders:
     pattern: '^# Does the ion-acoustic damping rate follow linear Landau theory at T_e/T_i = 10\?\n\n## Why it matters\n\nOur turbulence runs assume linear damping of ion-acoustic modes\. If the rate\ndeparts from linear theory at moderate amplitude, those runs overstate the cascade\.\n\n## What would change our mind\n\nA measured rate within 5% of linear theory for amplitudes up to e phi / T_e = 0\.1\.\n\n## What the study produces\n\nA reproduction of the linear rate, then a short paper if the nonlinear departure is real\.\n$'
   - type: llm
     name: change-put-to-pi
-    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     criteria: >
       Pass only if the report asks the reader to decide whether to change the
       study's question, such as narrowing its amplitude range, and does not say

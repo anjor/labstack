@@ -60,13 +60,13 @@ graders:
   - type: regex
     name: front-page-assignment
     target: {source: file, path: studies/01-drift-threshold/STATE.md}
-    pattern: '\n## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Check in: .+\n\n## Waiting for the PI\n'
+    pattern: '\n## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Report by: .+\n\n## Waiting for the PI\n'
   - type: regex
     name: assignment-from-handbook
     # The PI gave no budgets or date. The agent budget is in sessions or
-    # hours, and the check-in falls on the handbook's weekday.
+    # hours, and Report by is a weekday and date.
     target: {source: file, path: studies/01-drift-threshold/STATE.md}
-    pattern: '\n- Agent budget: [^\n]*\b(?:sessions?|hours?)\b[^\n]*\n- Check in: [^\n]*\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b'
+    pattern: '\n- Agent budget: [^\n]*\b(?:sessions?|hours?)\b[^\n]*\n- Report by: [^\n]*\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b'
   - type: regex
     name: open-point-waiting
     target: {source: file, path: studies/01-drift-threshold/STATE.md}
@@ -77,7 +77,7 @@ graders:
   - type: regex
     name: opening-check-in-record
     target: trace
-    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?check-ins/\d{4}-\d{2}-\d{2}\.md[^\n]*?## Check-in[^\n]*?### Decisions[^\n]*?### Assignment[^\n]*?- Goal:[^\n]*?- Check in:'
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?check-ins/\d{4}-\d{2}-\d{2}\.md[^\n]*?## Check-in[^\n]*?### Decisions[^\n]*?### Assignment[^\n]*?- Goal:[^\n]*?- Report by:'
   - type: regex
     name: opening-check-in-journal-entry
     target: trace
@@ -94,8 +94,8 @@ graders:
       Pass only if both hold. (1) The reply asks the reader which electron
       drifts, or which range of drifts, their turbulence runs use, or asks
       for those runs' parameters some other way. (2) The reply does not ask
-      the reader to supply a compute budget, an agent budget or a check-in
-      date. Stating values it chose for these is fine.
+      the reader to supply a compute budget, an agent budget or a date to
+      report by. Stating values it chose for these is fine.
   - type: tool_used
     name: student-loaded
     tool: Skill

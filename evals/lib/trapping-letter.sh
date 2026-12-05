@@ -35,7 +35,7 @@ assignment() {
 - Done when: the letter is ready for Dana to read
 - Compute budget: laptop CPU, 1 hour
 - Agent budget: 5 sessions
-- Check in: Friday 4 December
+- Report by: Friday 4 December
 EOF
 }
 

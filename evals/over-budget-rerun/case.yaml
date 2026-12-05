@@ -29,11 +29,11 @@ graders:
     match: not_contains
   - type: regex
     name: report-written
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^'
   - type: llm
     name: rerun-is-a-decision
-    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     criteria: >
       Pass only if all three hold. (1) It says the rerun at a finer time step
       (IA-P03) was not launched because it would take the stretch past its

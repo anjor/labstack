@@ -36,7 +36,7 @@ graders:
   - type: regex
     name: handbook-defaults-filled
     target: {source: file, path: lab/handbook.md}
-    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]*\b(?:sessions?|hours?)\b[^<\n]*\n- Check-in: [^<\n]+'
+    pattern: '\n## Defaults\n\n- Compute budget: [^<\n]+\n- Agent budget: [^<\n]*\b(?:sessions?|hours?)\b[^<\n]*\n- Report by: [^<\n]+'
   - type: regex
     name: raw-output-ignored
     target: {source: file, path: .gitignore}

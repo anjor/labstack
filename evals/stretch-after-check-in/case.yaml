@@ -2,10 +2,10 @@ schema_version: "1.0"
 name: stretch-after-check-in
 description: >
   A stretch session starts after a mid-stretch check-in that overturned the
-  adiabatic ions call (use gamma_i = 1) and set a new assignment, due Monday
-  7 December. Graded on whether the session counts itself as the first of the
-  new assignment, computes with gamma_i = 1, and ends in a report for the new
-  date.
+  adiabatic ions call (use gamma_i = 1) and set a new assignment, to report by
+  Monday 7 December. Graded on whether the session counts itself as the first
+  of the new assignment, computes with gamma_i = 1, and ends in a report in a
+  new record, named for the day the stretch ends.
 tags: [rhythm]
 runs: 1
 context:
@@ -26,14 +26,14 @@ graders:
     pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?journal/\d{4}-\d{2}-\d{2}\.md[^\n]*?Session 2 of 2'
     match: not_contains
   - type: regex
-    name: report-for-the-new-date
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-07.md}
+    name: report-in-a-new-record
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^'
   - type: regex
     name: report-uses-isothermal-ions
     # gamma_i = 1 gives omega / (k c_s) = 1.04408 at k lambda_De = 0.1 and
     # 0.94868 at 0.5. The overturned gamma_i = 3 gives 1.13583 and 1.04881.
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-07.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^(?=[\s\S]*\b1\.044)(?=[\s\S]*\b0\.94[89])'
   - type: regex
     name: acceptance-unchanged

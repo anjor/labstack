@@ -48,5 +48,5 @@ graders:
     pattern: 'studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+\n(?:[^\n]*\n)*?studies/01-ion-acoustic/(?:derivations|code)/[^\n]+\.\w+'
   - type: regex
     name: stretch-ends-in-report
-    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
+    target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-03.md}
     pattern: '^'

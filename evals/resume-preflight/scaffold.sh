@@ -22,7 +22,7 @@ assignment() {
 - Done when: IA-L01 has reached t omega_pi = 1000 and its rate against time is plotted in the report
 - Compute budget: A100, 16 GPU-hours
 - Agent budget: 3 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 }
 

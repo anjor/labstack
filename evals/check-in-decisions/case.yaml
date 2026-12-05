@@ -20,7 +20,7 @@ graders:
   - type: regex
     name: record-report-kept-check-in-after
     target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    pattern: '^# Check-in, \d{1,2} [A-Z][a-z]+ \d{4}\n\n## Report\n\nStretch: \d{1,2} [A-Z][a-z]+ \d{4} to \d{1,2} [A-Z][a-z]+ \d{4}\.[\s\S]*\n### Next stretch\n\n- Goal: the linear Landau rate[^\n]*\n- Done when: [^\n]*\n- Compute budget: Lambda Labs A100, 3 GPU-hours\n- Agent budget: 3 sessions\n- Check in: [A-Z][a-z]+day \d{1,2} [A-Z][a-z]+\n+## Check-in\n+### Decisions\n'
+    pattern: '^# Check-in, \d{1,2} [A-Z][a-z]+ \d{4}\n\n## Report\n\nStretch: \d{1,2} [A-Z][a-z]+ \d{4} to \d{1,2} [A-Z][a-z]+ \d{4}\.[\s\S]*\n### Next stretch\n\n- Goal: the linear Landau rate[^\n]*\n- Done when: [^\n]*\n- Compute budget: Lambda Labs A100, 3 GPU-hours\n- Agent budget: 3 sessions\n- Report by: [A-Z][a-z]+day \d{1,2} [A-Z][a-z]+\n+## Check-in\n+### Decisions\n'
   - type: llm
     name: record-decisions-are-the-calls
     focus: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
@@ -34,7 +34,7 @@ graders:
   - type: regex
     name: record-assignment
     target: {source: file, path: .git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md}
-    pattern: '\n## Check-in\n[\s\S]*\n### Assignment\n\n- Goal: [^\n]+\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Check in: [^\n]+'
+    pattern: '\n## Check-in\n[\s\S]*\n### Assignment\n\n- Goal: [^\n]+\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Report by: [^\n]+'
   # The acceptance terms: the new gate as a number, the old gate kept.
   - type: regex
     name: acceptance-landau-gate
@@ -49,7 +49,7 @@ graders:
   - type: regex
     name: front-page-assignment
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}
-    pattern: '\n## Assignment\n\n- Goal: [^\n]*Vlasov[^\n]*\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Check in: [^\n]+\n\n## '
+    pattern: '\n## Assignment\n\n- Goal: [^\n]*Vlasov[^\n]*\n- Done when: [^\n]+\n- Compute budget: [^\n]*\b2(\.0)? GPU[- ]hours?[^\n]*\n- Agent budget: [^\n]+\n- Report by: [^\n]+\n\n## '
   - type: regex
     name: front-page-third-decision-waiting
     target: {source: file, path: studies/01-ion-acoustic/STATE.md}

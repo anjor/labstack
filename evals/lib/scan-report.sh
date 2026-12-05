@@ -28,7 +28,7 @@ assignment() {
 - Done when: each rate has a second route and a critic verdict
 - Compute budget: Lambda Labs A100, 3 GPU-hours
 - Agent budget: 3 sessions
-- Check in: Friday 11 December
+- Report by: Friday 11 December
 EOF
 }
 
@@ -331,7 +331,7 @@ None.
 - Done when: every section is drafted and every number ties to a run ID
 - Compute budget: none
 - Agent budget: 2 sessions
-- Check in: Friday 18 December
+- Report by: Friday 18 December
 EOF
 
 dated > "$study/STATE.md" <<EOF

@@ -2,7 +2,8 @@
 # story_view.
 #
 # The fixtures are written in one calendar, the story's. In it every case runs
-# on Thursday 3 December 2026, the day before 01-ion-acoustic's first check-in.
+# on Thursday 3 December 2026, the day before Friday 4 December, the Report by
+# date of 01-ion-acoustic's first assignment.
 # The student reads today's date from the real clock, so these functions move
 # the whole story until its 3 December is the day of the run. A case then sees
 # the same week on any day it runs, under other dates and weekday names.

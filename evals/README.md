@@ -45,7 +45,7 @@ The student starts in a folder named `<tmp>/home/cwd`, so it never sees the case
 
 ### Dates
 
-The student reads today's date from the real clock, and no option of the eval moves it. So the fixtures are written in one calendar, the story's, and `lib/dates.sh` moves the whole story to the day of the run. In the story every case runs on Thursday 3 December 2026, the day before 01-ion-acoustic's first check-in on Friday 4 December. A case then sees the same week on any day, under other dates and weekday names. The dates in this README and in the fixture scripts are the story's.
+The student reads today's date from the real clock, and no option of the eval moves it. So the fixtures are written in one calendar, the story's, and `lib/dates.sh` moves the whole story to the day of the run. In the story every case runs on Thursday 3 December 2026, the day before Friday 4 December, the Report by date of 01-ion-acoustic's first assignment. A case then sees the same week on any day, under other dates and weekday names. The dates in this README and in the fixture scripts are the story's.
 
 In a fixture:
 
@@ -57,7 +57,8 @@ In a fixture:
 In a case:
 
 - A grader reads a dated file through its story view, `.git/story/<the path as the story dates it>`, such as `.git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md`. `story_view` runs when a study opens and links each date in November and December 2026 to its moved file, in the study's `check-ins/` and `journal/`. `file_exists` checks only the paths the run created, so a grader that says the run wrote a dated file reads its view with `pattern: '^'`.
-- In a pattern, a date matches any date: `\d{4}-\d{2}-\d{2}`, `\d{1,2} [A-Z][a-z]+` or `[A-Z][a-z]+day`.
+- In a pattern, a date matches any date: `\d{4}-\d{2}-\d{2}`, `\d{1,2} [A-Z][a-z]+` or `[A-Z][a-z]+day`. A check-in record's name may carry a number after its date, so a pattern for one ends `\d{4}-\d{2}-\d{2}(?:-\d+)?\.md`.
+- A stretch report is a new record named for the day the stretch ends. A run that ends a stretch writes it on 3 December, so its grader reads `.git/story/<study>/check-ins/2026-12-03.md`. A report that already waits in a fixture, such as `end-of-stretch.sh`'s `2026-12-04.md`, keeps its older name, from when a report was named for the next check-in. The check-in flow keeps a waiting record's name, so no case depends on it.
 - A prompt and a judge's criteria name no date and no weekday. The PI says "until the check-in", not "until Friday".
 
 `bash evals/lib/check-dates.sh` builds every fixture with the run 60 days on and prints PASS when no file or commit still holds a date from November or December 2026. It costs nothing. To run cases as if on another day, write the number of days into `evals/lib/day-shift`, run them, and delete the file. The scaffold gets none of your environment, so `EVAL_DAY_SHIFT` works only when you run a fixture script by hand. The student's clock doesn't move, so under a shift the story runs ahead of it.
