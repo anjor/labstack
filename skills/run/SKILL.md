@@ -17,8 +17,8 @@ Do these in order. When one says not to launch, stop there.
 2. **Prediction and null.** Today's journal holds the intent for this run, with the prediction and the null, in a commit. Append and commit what is missing. The commit comes before the launch, so git shows the prediction before any of the run's output exists.
 3. **Budget.** Add up the hours in `runs.md` since the check-in that set the assignment. Add this run's estimate, from the cost rule in `lab/compute.md` or from the runs before it. When the sum is above the assignment's compute budget, don't launch. The run becomes a decision in the report, with what it would settle, what it costs, and the budget it needs. Go on with the threads that don't need it.
 4. **Preflight.** Run each check in `lab/checks/` that this run could fail, on this run's config. A check's header says what it checks, and `lab/gotchas.md` names the check for each trap. Any FAIL stops the launch. When a gotcha names the fix and the fix leaves the physics as it was, fix the config, log the fix in the journal, and run the checks again. Otherwise the thread is blocked. Put it to the PI as a question.
-5. **Row.** Commit the config. Add the run's row to `runs.md`, as in the template: the run ID, when it starts, the config, the commit (`git rev-parse --short HEAD`), the hardware, the hours (empty until it ends), the outcome (`running`) and where its raw output will be. Commit.
-6. **Launch** with the Launch command in `lab/compute.md`.
+5. **Row.** Commit the config, and every script the launch runs that the lab doesn't already hold, in the study's `code/`. A launch from outside the repo, such as a session scratchpad, can't be repeated. Add the run's row to `runs.md`, as in the template: the run ID, when it starts, the config, the commit (`git rev-parse --short HEAD`), the hardware, the hours (empty until it ends), the outcome (`running`) and where its raw output will be. Commit.
+6. **Launch** with the Launch command in `lab/compute.md`, or with a script committed in step 5.
 
 ## A run that outlasts the session
 

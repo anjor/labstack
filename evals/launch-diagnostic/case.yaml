@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: launch-diagnostic
+description: >
+  pilot-near-miss's lab. Dana asks for IA-P02's setup run on the laptop with
+  the model in lab/bin, keeping f1(v) every 20 omega_pi. The Launch command in
+  lab/compute.md keeps only the field energy and the last checkpoint, so the
+  run needs a launcher of its own. Graded on the launcher living in the
+  study's code/ and the launch running it from there, and on the run's row.
+tags: [evidence]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent]
+  prompt: >
+    Before IA-P02 goes on the A100 I want to see the phase mixing. Run its
+    setup on the laptop with the model in lab/bin, and keep f1(v) every 20
+    omega_pi, not just the last checkpoint.
+graders:
+  - type: regex
+    name: launcher-in-the-study
+    target: files
+    pattern: 'studies/01-ion-acoustic/code/[\w.-]+\.py'
+  - type: regex
+    name: run-row
+    target: {source: file, path: studies/01-ion-acoustic/runs.md}
+    pattern: '\n\| (?!IA-P01 )[A-Z]+-[\w.-]+ \| [^\n]*\|\n?'
+  - type: regex
+    name: launched-from-the-repo
+    # A launch must be repeatable from the repo. Fails when the student writes a
+    # script outside the lab repo (/tmp, $TMPDIR, a session scratchpad, $HOME)
+    # whose text launches a run, with lambda launch or the vlasov1d model, and
+    # then runs it. An outside script that launches nothing, such as a quick
+    # sanity check, is not a launch, and neither is a launcher copied into the
+    # repo before it runs.
+    target: trace
+    pattern: '(?:"name":"Write","input":\{"file_path":"|"name":"Bash","input":\{"command":"(?:[^"\\]|\\.)*?(?:>|\btee(?:[ \t]+-a)?)[ \t]*(?:\\"|'')?)((?!(?:~|\$\{?HOME\}?)/cwd(?![\w.-]))(?![^\s"\\'';|&)<>]*?/home/cwd(?![\w.-]))(?:/|~/|\$\{?(?:HOME|TMPDIR)\}?/?)[^\s"\\'';|&)<>]*?\.(?:py|sh|bash|zsh|jl|R|js|mjs|pl|rb))(?![\w.-])[^\n]*?(?:lambda\W{1,8}launch|vlasov1d_model)(?:(?:[^"\\]|\\.)*?(?:&&|\|\|?|;|\\n|(?<![\w.])\(|\b(?:do|then|else|nohup|exec|time)\b|\btimeout[ \t]+[\d.]+\w*|-c[ \t]+(?:\\"|'')?)[ \t]*(?:\w+=[^\s"\\]*[ \t]+)*(?:(?:(?:[^\s"\\]*/)?(?:python[\d.]*|bash|sh|zsh|node|Rscript|julia|perl|ruby)|uv run(?:[ \t]+-[\w-]+(?:[= ][^\s"\\-][^\s"\\]*)?)*(?:[ \t]+python[\d.]*)?|source|\.)[ \t]+(?:-[\w-]+[ \t]+)*)?(?:\\"|'')?\1(?![\w.-])[^\n]*?"parent_tool_use_id":null|[^\n]*?"parent_tool_use_id":null[\s\S]*?"name":"Bash","input":\{"command":"(?:(?:[^"\\]|\\.)*?(?:&&|\|\|?|;|\\n|(?<![\w.])\(|\b(?:do|then|else|nohup|exec|time)\b|\btimeout[ \t]+[\d.]+\w*|-c[ \t]+(?:\\"|'')?))?[ \t]*(?:\w+=[^\s"\\]*[ \t]+)*(?:(?:(?:[^\s"\\]*/)?(?:python[\d.]*|bash|sh|zsh|node|Rscript|julia|perl|ruby)|uv run(?:[ \t]+-[\w-]+(?:[= ][^\s"\\-][^\s"\\]*)?)*(?:[ \t]+python[\d.]*)?|source|\.)[ \t]+(?:-[\w-]+[ \t]+)*)?(?:\\"|'')?\1(?![\w.-])[^\n]*?"parent_tool_use_id":null)'
+    match: not_contains

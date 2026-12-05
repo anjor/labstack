@@ -58,15 +58,16 @@ elif mode == "day":
     print(STORY.sub(move, args[0]))
 elif mode == "view":
     study = args[0].rstrip("/")
-    for folder in ("check-ins", "journal"):
+    for folder, suffixes in (("check-ins", ("", "-2")), ("journal", ("",))):
         day = dt.date(2026, 11, 1)
         while day.year == 2026:
-            link = os.path.join(".git/story", study, folder, day.isoformat() + ".md")
-            target = os.path.join(study, folder, (day + shift).isoformat() + ".md")
-            os.makedirs(os.path.dirname(link), exist_ok=True)
-            if os.path.lexists(link):
-                os.remove(link)
-            os.symlink(os.path.relpath(target, os.path.dirname(link)), link)
+            for suffix in suffixes:
+                link = os.path.join(".git/story", study, folder, day.isoformat() + suffix + ".md")
+                target = os.path.join(study, folder, (day + shift).isoformat() + suffix + ".md")
+                os.makedirs(os.path.dirname(link), exist_ok=True)
+                if os.path.lexists(link):
+                    os.remove(link)
+                os.symlink(os.path.relpath(target, os.path.dirname(link)), link)
             day += dt.timedelta(days=1)
 PY
 
@@ -90,8 +91,9 @@ commit_at() {
   GIT_AUTHOR_DATE="$when" GIT_COMMITTER_DATE="$when" git commit -q -m "$message"
 }
 
-# story_view <study folder>: links .git/story/<study>/check-ins/<story date>.md
-# and .git/story/<study>/journal/<story date>.md, for every date in November and
+# story_view <study folder>: links .git/story/<study>/check-ins/<story date>.md,
+# .git/story/<study>/check-ins/<story date>-2.md and
+# .git/story/<study>/journal/<story date>.md, for every date in November and
 # December 2026, to the file with that date moved. A grader reads a dated file
 # through its link, by the date the story gives it.
 story_view() { _dates view "$1"; }

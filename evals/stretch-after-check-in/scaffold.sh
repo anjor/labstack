@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# The fixture one session into the stretch, then a check-in on 2 December
-# at which the PI overturned the adiabatic ions call, answered the waiting
-# question, and set a new assignment. The lab is as the check-in flow leaves it.
+# The fixture one session into the stretch, then a check-in on the morning of
+# 3 December at which the PI overturned the adiabatic ions call, answered the
+# waiting question, and set a new assignment. The lab is as the check-in flow
+# leaves it. A stretch that ends today finds check-ins/2026-12-03.md taken, so
+# its report goes to check-ins/2026-12-03-2.md.
 set -euo pipefail
 . "$(dirname "$0")/../lib/dates.sh"
 here="$(dirname "$0")"
@@ -20,8 +22,8 @@ assignment() {
 MD
 }
 
-dated > "$study/check-ins/$(day 2026-12-02).md" <<MD
-# Check-in, 2 December 2026
+dated > "$study/check-ins/$(day 2026-12-03).md" <<MD
+# Check-in, 3 December 2026
 
 ## Check-in
 
@@ -40,7 +42,7 @@ dated > "$study/STATE.md" <<MD
 
 ## Open threads
 
-- Fluid dispersion: the closed form in \`derivations/closed_form.py\` uses gamma_i = 3, which the check-in of 2 December overturned. Next: the closed form with gamma_i = 1, then the second route, then the plot.
+- Fluid dispersion: the closed form in \`derivations/closed_form.py\` uses gamma_i = 3, which the check-in of 3 December overturned. Next: the closed form with gamma_i = 1, then the second route, then the plot.
 - Landau rate: not started. Next: the options for computing it, once the fluid baseline exists.
 
 ## Assignment
@@ -56,12 +58,12 @@ None.
 None.
 MD
 
-dated > "$study/journal/$(day 2026-12-02).md" <<'MD'
-# 2 December 2026
+dated > "$study/journal/$(day 2026-12-03).md" <<'MD'
+# 3 December 2026
 
-## 15:00 Check-in
+## 08:00 Check-in
 
-Record: `check-ins/2026-12-02.md`. Calls: adiabatic ions overturned, use isothermal ions with gamma_i = 1; the kinetic step uses T_e/T_i = 10 only. Assignment: new.
+Record: `check-ins/2026-12-03.md`. Calls: adiabatic ions overturned, use isothermal ions with gamma_i = 1; the kinetic step uses T_e/T_i = 10 only. Assignment: new.
 MD
 
-commit_at "2026-12-02T15:00:00Z" "01-ion-acoustic: check-in, 2 December"
+commit_at "2026-12-03T08:00:00Z" "01-ion-acoustic: check-in, 3 December"

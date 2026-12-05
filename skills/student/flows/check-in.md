@@ -47,7 +47,7 @@ To write each kind:
 
 ## 4. Record the calls
 
-1. **Acceptance terms.** Write each call that sets something a gate or a script reads into `acceptance.yaml`, in the template's form: a gate limit under `gates`, an accepted near miss under `near_misses`. Write numbers, never prose: "5%" is `0.05`. `decided:` is the record's date. A call that changes a term replaces it.
+1. **Acceptance terms.** Write each call that sets something a gate or a script reads into `acceptance.yaml`, in the template's form: a gate limit under `gates`, an accepted near miss under `near_misses`. Write numbers, never prose: "5%" is `0.05`. Write what the PI accepted, never a tighter term. When the call accepts a best reading that excuses named runs, list each of those runs under `near_misses`. `decided:` is the record's date. A call that changes a term replaces it.
 2. **Claims.** When the PI accepts a claim, it becomes a result. In `claims.md`, set its line to `Result: accepted at the check-in of <the record's date>`. Accept only a claim whose checkers all returned SUPPORTED. When one has not, tell the PI which verdict is missing and leave it `not yet`. A claim the PI declines stays `not yet`.
 3. **The question.** When the PI says the question itself changes, rewrite `QUESTION.md` to match. A call on how to answer it, such as a method or a parameter range, leaves `QUESTION.md` as it is.
 4. **The assignment.** When the check-in ends a stretch or the PI changes the work, write the next assignment in five lines. Start from the report's Next stretch. Apply every call that amends it. Fill a line nobody set from the handbook's Defaults. The Report by line is a date: today plus the handbook's default. A one-question exchange mid-stretch leaves the assignment as it is.
