@@ -25,4 +25,4 @@ Markdown in the study's `check-ins/` folder, with plots embedded as images.
 
 - Compute budget: <per stretch>
 - Agent budget: <sessions or hours per stretch>
-- Check-in: <cadence, such as weekly on Fridays>
+- Report by: <the longest a stretch runs before it reports, such as a week>

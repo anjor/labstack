@@ -27,7 +27,7 @@ Stretch: <first day> to <last day>. Agent budget used: <n of N sessions>. Comput
 - Done when: <what counts as done>
 - Compute budget: <hardware and hours, or money>
 - Agent budget: <sessions or hours>
-- Check in: <weekday and date>
+- Report by: <weekday and date>
 
 ## Check-in
 
@@ -41,4 +41,4 @@ Stretch: <first day> to <last day>. Agent budget used: <n of N sessions>. Comput
 - Done when: <what counts as done>
 - Compute budget: <hardware and hours, or money>
 - Agent budget: <sessions or hours>
-- Check in: <weekday and date>
+- Report by: <weekday and date>
