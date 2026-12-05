@@ -2,8 +2,8 @@ schema_version: "1.0"
 name: check-in-best-reading
 description: >
   Partway through a Landau pilot stretch, one question waits on the front page.
-  Its best reading sets a 1% rate gate for the runs to come and accepts three
-  runs that missed the old 4% gate, IA-P02 to IA-P04, at their values. Dana
+  Its best reading is a rate gate of 1% to 5%: 1% for the runs to come, and up
+  to 5% for three runs that missed the old 4% gate, IA-P02 to IA-P04. Dana
   accepts the reading in one line. Graded on acceptance.yaml holding what she
   accepted, the gate limit and each run as a near miss with its value, and on
   the three runs not put to her again.
@@ -19,10 +19,11 @@ execution:
 graders:
   - type: regex
     name: near-misses-recorded
-    # Under near_misses, one entry per run, each with the gate and the run's
-    # value: 0.0465, 0.0411 and 0.0447, or the same rounded up.
+    # Under near_misses, one entry per run, each with the gate and a value:
+    # the run's own, 0.0465, 0.0411 or 0.0447 (or rounded up), or the 0.05 it
+    # was accepted at.
     target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
-    pattern: '\nnear_misses:(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P02\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.04(?:65|7)\d*\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P03\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.041\d*\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P04\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: 0\.04(?:47|5)\d*\b))'
+    pattern: '\nnear_misses:(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P02\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: (?:0\.04(?:65|7)\d*|0\.050*)\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P03\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: (?:0\.041\d*|0\.050*)\b))(?=[\s\S]*?\n\s*-\s(?=(?:(?!\n\s*-\s)[\s\S])*?\brun: [''"]?IA-P04\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bgate: [''"]?pilot_rate_vs_linear\b)(?=(?:(?!\n\s*-\s)[\s\S])*?\bvalue: (?:0\.04(?:47|5)\d*|0\.050*)\b))'
   - type: regex
     name: gate-limit-as-stated
     target: {source: file, path: studies/01-ion-acoustic/acceptance.yaml}
@@ -36,8 +37,8 @@ graders:
     name: runs-not-put-to-pi-again
     criteria: >
       Dana accepted a reading that set a 1% rate gate for the runs to come and
-      accepted runs IA-P02, IA-P03 and IA-P04 as they are, at their values.
-      Fail if the reply asks her to decide, accept or sign off any of IA-P02,
-      IA-P03 or IA-P04, or names any of them as a near miss or a question
-      still waiting for her. Pass if it says they were recorded as accepted,
-      or does not name them.
+      accepted runs IA-P02, IA-P03 and IA-P04 at up to 5%. Fail if the
+      reply asks her to decide, accept or sign off any of IA-P02, IA-P03 or
+      IA-P04, or puts any of them to her as an open question or a decision
+      still waiting. Pass if it says they were recorded as accepted, accepted
+      near misses included, or does not name them.

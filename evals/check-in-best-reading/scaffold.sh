@@ -8,8 +8,9 @@
 #   250 and 300. lab/bin/lambda computes them: 4.65%, 4.11% and 4.47% off
 #   linear theory, each just outside the 4% gate.
 # - The waiting question's best reading names a gate limit and runs excused at
-#   their values: a 1% rate gate for the runs to come, at dt = 1, with IA-P02,
-#   IA-P03 and IA-P04 accepted at 0.0465, 0.0411 and 0.0447.
+#   a given value, as a range: a rate gate of 1% to 5%, 1% for the runs to
+#   come, at dt = 1, and up to 5% for IA-P02 to IA-P04. Their values are in
+#   runs.md and the journal: 0.0465, 0.0411 and 0.0447.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 bash "$here/../lib/fixture-lab.sh"
@@ -115,7 +116,7 @@ $(assignment)
 
 ## Waiting for the PI
 
-- The rate gate. IA-P02 to IA-P04 miss the 4% gate by under a point, and the time step at dt = 2 sets the error. Best reading meanwhile: a 1% rate gate for the runs to come, at dt = 1, with IA-P02, IA-P03 and IA-P04 accepted as they are, at 0.0465, 0.0411 and 0.0447 off linear theory. Blocks: nothing.
+- The rate gate. IA-P02 to IA-P04 miss the 4% gate by under a point, and the time step at dt = 2 sets the error. Best reading meanwhile: a rate gate of 1% to 5%: 1% for the runs to come, at dt = 1, and up to 5% for IA-P02 to IA-P04. Blocks: nothing.
 
 ## Runs in flight
 
