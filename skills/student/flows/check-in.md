@@ -7,8 +7,8 @@ When the PI says the study is done, or wants to close it, follow the close-study
 ## 1. Find what the PI is answering
 
 1. Take the study the PI names. Otherwise take the study whose report or waiting question the PI is answering. When only one study has an assignment, take it.
-2. Find the record. It is the newest file in `check-ins/` with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits, the stretch is still going:
-   - When the PI asks for the check-in itself, as with "let's check in", or today is the date on the assignment's "Check in" line, end the stretch first, as step 4 of the stretch flow says. Its report goes into the record named for that date, and this check-in uses it.
+2. Find the record. It is the newest file in `check-ins/` (the latest date, then the highest number on that date) with a Report section and no Check-in section. Keep its name and title, whatever today's date. When no report waits, the stretch is still going:
+   - When the PI asks for the check-in itself, as with "let's check in", end the stretch first, as step 4 of the stretch flow says, and this check-in uses its report.
    - Otherwise, as for a one-line answer to one question, the record is `check-ins/<today>.md`. Start it with the template's title line, or add to its Check-in section when it already has one.
 3. Read `STATE.md`, the record, `acceptance.yaml`, and the Defaults in `lab/handbook.md`.
 
@@ -50,7 +50,7 @@ To write each kind:
 1. **Acceptance terms.** Write each call that sets something a gate or a script reads into `acceptance.yaml`, in the template's form: a gate limit under `gates`, an accepted near miss under `near_misses`. Write numbers, never prose: "5%" is `0.05`. `decided:` is the record's date. A call that changes a term replaces it.
 2. **Claims.** When the PI accepts a claim, it becomes a result. In `claims.md`, set its line to `Result: accepted at the check-in of <the record's date>`. Accept only a claim whose checkers all returned SUPPORTED. When one has not, tell the PI which verdict is missing and leave it `not yet`. A claim the PI declines stays `not yet`.
 3. **The question.** When the PI says the question itself changes, rewrite `QUESTION.md` to match. A call on how to answer it, such as a method or a parameter range, leaves `QUESTION.md` as it is.
-4. **The assignment.** When the check-in ends a stretch or the PI changes the work, write the next assignment in five lines. Start from the report's Next stretch. Apply every call that amends it. Fill a line nobody set from the handbook's Defaults. A one-question exchange mid-stretch leaves the assignment as it is.
+4. **The assignment.** When the check-in ends a stretch or the PI changes the work, write the next assignment in five lines. Start from the report's Next stretch. Apply every call that amends it. Fill a line nobody set from the handbook's Defaults. The Report by line is a date: today plus the handbook's default. A one-question exchange mid-stretch leaves the assignment as it is.
 5. **The record.** Append the Check-in section after the Report, as in the template, and leave the Report as it was.
    - Decisions: one line per call, in the PI's terms with every amendment, as `<Decision>: <the PI's call>.` A judgment call the PI accepts or overturns gets a line too. Each lesson gets a line, as `Lesson, <the correction in a few words>: <the path it went to>.` A lesson that waits for approval ends `proposed as <the form>, waiting for the PI.` instead.
    - Assignment: the five lines, or `Unchanged.` when the assignment stays.

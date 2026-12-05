@@ -10,7 +10,7 @@
 - Done when: <what counts as done>
 - Compute budget: <hardware and hours, or money>
 - Agent budget: <sessions or hours>
-- Check in: <weekday and date>
+- Report by: <weekday and date>
 
 ## Waiting for the PI
 

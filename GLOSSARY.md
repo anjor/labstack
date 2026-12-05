@@ -30,7 +30,7 @@ The checker that judges a change to a solver on physics: conservation, reality c
 ### The rhythm
 
 **Check-in**:
-A meeting between the PI and the student. The student reports what it did and found, the PI makes the calls on meaning, and they agree on what the student does next.
+A meeting between the PI and the student, held whenever the PI asks for one. The student reports what it did and found, the PI makes the calls on meaning, and they agree on what the student does next.
 _Avoid_: review, sync, standup
 
 **Stretch**:
@@ -38,7 +38,7 @@ The independent work the student does between two check-ins. It may span many se
 _Avoid_: night, night shift, loop, iteration, block
 
 **Assignment**:
-What the PI and the student agree at the end of a check-in: the goal of the next stretch, what counts as done, its compute and agent budgets, and when to check in again.
+What the PI and the student agree at the end of a check-in: the goal of the next stretch, what counts as done, its compute and agent budgets, and the latest date by which it reports.
 _Avoid_: task, ticket, plan
 
 **Report**:
@@ -52,7 +52,7 @@ A research repo set up for labstack: its studies, the code they share, and what 
 _Avoid_: workspace, project
 
 **Handbook**:
-How this PI runs the lab: how the student reaches the PI, how reports are delivered, the git workflow, and the default budgets and check-in cadence.
+How this PI runs the lab: how the student reaches the PI, how reports are delivered, the git workflow, and the default budgets and the longest a stretch runs before it reports.
 _Avoid_: policy, settings, config
 
 **Lesson**:

@@ -10,7 +10,7 @@ Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studi
 - Why it matters: what depends on the answer.
 - What would change our mind: the observation or number that would overturn what the PI believes now.
 - What the study produces, in free text and in the PI's terms. The kinds in the template are suggestions to offer the PI, not a list to choose from. A study may produce several things, or something no kind names.
-- The first assignment, in five lines. Take the budgets and the check-in date from the handbook's defaults unless the PI gave others.
+- The first assignment, in five lines. Take the budgets from the handbook's defaults, and set the Report by date to today plus the handbook's default, unless the PI gave others.
 
 Infer every part you can. A part that only the PI can settle, such as a fact about the PI's own work that no lab file records, is an open point. Fill it in with your best reading and go on. Ask before you write anything only when you can't tell what the question is.
 

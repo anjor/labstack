@@ -26,7 +26,7 @@ Sort each piece of knowledge you find into a lab file:
 | A gate every run must pass, or code that validates runs | `lab/checks/` |
 | A target journal, writing rules, a style checker | `lab/house-style.md` |
 | Machines and providers, launch and fetch commands, costs | `lab/compute.md` |
-| How the PI wants to be reached, report formats, how the PI uses git, budgets, meeting cadence | `lab/handbook.md` |
+| How the PI wants to be reached, report formats, how the PI uses git, budgets, how long a stretch runs before it reports | `lab/handbook.md` |
 
 A check in `lab/checks/` prints PASS or FAIL and exits non-zero on FAIL. When the repo has code that does the checking, the check calls that code where it is. The check takes its limits as arguments. Its header says what it checks and the limits the PI uses now. A gotcha that a check catches names the check.
 
@@ -41,7 +41,7 @@ When the PI's request already approves the setup, such as "go with your defaults
    - Every channel you found, with whether it works in cloud sessions and whether you can read replies on it. When you found none, say so, and blocking questions go under "Waiting for the PI" until the PI connects one.
    - Reports: markdown with embedded plots.
    - Git: the workflow in the handbook template, unless the repo shows the PI works another way. Say that Claude Code adds its attribution, a Co-Authored-By trailer to each commit, a "Generated with Claude Code" line to each PR body and, in cloud sessions, a link to the session, and that you can turn it off for this lab.
-   - Defaults: the compute budget, the agent budget and the check-in cadence. Take each from the repo. Propose a value for any the repo doesn't give.
+   - Defaults: the compute budget, the agent budget and the longest a stretch runs before it reports. Take each from the repo. Propose a value for any the repo doesn't give.
 3. Your questions. Ask only what the repo can't tell you:
    - which channel to use for blocking questions, when you found more than one and nothing says which the PI prefers;
    - whether you may send a test message on that channel;
