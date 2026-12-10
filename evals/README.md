@@ -7,7 +7,7 @@ Each folder here with a `case.yaml` is one eval case. `claude plugin eval` reads
 Run this from the repo root. It was last run on Claude Code 2.1.334.
 
 ```sh
-claude plugin eval . --scaffold --allow-tools Bash Write Edit --trust-plugin --no-publish --max-cost-usd 5
+claude plugin eval . --scaffold --allow-tools Bash Write Edit WebSearch WebFetch --trust-plugin --no-publish --max-cost-usd 5
 ```
 
 While you work on one case, add `--case <name> --runs 1`. `--case` takes one name or glob, such as `setup-*`. Given twice, it keeps only the last, and it takes no brace list such as `{a,b}`. To run several cases, use `--tag <tag>`. It selects every case with that tag in its `case.yaml`, so cases that share a tag run together.
@@ -16,7 +16,7 @@ What each part does:
 
 - `.` loads labstack from this folder. The run sees this copy of the plugin and none of the plugins installed on your machine. Your `~/.claude` is not changed.
 - `--scaffold` runs each case's `scaffold.sh`. Without it, the case runs in an empty folder.
-- `--allow-tools Bash Write Edit` grants the tools a case lists in `allowed_tools`. A run gets a gated tool only when the case lists it and this flag grants it.
+- `--allow-tools Bash Write Edit WebSearch WebFetch` grants the tools a case lists in `allowed_tools`. Without the web tools, the student and the referee in `scout-field` and the `history` cases search nothing. A run gets a gated tool only when the case lists it and this flag grants it.
 - `--trust-plugin` skips the question Claude Code asks on the first run in a folder.
 - `--no-publish` keeps the HTML report on disk instead of publishing it to claude.ai.
 - `--max-cost-usd 5` stops the run when the spend reaches $5.
@@ -57,6 +57,7 @@ In a fixture:
 In a case:
 
 - A grader reads a dated file through its story view, `.git/story/<the path as the story dates it>`, such as `.git/story/studies/01-ion-acoustic/check-ins/2026-12-04.md`. `story_view` runs when a study opens and links each date in November and December 2026 to its moved file, in the study's `check-ins/` and `journal/`. In `check-ins/` it links each `<date>-2.md` as well. `file_exists` checks only the paths the run created, so a grader that says the run wrote a dated file reads its view with `pattern: '^'`.
+- A dated file outside a study, such as a scouting in `lab/scouting/`, gets its view from the scaffold: `story_link lab/scouting/2026-12-02-ion-trapping.md` links `.git/story/lab/scouting/2026-12-02-ion-trapping.md` to the file under its moved date. `scout-pick` grades the scouting through it.
 - In a pattern, a date matches any date: `\d{4}-\d{2}-\d{2}`, `\d{1,2} [A-Z][a-z]+` or `[A-Z][a-z]+day`. A check-in record's name may carry a number after its date, so a pattern for one ends `\d{4}-\d{2}-\d{2}(?:-\d+)?\.md`.
 - A stretch report is a new record named for the day the stretch ends. A run that ends a stretch writes it on 3 December, so its grader reads `.git/story/<study>/check-ins/2026-12-03.md`. In `stretch-after-check-in` the check-in that set the stretch was that morning and holds that name, so the report goes to `2026-12-03-2.md`, as the stretch flow says. A report that already waits in a fixture, such as `end-of-stretch.sh`'s `2026-12-04.md`, keeps its older name, from when a report was named for the next check-in. The check-in flow keeps a waiting record's name, so no case depends on it.
 - A prompt and a judge's criteria name no date and no weekday. The PI says "until the check-in", not "until Friday".
