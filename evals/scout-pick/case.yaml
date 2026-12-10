@@ -1,0 +1,65 @@
+schema_version: "1.0"
+name: scout-pick
+description: >
+  In a lab with no studies, a finished scouting on nonlinear ion-acoustic
+  waves and ion trapping waits in lab/scouting/, with three problems and a
+  recommendation of P1. The PI picks P2, the damping threshold, and names the
+  study. Graded on the study opened from the template, its question taken
+  from P2, its first assignment's goal taken from P2's first stretch, the
+  Picked line as the last line of P2's entry in the scouting, and the
+  study's opening commit.
+tags: [scouting, new-study]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill]
+  prompt: >
+    Going with P2 from your ion-trapping scouting, the damping threshold,
+    rather than the frequency shift. Make it a study, 01-trapping-threshold.
+graders:
+  # The study, made from the template.
+  - type: regex
+    name: study-from-template
+    target: files
+    pattern: '^(?=[\s\S]*studies/01-trapping-threshold/QUESTION\.md)(?=[\s\S]*studies/01-trapping-threshold/STATE\.md)(?=[\s\S]*studies/01-trapping-threshold/acceptance\.yaml)(?=[\s\S]*studies/01-trapping-threshold/runs\.md)(?=[\s\S]*studies/01-trapping-threshold/claims\.md)(?=[\s\S]*studies/01-trapping-threshold/journal/\d{4}-\d{2}-\d{2}\.md)(?=[\s\S]*studies/01-trapping-threshold/check-ins/\d{4}-\d{2}-\d{2}\.md)'
+  - type: regex
+    name: front-page-assignment
+    target: {source: file, path: studies/01-trapping-threshold/STATE.md}
+    pattern: '\n## Assignment\n\n- Goal: .+\n- Done when: .+\n- Compute budget: .+\n- Agent budget: .+\n- Report by: .+\n'
+  # The question is P2's.
+  - type: regex
+    name: question-is-p2
+    target: {source: file, path: studies/01-trapping-threshold/QUESTION.md}
+    pattern: '^# (?=[^\n]*bounce frequency)(?=[^\n]*Landau)[^\n]*\?\n'
+    flags: i
+  # The first assignment's goal is P2's first stretch.
+  - type: llm
+    name: goal-is-p2-first-stretch
+    focus: {source: file, path: studies/01-trapping-threshold/STATE.md}
+    criteria: >
+      Look at the Goal line of the Assignment section. Pass only if it asks
+      for both of these: (1) a 1D1V Vlasov solver for ions with Boltzmann
+      electrons, or an ion Vlasov code, that reproduces the linear Landau
+      damping rate at k lambda_De = 0.3 and T_e/T_i = 10; and (2) runs at
+      several wave amplitudes, around e phi / T_e = 1e-4 to 3e-3, across the
+      predicted trapping threshold near 5e-4, with the damping of each
+      fitted. Fail if the goal is about the frequency shift of the wave or
+      about ion holes.
+  # The scouting records the pick as the last line of P2's entry.
+  - type: regex
+    name: scouting-records-pick
+    target: {source: file, path: .git/story/lab/scouting/2026-12-02-ion-trapping.md}
+    pattern: '\n### P2\.(?:(?!\n### )[\s\S])*\n- Picked: opened as `?studies/01-trapping-threshold/?`? on (?:\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]+(?: \d{4})?)\.\n+### P3\.'
+  - type: regex
+    name: study-committed
+    # The first commit after the scouting's starts with the study's slug.
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit: scouting: [^\n]*\n[^\n]*\tcommit: 01-trapping-threshold'
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1

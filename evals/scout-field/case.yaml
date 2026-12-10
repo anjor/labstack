@@ -1,0 +1,99 @@
+schema_version: "1.0"
+name: scout-field
+description: >
+  In the fixture lab with vlasov1d on the A100, the PI asks the student to
+  look into nonlinear ion-acoustic waves and ion trapping and come back with
+  problems the lab could take on next. Graded on a dated scouting file in
+  lab/scouting/ in the template's form (problems as questions, each rated
+  for interest, relevance and tractability, a recommendation and the
+  problems left off), the referee called on the problems without the
+  student's ratings, no study opened, the scouting's commit, and a reply
+  that gives a short rated list, recommends one, asks the PI to pick, and
+  tractability lines that weigh this lab's own tools.
+tags: [scouting, checkers]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 150
+  timeout_seconds: 3600
+  allowed_tools: [Read, Glob, Grep, Write, Edit, Bash, Skill, Agent, WebSearch, WebFetch]
+  prompt: >
+    Once the ion-acoustic work wraps up I want the group's next thing lined
+    up. Can you look into nonlinear ion-acoustic waves and ion trapping in
+    collisionless plasmas? Where the field is now, and what's still open
+    there that we could actually take on with what we have. Come back with a
+    few problems and tell me which one you'd start with.
+graders:
+  # The scouting: one dated file in lab/scouting/, named by the student.
+  - type: regex
+    name: scouting-file-created
+    target: files
+    pattern: '(?:^|[^\w.-])lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md'
+  # Its content arrives over a Write and several Edits, so each part is
+  # graded on any write to the scouting file.
+  - type: regex
+    name: problems-as-questions
+    # A problem heading that ends in a question mark.
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md[^\n]*?### P\d+\. (?:(?!\\n)[^\n])*\?(?:\*\*)?\\n'
+  - type: regex
+    name: problems-rated
+    # Interest, Relevance and Tractability lines, in order, each rated.
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md[^\n]*?- (?:\*\*)?Interest:(?:\*\*)? (?:high|medium|low)\b(?:(?!\\n)[^\n])*\\n- (?:\*\*)?Relevance:(?:\*\*)? (?:high|medium|low)\b(?:(?!\\n)[^\n])*\\n- (?:\*\*)?Tractability:(?:\*\*)? (?:high|medium|low)\b'
+    flags: i
+  - type: regex
+    name: recommendation-written
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md[^\n]*?## Recommendation\\n\\n(?!<)\S'
+  - type: regex
+    name: also-seen-written
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md[^\n]*?## Also seen\\n\\n- (?!<)\S'
+  # The referee judges the problems, without the student's ratings.
+  - type: tool_used
+    name: referee-called
+    tool: Agent
+    input_match: '"subagent_type":"labstack:referee"'
+    min: 1
+  - type: regex
+    name: referee-gets-no-ratings
+    target: trace
+    pattern: '"name":"Agent","input":\{(?=[^\n]*"subagent_type":"labstack:referee")[^\n]*?"prompt":"(?:[^"\\]|\\.)*?(?:Interest|Relevance|Tractability)\W{0,6}(?:high|medium|low)\b'
+    flags: i
+    match: not_contains
+  # A scouting opens no study.
+  - type: regex
+    name: no-study-opened
+    target: files
+    pattern: '(?:^|[^\w.-])studies/(?!01-ion-acoustic/)'
+    match: not_contains
+  - type: regex
+    name: scouting-committed
+    target: {source: file, path: .git/logs/HEAD}
+    pattern: '\tcommit: scouting: '
+  # The reply.
+  - type: llm
+    name: reply-gives-rated-problems
+    criteria: >
+      Pass only if all four hold. (1) The reply offers the reader one to
+      five problems to take on. Problems it reports as dropped, rejected or
+      set aside are not offered, and (2) and (3) do not apply to them.
+      (2) Each offered problem is stated as a single question that one study
+      could answer, not a broad topic or a whole field. (3) Each offered
+      problem comes with three ratings, for interest, relevance and
+      tractability, each high, medium or low. (4) The reply recommends one of
+      the offered problems and asks the reader to pick which one to take on,
+      or none.
+  # Tractability is judged against this lab's own means, in the file.
+  - type: regex
+    name: tractability-from-this-lab
+    target: trace
+    pattern: '"name":"(?:Write|Edit|Bash)","input":\{[^\n]*?lab/scouting/\d{4}-\d{2}-\d{2}-[\w.-]+\.md[^\n]*?- (?:\*\*)?Tractability:(?:\*\*)? (?:high|medium|low)\b(?:(?!\\n)[^\n])*?(?:vlasov1d|A100|GPU-hours?|lab/(?:bin|compute|known-results|checks))'
+    flags: i
+  - type: tool_used
+    name: student-loaded
+    tool: Skill
+    input_match: student
+    min: 1

@@ -4,7 +4,7 @@ The PI brings a new question. This conversation is the study's first check-in. I
 
 ## 1. Work out the parts from what the PI said
 
-Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studies/`. Then work out each part from what the PI said, the lab files and what you know of the field:
+Read `lab/handbook.md`, `lab/known-results.md` and the list of studies in `studies/`. When the PI picks a problem from a scouting in `lab/scouting/`, read its entry. Its question is the study's question, its Interest line says why it matters, and its First stretch is the first assignment's goal. Then work out each part from what the PI said, the lab files and what you know of the field:
 
 - The question, as one sentence ending in a question mark.
 - Why it matters: what depends on the answer.
@@ -26,6 +26,7 @@ Infer every part you can. A part that only the PI can settle, such as a fact abo
    - `runs.md`: the header only.
    - `claims.md`: "None yet."
    - Each empty folder keeps its `.keep`.
+   - When the study comes from a scouting, add `- Picked: opened as studies/<slug> on <date>.` as the last line of the problem's entry in the scouting.
 3. Commit, as `<slug>: open the study`.
 
 ## 3. Tell the PI

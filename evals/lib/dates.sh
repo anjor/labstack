@@ -1,5 +1,5 @@
-# Dates for the fixture labs. Source it: it defines dated, day, commit_at and
-# story_view.
+# Dates for the fixture labs. Source it: it defines dated, day, commit_at,
+# story_view and story_link.
 #
 # The fixtures are written in one calendar, the story's. In it every case runs
 # on Thursday 3 December 2026, the day before Friday 4 December, the Report by
@@ -69,6 +69,12 @@ elif mode == "view":
                     os.remove(link)
                 os.symlink(os.path.relpath(target, os.path.dirname(link)), link)
             day += dt.timedelta(days=1)
+elif mode == "link":
+    link = os.path.join(".git/story", args[0])
+    os.makedirs(os.path.dirname(link), exist_ok=True)
+    if os.path.lexists(link):
+        os.remove(link)
+    os.symlink(os.path.relpath(STORY.sub(move, args[0]), os.path.dirname(link)), link)
 PY
 
 _dates() { python3 -c "$_dates_py" "$_dates_lib" "$@"; } # _dates <mode> [args]
@@ -97,3 +103,8 @@ commit_at() {
 # December 2026, to the file with that date moved. A grader reads a dated file
 # through its link, by the date the story gives it.
 story_view() { _dates view "$1"; }
+
+# story_link <path as the story dates it>: links .git/story/<path> to the file
+# with its date moved, for a dated file outside a study, such as a scouting in
+# lab/scouting/.
+story_link() { _dates link "$1"; }

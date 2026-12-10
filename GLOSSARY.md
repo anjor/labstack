@@ -63,6 +63,14 @@ _Avoid_: learning, retro item
 One research question and everything done to answer it: notes, derivations, code, runs and decisions.
 _Avoid_: project, experiment, loop
 
+**Scouting**:
+The student's search of a field for problems the lab could work on. It says where the field stands, gives a shortlist of open problems with the case for each, and recommends one. The PI picks one to start a study, or none.
+_Avoid_: survey, landscape, brainstorm
+
+**Open problem**:
+A question the field has not answered and one study could take on. A scouting rates it on three things. Interest is what changes when it is answered. Relevance is where the field stands on it now. Tractability is whether this lab can make progress on it.
+_Avoid_: idea, topic, project, candidate
+
 **Thread**:
 One line of work within a study, such as a derivation or a set of runs. A study's state is its list of open threads.
 _Avoid_: stage, block, task
